@@ -99,6 +99,15 @@
    "status": "Open",
    "status_from": "default",
    "summary": "- **BMC-Firmware:** report fix releases of the two bases the image is built on, and nothing else."
+  },
+  {
+   "number": 177,
+   "title": "MCP Interface",
+   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/177",
+   "votes": 1,
+   "status": "Open",
+   "status_from": "default",
+   "summary": "I have been away from development of the BMC for a while."
   }
  ]
 }

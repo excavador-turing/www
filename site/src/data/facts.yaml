@@ -61,9 +61,9 @@ faults:
 roadmap:
   source: data/roadmap.json, written by `just refresh-roadmap` from the Ideas discussions
   as_of: 2026-12-05
-  count: 9
+  count: 10
   shipped: 2
-  votes: 31
+  votes: 32
   top: Remote syslog, and an audit line for every mutating API call
 platform:
   source: reference/comparison.md, measured on a running board

@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: 'What is planned for the Turing Pi 2 BMC firmware and what has shipped: 9 open ideas ordered by your vote, proposed and voted on in GitHub Discussions.'
+description: 'What is planned for the Turing Pi 2 BMC firmware and what has shipped: 10 open ideas ordered by your vote, proposed and voted on in GitHub Discussions.'
 slug: roadmap
 tableOfContents: false
 tp:
@@ -10,15 +10,15 @@ tp:
 <div class="tp-hero-band">
 
 <span class="tp-eyebrow">Roadmap</span>
-# 9 things planned. Your vote orders them.
+# 10 things planned. Your vote orders them.
 
 <p>Every card is a GitHub Discussion. Upvote the ones you want and this page reorders itself: the votes are read every hour, so a vote cast now is on the page within one. Not on the list? <a href="https://github.com/excavador-turing/BMC-Firmware/discussions/new?category=ideas">Propose it</a> — a sentence about the problem is enough.</p>
 
 </div>
 
 <div class="tp-proof">
-<div><b>9</b><span>planned, ordered by votes</span></div>
-<div><b>31</b><span>votes cast, read hourly</span></div>
+<div><b>10</b><span>planned, ordered by votes</span></div>
+<div><b>32</b><span>votes cast, read hourly</span></div>
 <div><b>2</b><span>shipped from this list</span></div>
 </div>
 
@@ -32,6 +32,7 @@ tp:
 <a class="tp-idea tp-idea--started" href="https://github.com/excavador-turing/BMC-Firmware/discussions/23"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">SD card: checksums computed on the board, upload, rename and move</span><span class="tp-idea__what">The interface can now list what is on the card and say which files can be written to a module (v3.25.0).</span><span class="tp-idea__status">Listing shipped in v3.25.0; the rest is open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/173"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Firmware Hardening</span><span class="tp-idea__what">The BMC controls power, flashing and the serial consoles of every node.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/174"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Version update notification</span><span class="tp-idea__what">- **BMC-Firmware:** report fix releases of the two bases the image is built on, and nothing else.</span><span class="tp-idea__status">Open</span></a>
+<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/177"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">MCP Interface</span><span class="tp-idea__what">I have been away from development of the BMC for a while.</span><span class="tp-idea__status">Open</span></a>
 </div>
 
 Something broken rather than missing? [Report it](/feedback/), and read [what is and isn't fixed](/reference/known-faults/) first, because it may already be there with a ticket.
