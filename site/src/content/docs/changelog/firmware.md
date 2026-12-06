@@ -1,13 +1,13 @@
 ---
 title: BMC-Firmware
-description: 'Every BMC-Firmware release and what changed in it: 55 entries, newest v2.58.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-Firmware release and what changed in it: 56 entries, newest v2.59.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/firmware
 tableOfContents: false
 ---
 
 The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.
 
-Newest release **v2.58.0**, 6 December 2026. 55 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v2.59.0**, 6 December 2026. 56 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 [Every release on GitHub](https://github.com/excavador-turing/BMC-Firmware/releases) carries a `.tpu` OTA package, an `.img` recovery image and a `SHA256SUMS` to check them against. New ones come through [the feed](/feed.xml).
 
@@ -21,6 +21,69 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
+<summary>v2.59.0 — 6 December 2026</summary>
+
+Pins **bmcd 2.52.0** (v2.58.0 had 2.51.3); tpi 2.1.0 and BMC-UI 4.9.1 are
+unchanged. A minor release, not a patch: the web API and UI no longer accept
+TLS 1.2.
+
+**Changed**
+
+- **The web API and UI accept TLS 1.3 only** (bmcd 2.52.0, by Daniel Steinhauf
+  ([@danste22](https://github.com/danste22)),
+  [bmcd#102](https://github.com/excavador-turing/bmcd/pull/102)). A client
+  pinned to TLS 1.2 can no longer connect: that includes OpenSSL older than
+  1.1.1, and Windows PowerShell 5.1 `Invoke-WebRequest` on Windows 10, whose
+  Schannel has no TLS 1.3. There is no setting to turn TLS 1.2 back on; the way
+  back is an older firmware.
+- **OpenSSL is built without the weak protocols, and sshd's algorithms are
+  pinned** (Daniel Steinhauf, #167). SSLv3, the weak ciphers and digests (RC2,
+  RC4, DES, MD2, MD4, MDC2, IDEA, SEED, Whirlpool, Blowfish, CAST), compression
+  and the engine loaders are off, and the legacy provider is removed from the
+  image. sshd offers only curve25519 and post-quantum hybrid key exchange,
+  ChaCha20-Poly1305 and AES-GCM ciphers, SHA-2 ETM MACs, and an ed25519 or RSA
+  host key. User keys are still accepted as ed25519, RSA-SHA2, ECDSA P-256,
+  FIDO/YubiKey (`sk-`) and their certificate forms, so an update does not lock
+  those logins out.
+- The first line of `/etc/fw_env.config` is a comment that describes the
+  columns, where it was a bare ` volume`, a leftover header from 2023. A
+  cleanup only: libubootenv already tolerated the line (staged updates work),
+  and the data line is byte-identical.
+
+**Fixed**
+
+- A first boot from an SD card creates the overlay partition again. The overlay
+  setup called `sgdisk`, which the image never shipped (gptfdisk needs C++), so
+  the board came up without an overlay and the web UI could not save settings.
+  It now appends the partition with util-linux `sfdisk` on GPT, named `overlay`
+  as before. Thanks to Daniel Steinhauf (@danste22, #165); hit on hardware by
+  Joerg Jungermann (@j0ju).
+- `S00dsa` no longer prints `Usage: /etc/init.d/S00dsa {start}` when `rcK`
+  calls it with `stop` at shutdown. `stop`, and any argument other than
+  `start`, is now a quiet no-op that exits 0; `start` is unchanged.
+
+##### Documented
+
+- `touch /run/nokexec && reboot` gives one normal reboot through U-Boot: on a
+  v2.4 board the nodes are power-cycled, and U-Boot can pick up an SD card (an
+  installer or a fresh image).
+- A kexec reboot runs only when the BMC booted normally from the NAND `rootfs`
+  volume; from an SD card a reboot always goes through U-Boot.
+- Recovery: boot the NAND system by hand from an SD card's U-Boot with
+  `ubi part ubi`, never `ubi part spi-nand0`, which attaches UBI to the whole
+  chip and overwrites U-Boot and SPL in the `boot` area. Running the SD-card
+  installer again (`install.txt`) is the way out.
+
+##### Tested
+
+- The kexec reboot keeps node power on a Turing Pi v2.4 board booted from NAND,
+  confirmed by Joerg Jungermann ([@j0ju](https://github.com/j0ju)) on
+  2026-12-06. The control run, with `/run/nokexec` set, cut the nodes' power
+  immediately, before the U-Boot banner, as expected.
+
+</details>
+
+<details class="note">
 <summary>v2.58.0 — 6 December 2026</summary>
 
 **Update safety.** Five reports against the update path: an interrupted

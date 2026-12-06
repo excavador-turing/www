@@ -1,15 +1,27 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 64 entries, newest 2.51.3, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 65 entries, newest 2.52.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.51.3**, 26 November 2026. 64 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.52.0**, 6 December 2026. 65 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>2.52.0 — 6 December 2026</summary>
+
+**Changed**
+
+- **The API accepts TLS 1.3 only.** A client pinned to TLS 1.2 can no longer
+  open it. That includes OpenSSL older than 1.1.1, and Windows PowerShell 5.1
+  `Invoke-WebRequest` on Windows 10, whose Schannel has no TLS 1.3. There is
+  no setting to turn 1.2 back on; the way back is an older firmware.
+
+</details>
+
+<details class="note">
 <summary>2.51.3 — 26 November 2026</summary>
 
 **Fixed**

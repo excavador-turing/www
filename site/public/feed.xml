@@ -8,6 +8,69 @@
   <updated>2026-12-06T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
   <entry>
+    <title>Firmware v2.59.0</title>
+    <link href="https://turingpi.xyz/news/v2.59.0/"/>
+    <id>tag:turingpi.xyz,2026-12-06:firmware/2.59.0</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <content type="text">Pins **bmcd 2.52.0** (v2.58.0 had 2.51.3); tpi 2.1.0 and BMC-UI 4.9.1 are
+unchanged. A minor release, not a patch: the web API and UI no longer accept
+TLS 1.2.
+
+### Changed
+
+- **The web API and UI accept TLS 1.3 only** (bmcd 2.52.0, by Daniel Steinhauf
+  ([@danste22](https://github.com/danste22)),
+  [bmcd#102](https://github.com/excavador-turing/bmcd/pull/102)). A client
+  pinned to TLS 1.2 can no longer connect: that includes OpenSSL older than
+  1.1.1, and Windows PowerShell 5.1 `Invoke-WebRequest` on Windows 10, whose
+  Schannel has no TLS 1.3. There is no setting to turn TLS 1.2 back on; the way
+  back is an older firmware.
+- **OpenSSL is built without the weak protocols, and sshd's algorithms are
+  pinned** (Daniel Steinhauf, #167). SSLv3, the weak ciphers and digests (RC2,
+  RC4, DES, MD2, MD4, MDC2, IDEA, SEED, Whirlpool, Blowfish, CAST), compression
+  and the engine loaders are off, and the legacy provider is removed from the
+  image. sshd offers only curve25519 and post-quantum hybrid key exchange,
+  ChaCha20-Poly1305 and AES-GCM ciphers, SHA-2 ETM MACs, and an ed25519 or RSA
+  host key. User keys are still accepted as ed25519, RSA-SHA2, ECDSA P-256,
+  FIDO/YubiKey (`sk-`) and their certificate forms, so an update does not lock
+  those logins out.
+- The first line of `/etc/fw_env.config` is a comment that describes the
+  columns, where it was a bare ` volume`, a leftover header from 2023. A
+  cleanup only: libubootenv already tolerated the line (staged updates work),
+  and the data line is byte-identical.
+
+### Fixed
+
+- A first boot from an SD card creates the overlay partition again. The overlay
+  setup called `sgdisk`, which the image never shipped (gptfdisk needs C++), so
+  the board came up without an overlay and the web UI could not save settings.
+  It now appends the partition with util-linux `sfdisk` on GPT, named `overlay`
+  as before. Thanks to Daniel Steinhauf (@danste22, #165); hit on hardware by
+  Joerg Jungermann (@j0ju).
+- `S00dsa` no longer prints `Usage: /etc/init.d/S00dsa {start}` when `rcK`
+  calls it with `stop` at shutdown. `stop`, and any argument other than
+  `start`, is now a quiet no-op that exits 0; `start` is unchanged.
+
+### Documented
+
+- `touch /run/nokexec &amp;&amp; reboot` gives one normal reboot through U-Boot: on a
+  v2.4 board the nodes are power-cycled, and U-Boot can pick up an SD card (an
+  installer or a fresh image).
+- A kexec reboot runs only when the BMC booted normally from the NAND `rootfs`
+  volume; from an SD card a reboot always goes through U-Boot.
+- Recovery: boot the NAND system by hand from an SD card's U-Boot with
+  `ubi part ubi`, never `ubi part spi-nand0`, which attaches UBI to the whole
+  chip and overwrites U-Boot and SPL in the `boot` area. Running the SD-card
+  installer again (`install.txt`) is the way out.
+
+### Tested
+
+- The kexec reboot keeps node power on a Turing Pi v2.4 board booted from NAND,
+  confirmed by Joerg Jungermann ([@j0ju](https://github.com/j0ju)) on
+  2026-12-06. The control run, with `/run/nokexec` set, cut the nodes' power
+  immediately, before the U-Boot banner, as expected.</content>
+  </entry>
+  <entry>
     <title>Firmware v2.58.0: The BMC reboots without cutting the nodes' power, and updates are safer and can be cancelled</title>
     <link href="https://turingpi.xyz/news/v2.58.0/"/>
     <id>tag:turingpi.xyz,2026-12-06:firmware/2.58.0</id>
@@ -2076,41 +2139,5 @@ instead of flashing.
 
   A warning that is no longer true is worse than no warning: it teaches people
   to ignore the red ones.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.19.0</title>
-    <link href="https://turingpi.xyz/news/v2.19.0/"/>
-    <id>tag:turingpi.xyz,2026-09-10:firmware/2.19.0</id>
-    <updated>2026-09-10T00:00:00Z</updated>
-    <content type="text">### Changed
-
-- **`tpi` v1.5.1 → v1.6.0: the check that caused all of this is gone.**
-
-  Three releases in a row carried attempts to make `firmware install` resolve
-  a version correctly against the board's cached listing. The listing lags a
-  release by up to half an hour, so `firmware check` would print
-  `install it with: tpi firmware install &lt;v&gt;` and the next command would
-  reject it. v2.17.0's attempt was inert; v2.18.0's worked by waiting up to
-  three minutes.
-
-  Both were the wrong shape. The resolution existed because of a comment
-  claiming the board would otherwise fail &quot;in the middle of a download&quot;.
-  Measured: the daemon answers **400 in 0.48 s** with
-  `tpi-selfupdate: cannot fetch SHA256SUMS for v9.9.9`, before any download,
-  staging nothing. There was nothing to protect against.
-
-  So the listing now informs the confirmation line and cannot refuse, and the
-  board — which is what downloads the image — decides. On a version that
-  exists nowhere: 140 s and a possibly-wrong refusal before, 1 s and the
-  board's own message now.
-
-### Fixed
-
-- **`tpi firmware list --refresh` could confirm that a release did not
-  exist.** It waited 60 s for a poll, then gave up and printed the previous
-  listing with nothing said, indistinguishable from a current one. Polls
-  measured on this board took 74 s, 78 s and 140 s. Now four minutes, it says
-  when it gives up, and `list` prints how old the listing is on every run —
-  the daemon had always sent that, and the client discarded it.</content>
   </entry>
 </feed>
