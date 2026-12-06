@@ -406,3 +406,34 @@ v2.57.0:
     [#130](https://github.com/excavador-turing/BMC-Firmware/issues/130), and
     Daniel Steinhauf ([@danste22](https://github.com/danste22)) for the RK1
     flash path, the `opt-level` suggestion and the `tpi` clean-up.
+
+# v2.58.0 -- bmcd 2.51.3, tpi 2.1.0, BMC-UI 4.9.1. A BMC reboot is a kexec,
+# ported from j0ju's sbc-fw-alchemy work, so the node rails stay on; measured on
+# two v2.5 boards only (network cut 14-15 s instead of 24-28 s), not on a v2.4
+# board, where it matters most. The update path: notes written and synced
+# before nextboot is armed (#126), one staging lock (#127), force=1 means
+# unstage then stage (#128), a cut first boot no longer leaves a staged version
+# on the page (#131), all found by adberger's simulation and not yet tested
+# with real power cuts. Cancel a staged update (osunstage, tpi firmware unstage,
+# "Cancel staged update"; danste22's #124) and /dev/disk/by-tpi/nodeN links for
+# a node in mass-storage mode (danste22's #145). Behaviour change: a reset of a
+# node that is off is a 409. No capture: none taken from BMC-UI 4.9 yet.
+v2.58.0:
+  title: "The BMC reboots without cutting the nodes' power, and updates are safer and can be cancelled"
+  summary: >-
+    A reboot of the BMC is now a kexec, ported from Joerg Jungermann's
+    ([@j0ju](https://github.com/j0ju)) work, so on a v2.4 board the nodes
+    should keep their power; we measured it on two v2.5 boards only, where the
+    network is cut for about 15 s instead of about 25 s, and have not yet
+    tested it on a v2.4 board. The update path no longer arms an update before
+    its notes are on flash, lets two installs race, or leaves a staged version
+    behind after a power cut, all found by Adrian Berger's
+    ([@adberger](https://github.com/adberger)) simulation of power cuts,
+    reboots and concurrent installs and not yet tested with real power cuts.
+    A staged update can be cancelled (`tpi firmware unstage`, or "Cancel
+    staged update" on the Firmware page) and a node in mass-storage mode gets a
+    stable `/dev/disk/by-tpi/nodeN` link, thanks to Daniel Steinhauf
+    ([@danste22](https://github.com/danste22)), who asked for the first in
+    [#124](https://github.com/excavador-turing/BMC-Firmware/issues/124) and
+    wrote the second. One change for scripts: a reset of a node that is off is
+    now refused; use `type=power` to switch it on.
