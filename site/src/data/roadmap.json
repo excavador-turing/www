@@ -108,6 +108,15 @@
    "status": "Open",
    "status_from": "default",
    "summary": "I have been away from development of the BMC for a while."
+  },
+  {
+   "number": 186,
+   "title": "ge0 and ge1 LAG bonding modes - add static LAG (balance-xor) option",
+   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/186",
+   "votes": 1,
+   "status": "Open",
+   "status_from": "default",
+   "summary": "Currently the ge0 and ge1 port bonding only supports 802.3ad."
   }
  ]
 }
