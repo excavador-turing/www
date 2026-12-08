@@ -5,8 +5,45 @@
   <link href="https://turingpi.xyz/feed.xml" rel="self"/>
   <link href="https://turingpi.xyz/news/"/>
   <id>https://turingpi.xyz/feed.xml</id>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-08T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
+  <entry>
+    <title>Firmware v2.59.1: Node serial consoles pass data again, on a newer kernel and Buildroot</title>
+    <link href="https://turingpi.xyz/news/v2.59.1/"/>
+    <id>tag:turingpi.xyz,2026-12-08:firmware/2.59.1</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <content type="text">Linux **6.18.67** (was 6.18.63) and Buildroot **2025.02.20** (was 2025.02.17).
+bmcd 2.52.0, tpi 2.1.0 and BMC-UI 4.9.1 are unchanged.
+
+### Fixed
+
+- **Node serial consoles pass data again** (Daniel Steinhauf
+  ([@danste22](https://github.com/danste22)), #187). Since v2.51.0 (Linux
+  6.18.63) a node console could stay silent in both directions: the 6.18
+  DesignWare UART driver lost register writes while the line was busy, so a
+  port whose node was off when bmcd opened it was left in divisor mode, then at
+  9600 instead of 115200. Two kernel patches restore the retry the 6.12 driver
+  had and size the busy wait for the rate the line is actually running at. It
+  affected v2.4 and v2.5 boards alike. Reported by
+  [@UpPingwin](https://github.com/UpPingwin) on v2.5.1 (#178) and confirmed on
+  v2.4 by [@CharlesPerrotMinot](https://github.com/CharlesPerrotMinot).
+
+### Security
+
+- **Linux 6.18.67 and Buildroot 2025.02.20** (Daniel Steinhauf, #188): the
+  newest point release of each series, for their security fixes. Of the
+  packages in this image, Buildroot 2025.02.18 to .20 update glibc, OpenSSL,
+  OpenSSH and libcurl. No kernel change between 6.18.64 and 6.18.67 touches
+  this board's SoC, its UART driver or the switch driver.
+
+### Documented
+
+- Installing this firmware over stock firmware through the stock web UI skips
+  the version check on its first boot (there is no staged note to compare
+  with), and `/mnt/overlay/rollback-version` is not written until the first
+  update made through this firmware's own installer. Reported by
+  [@CharlesPerrotMinot](https://github.com/CharlesPerrotMinot), #189.</content>
+  </entry>
   <entry>
     <title>Firmware v2.59.0</title>
     <link href="https://turingpi.xyz/news/v2.59.0/"/>
@@ -2110,34 +2147,5 @@ instead of flashing.
 - **The Grafana dashboard names the board on every series.** With two boards
   reporting, a panel that did not carry the instance label was drawing both
   as one line.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.20.0</title>
-    <link href="https://turingpi.xyz/news/v2.20.0/"/>
-    <id>tag:turingpi.xyz,2026-09-10:firmware/2.20.0</id>
-    <updated>2026-09-10T00:00:00Z</updated>
-    <content type="text">### Added
-
-- **bmcd v2.28.0 → v2.29.0: `bmcd_firmware_last_promotion_timestamp_seconds`**
-  (SQU-141). The counter beside it says how often the gate reached a verdict;
-  this says when the last one was, which is what an alert on &quot;no promotion
-  since&quot; needs. Absent rather than wrong when the board's clock cannot be
-  trusted, and only UTC is accepted.
-
-### Removed
-
-- **BMC-UI v3.18.0 → v3.19.0: the red maskrom warning on the flash page**
-  (SQU-157, with SQU-105). It said the daemon writes to whichever module is in
-  maskrom first, whatever the picker says. That was true and is not any more.
-
-  Proven on the board on 2026-09-10 before the warning came down: with **two**
-  modules in maskrom at once, flashing node 2 left node 4 answering `talosctl`
-  with the cluster's certificate authority while node 2 rejected it as unknown.
-  A node that was overwritten cannot present the cluster CA; one that was not
-  cannot fail to. The write landed where it was aimed, and node 2 was
-  reprovisioned back into the cluster afterwards.
-
-  A warning that is no longer true is worse than no warning: it teaches people
-  to ignore the red ones.</content>
   </entry>
 </feed>
