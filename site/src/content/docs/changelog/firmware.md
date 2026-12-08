@@ -1,13 +1,13 @@
 ---
 title: BMC-Firmware
-description: 'Every BMC-Firmware release and what changed in it: 56 entries, newest v2.59.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-Firmware release and what changed in it: 57 entries, newest v2.59.1, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/firmware
 tableOfContents: false
 ---
 
 The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.
 
-Newest release **v2.59.0**, 6 December 2026. 56 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v2.59.1**, 8 December 2026. 57 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 [Every release on GitHub](https://github.com/excavador-turing/BMC-Firmware/releases) carries a `.tpu` OTA package, an `.img` recovery image and a `SHA256SUMS` to check them against. New ones come through [the feed](/feed.xml).
 
@@ -21,6 +21,43 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
+<summary>v2.59.1 — 8 December 2026</summary>
+
+Linux **6.18.67** (was 6.18.63) and Buildroot **2025.02.20** (was 2025.02.17).
+bmcd 2.52.0, tpi 2.1.0 and BMC-UI 4.9.1 are unchanged.
+
+**Fixed**
+
+- **Node serial consoles pass data again** (Daniel Steinhauf
+  ([@danste22](https://github.com/danste22)), #187). Since v2.51.0 (Linux
+  6.18.63) a node console could stay silent in both directions: the 6.18
+  DesignWare UART driver lost register writes while the line was busy, so a
+  port whose node was off when bmcd opened it was left in divisor mode, then at
+  9600 instead of 115200. Two kernel patches restore the retry the 6.12 driver
+  had and size the busy wait for the rate the line is actually running at. It
+  affected v2.4 and v2.5 boards alike. Reported by
+  [@UpPingwin](https://github.com/UpPingwin) on v2.5.1 (#178) and confirmed on
+  v2.4 by [@CharlesPerrotMinot](https://github.com/CharlesPerrotMinot).
+
+**Security**
+
+- **Linux 6.18.67 and Buildroot 2025.02.20** (Daniel Steinhauf, #188): the
+  newest point release of each series, for their security fixes. Of the
+  packages in this image, Buildroot 2025.02.18 to .20 update glibc, OpenSSL,
+  OpenSSH and libcurl. No kernel change between 6.18.64 and 6.18.67 touches
+  this board's SoC, its UART driver or the switch driver.
+
+##### Documented
+
+- Installing this firmware over stock firmware through the stock web UI skips
+  the version check on its first boot (there is no staged note to compare
+  with), and `/mnt/overlay/rollback-version` is not written until the first
+  update made through this firmware's own installer. Reported by
+  [@CharlesPerrotMinot](https://github.com/CharlesPerrotMinot), #189.
+
+</details>
+
+<details class="note">
 <summary>v2.59.0 — 6 December 2026</summary>
 
 Pins **bmcd 2.52.0** (v2.58.0 had 2.51.3); tpi 2.1.0 and BMC-UI 4.9.1 are

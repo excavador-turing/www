@@ -437,3 +437,19 @@ v2.58.0:
     [#124](https://github.com/excavador-turing/BMC-Firmware/issues/124) and
     wrote the second. One change for scripts: a reset of a node that is off is
     now refused; use `type=power` to switch it on.
+
+v2.59.1:
+  title: "Node serial consoles pass data again, on a newer kernel and Buildroot"
+  summary: >-
+    Since v2.51.0 a node's serial console could stay silent in both
+    directions, on v2.4 and v2.5 boards alike: the 6.18 kernel's UART driver
+    could leave a port at the wrong speed. Daniel Steinhauf
+    ([@danste22](https://github.com/danste22)) found the cause and wrote the
+    two kernel patches that fix it; it was reported by
+    [@UpPingwin](https://github.com/UpPingwin) in
+    [#178](https://github.com/excavador-turing/BMC-Firmware/issues/178) and
+    confirmed on a v2.4 board by
+    [@CharlesPerrotMinot](https://github.com/CharlesPerrotMinot). If your
+    consoles went quiet, please tell us in #178 whether this release brings
+    them back. The image also moves to Linux 6.18.67 and Buildroot 2025.02.20
+    for their security fixes; bmcd, tpi and BMC-UI are unchanged.
