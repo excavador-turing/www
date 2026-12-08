@@ -162,6 +162,24 @@ not something I have here.
 
 [The entry in known faults →](/reference/known-faults/#the-network-page-broke-on-a-board-whose-bridge-is-not-br0)
 
+## My CM4's console is blank, but my RK1's works. Why?
+
+Look at the CM4's own operating system first. The board passes whatever the
+module sends on its serial pins, and the RK1's images send their boot log and
+a login prompt there. Raspberry Pi OS on a CM4 with wireless sends nothing
+until you ask it to: add `enable_uart=1` to `config.txt` on the boot partition,
+check that `cmdline.txt` still has `console=serial0,115200` (the stock image
+does) for a login prompt, and reboot the node. `sudo raspi-config`
+(Interface Options, Serial Port) sets the same two things.
+
+This comes from a report on Discord (2026-12-08): the consoles of two RK1s
+worked and the CM4s on the same board stayed blank until `enable_uart=1` was
+set. Another reader has CM4 consoles working in all four slots, so the board
+itself handles a CM4. If the setting is there and the console is still blank
+after a node reboot, tell us in
+[#178](https://github.com/excavador-turing/BMC-Firmware/issues/178).
+[What the console does →](/features/a-console-to-every-module/)
+
 ## Which board revisions does it run on?
 
 **v2.5.2**, on the two boards this fork is developed against, and **v2.4**,
