@@ -5,8 +5,26 @@
   <link href="https://turingpi.xyz/feed.xml" rel="self"/>
   <link href="https://turingpi.xyz/news/"/>
   <id>https://turingpi.xyz/feed.xml</id>
-  <updated>2026-12-08T00:00:00Z</updated>
+  <updated>2026-12-09T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
+  <entry>
+    <title>Firmware v2.60.0: Node names beside node numbers in the web interface</title>
+    <link href="https://turingpi.xyz/news/v2.60.0/"/>
+    <id>tag:turingpi.xyz,2026-12-09:firmware/2.60.0</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <content type="text">Pins **BMC-UI 4.10.0** (v2.59.1 had 4.9.1); bmcd 2.52.0, tpi 2.1.0, Linux
+6.18.67 and Buildroot 2025.02.20 are unchanged. A minor release, not a patch:
+the web interface gains a feature.
+
+### Added
+
+- **Node names next to node numbers on Console, Flash Node, USB and Switch**
+  (BMC-UI#78). The node picker on Console, Flash Node and USB shows the name
+  you gave each node under Power Control (for example &quot;rk1-ubuntu-node-01&quot;)
+  under its number, and the Switch page shows it beside `node1` to `node4`. A
+  node without a name stays &quot;Node N&quot;. Suggested by maximede on Discord, with a
+  mock-up.</content>
+  </entry>
   <entry>
     <title>Firmware v2.59.1: Node serial consoles pass data again, on a newer kernel and Buildroot</title>
     <link href="https://turingpi.xyz/news/v2.59.1/"/>
@@ -2129,23 +2147,5 @@ instead of flashing.
 
   This is what makes a fleet interface possible without giving anything a
   password to every board.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.21.0</title>
-    <link href="https://turingpi.xyz/news/v2.21.0/"/>
-    <id>tag:turingpi.xyz,2026-09-10:firmware/2.21.0</id>
-    <updated>2026-09-10T00:00:00Z</updated>
-    <content type="text">### Changed
-
-- **BMC-UI v3.19.0 → v3.21.0**, two interface releases in one pin. v3.20.0
-  put the Nodes page on a two-by-two grid — four full-width rows scrolled on
-  a 1080-pixel screen with a third of the width empty beside each — and added
-  the demo mode that answers from captured fixtures, which is what
-  turingpi.xyz serves as its live demo. v3.21.0 tightened that grid until it
-  also fits the demo's frame: measured at 868 pixels in the 1664 by 879 frame
-  the site gives it.
-- **The Grafana dashboard names the board on every series.** With two boards
-  reporting, a panel that did not carry the instance label was drawing both
-  as one line.</content>
   </entry>
 </feed>

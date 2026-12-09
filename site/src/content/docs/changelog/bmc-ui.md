@@ -1,15 +1,37 @@
 ---
 title: BMC-UI
-description: 'Every BMC-UI release and what changed in it: 51 entries, newest v4.9.1, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-UI release and what changed in it: 52 entries, newest v4.10.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmc-ui
 tableOfContents: false
 ---
 
 The web interface the board serves.
 
-Newest release **v4.9.1**, 25 November 2026. 51 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v4.10.0**, 9 December 2026. 52 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v4.10.0 — 9 December 2026</summary>
+
+The name you gave each node now shows beside its number wherever a page
+chooses or lists nodes. Suggested by maximede (Discord), with a mock-up. Thank
+you.
+
+**Added**
+
+- **Node names next to node numbers on Console, Flash Node, USB and Switch.**
+  People name their nodes under Power Control, Edit ("rk1-ubuntu-node-01"),
+  and remember them by those names, but the pages that choose or list a node
+  showed only "Node 1" to "Node 4", so choosing the right one meant keeping the
+  mapping in your head. The node picker on Console, Flash Node and USB now
+  shows each node's name under its number, and the Switch page shows it beside
+  `node1` to `node4`, as it already says "this board" beside `bmc`. A node
+  without a name, or whose name only repeats the default "Node N", stays as it
+  was; a board that does not answer the node information leaves plain
+  numbers. Thanks to maximede (Discord) for the idea and the mock-up.
+
+</details>
+
+<details class="note">
 <summary>v4.9.1 — 25 November 2026</summary>
 
 A notice when the console looks like the wrong speed, and the install dialog no
