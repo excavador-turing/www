@@ -453,3 +453,15 @@ v2.59.1:
     consoles went quiet, please tell us in #178 whether this release brings
     them back. The image also moves to Linux 6.18.67 and Buildroot 2025.02.20
     for their security fixes; bmcd, tpi and BMC-UI are unchanged.
+
+v2.60.0:
+  title: "Node names beside node numbers in the web interface"
+  summary: >-
+    The web interface now shows the name you gave each node under Power
+    Control beside its number wherever you choose or list nodes: under each
+    node in the picker on Console, Flash Node and USB, and beside `node1` to
+    `node4` on the Switch page. Until now those pages said only "Node 1" to
+    "Node 4", so you had to remember which number was which. maximede
+    suggested it on Discord the same day, with a mock-up of the console's
+    picker. A node without a name stays "Node N". Nothing else
+    changes: bmcd, tpi, the kernel and Buildroot are v2.59.1's.

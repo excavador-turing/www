@@ -1,13 +1,13 @@
 ---
 title: BMC-Firmware
-description: 'Every BMC-Firmware release and what changed in it: 57 entries, newest v2.59.1, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-Firmware release and what changed in it: 58 entries, newest v2.60.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/firmware
 tableOfContents: false
 ---
 
 The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.
 
-Newest release **v2.59.1**, 8 December 2026. 57 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v2.60.0**, 9 December 2026. 58 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 [Every release on GitHub](https://github.com/excavador-turing/BMC-Firmware/releases) carries a `.tpu` OTA package, an `.img` recovery image and a `SHA256SUMS` to check them against. New ones come through [the feed](/feed.xml).
 
@@ -21,6 +21,24 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
+<summary>v2.60.0 — 9 December 2026</summary>
+
+Pins **BMC-UI 4.10.0** (v2.59.1 had 4.9.1); bmcd 2.52.0, tpi 2.1.0, Linux
+6.18.67 and Buildroot 2025.02.20 are unchanged. A minor release, not a patch:
+the web interface gains a feature.
+
+**Added**
+
+- **Node names next to node numbers on Console, Flash Node, USB and Switch**
+  (BMC-UI#78). The node picker on Console, Flash Node and USB shows the name
+  you gave each node under Power Control (for example "rk1-ubuntu-node-01")
+  under its number, and the Switch page shows it beside `node1` to `node4`. A
+  node without a name stays "Node N". Suggested by maximede on Discord, with a
+  mock-up.
+
+</details>
+
+<details class="note">
 <summary>v2.59.1 — 8 December 2026</summary>
 
 Linux **6.18.67** (was 6.18.63) and Buildroot **2025.02.20** (was 2025.02.17).

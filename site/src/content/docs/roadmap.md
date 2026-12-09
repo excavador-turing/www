@@ -18,13 +18,13 @@ tp:
 
 <div class="tp-proof">
 <div><b>11</b><span>planned, ordered by votes</span></div>
-<div><b>33</b><span>votes cast, read hourly</span></div>
+<div><b>34</b><span>votes cast, read hourly</span></div>
 <div><b>2</b><span>shipped from this list</span></div>
 </div>
 
 <div class="tp-ideas">
+<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/24"><b class="tp-idea__votes">6<small>votes</small></b><span class="tp-idea__title">A hardware watchdog, so a hung daemon does not mean a trip to the rack</span><span class="tp-idea__what">The SoC has a watchdog and this firmware does not arm it.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/27"><b class="tp-idea__votes">6<small>votes</small></b><span class="tp-idea__title">Remote syslog, and an audit line for every mutating API call</span><span class="tp-idea__what">Ship the board&#x27;s logs somewhere that survives it, and write one line per call that changes state — who, what, from where.</span><span class="tp-idea__status">Open</span></a>
-<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/24"><b class="tp-idea__votes">5<small>votes</small></b><span class="tp-idea__title">A hardware watchdog, so a hung daemon does not mean a trip to the rack</span><span class="tp-idea__what">The SoC has a watchdog and this firmware does not arm it.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/29"><b class="tp-idea__votes">4<small>votes</small></b><span class="tp-idea__title">Manage the BMC&#x27;s SSH keys and change its password from the interface and the fleet</span><span class="tp-idea__what">The only way to put an SSH key on the BMC, or take one off, is to log in over SSH and edit <code>/root/.ssh/authorized_keys</code> by hand.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/46"><b class="tp-idea__votes">3<small>votes</small></b><span class="tp-idea__title">ACME against a private CA, so the certificate renews itself</span><span class="tp-idea__what">ACME is a protocol, not a company.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/26"><b class="tp-idea__votes">2<small>votes</small></b><span class="tp-idea__title">Choose the self-signed certificate&#x27;s key type and validity</span><span class="tp-idea__what">When no operator certificate is installed the board issues its own: EC P-384, real names, 825 days, renewed 30 days out.</span><span class="tp-idea__status">Open</span></a>
@@ -51,11 +51,11 @@ Voted for, built, released. Each card still opens its discussion.
 One post per firmware release, from the repositories' own changelogs — [all of them](/news/), or [by feed](/feed.xml).
 
 <div class="tp-releases">
+<a href="/news/v2.60.0/"><b>v2.60.0</b><span>9 December 2026</span></a>
 <a href="/news/v2.59.1/"><b>v2.59.1</b><span>8 December 2026</span></a>
 <a href="/news/v2.59.0/"><b>v2.59.0</b><span>6 December 2026</span></a>
 <a href="/news/v2.58.0/"><b>v2.58.0</b><span>6 December 2026</span></a>
 <a href="/news/v2.57.0/"><b>v2.57.0</b><span>25 November 2026</span></a>
-<a href="/news/v2.55.0/"><b>v2.55.0</b><span>24 November 2026</span></a>
 </div>
 
 ## How a thing gets from here to there
