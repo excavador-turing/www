@@ -21,6 +21,7 @@ your board is; the references are there when a guide sends you to one.
 - **[Install](/guides/install/)** — putting this on your own board
 - **[Upgrading from stock](/guides/upgrade-from-stock/)** — from the firmware it shipped with, and what to expect on the way
 - **[Recover a bad flash](/guides/recover-a-bad-flash/)** — what to do when it goes wrong
+- **[Use both cables of a board](/guides/use-both-cables/)** — an LACP bond or spanning tree, and the measured speed of a bond
 - **[Should it face the internet?](/guides/facing-the-internet/)** — no, and what to expose instead
 - **[Your own certificate](/guides/your-own-certificate/)** — a green padlock, a working console, and why not Let's Encrypt
 - **[Monitor it](/guides/monitor-it/)** — the metrics port, a scrape config, the dashboard

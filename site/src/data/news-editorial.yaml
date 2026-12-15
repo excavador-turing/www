@@ -465,3 +465,21 @@ v2.60.0:
     suggested it on Discord the same day, with a mock-up of the console's
     picker. A node without a name stays "Node N". Nothing else
     changes: bmcd, tpi, the kernel and Buildroot are v2.59.1's.
+
+v2.61.0:
+  title: "Spanning tree works, and a bond of both cables carries about 1.7 Gbit/s"
+  summary: >-
+    The board's bridge could not see spanning-tree messages, so turning
+    spanning tree on protected nothing. A kernel patch now sends them to the
+    bridge: with spanning tree on, one cable forwards, the other blocks, and a
+    cable failure heals in about 30 seconds. The other way to use two cables is
+    the LACP bond that Daniel Steinhauf ([@danste22](https://github.com/danste22))
+    built in v2.52.0. We measured it on two boards: one transfer between two
+    modules runs at 940 Mbit/s, and four transfers at once reach about
+    1.7 Gbit/s in total (1.67 to 1.85 across our runs), because a transfer stays
+    on one cable. Thank you,
+    [@CharlesPerrotMinot](https://github.com/CharlesPerrotMinot), for the
+    report in [#189](https://github.com/excavador-turing/BMC-Firmware/issues/189)
+    that made us look. The new guide, [Use both cables of a board](/guides/use-both-cables/),
+    says which to pick. bmcd, tpi, BMC-UI, Buildroot and the kernel version are
+    unchanged.

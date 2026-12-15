@@ -142,6 +142,10 @@
             "link": "/guides/segment-the-network/"
           },
           {
+            "label": "Use both cables",
+            "link": "/guides/use-both-cables/"
+          },
+          {
             "label": "Should it face the internet?",
             "link": "/guides/facing-the-internet/"
           },

@@ -20,15 +20,24 @@ Seven ports on one chip:
 | one | the BMC's own, behind a 100 Mbit PHY |
 | two | the uplink jacks, `ge0` and `ge1` |
 
-All seven sit in one bridge, with VLAN filtering off and spanning tree off.
-Two consequences follow from that, and they are the reason this page exists.
+All seven ports sit in one bridge. VLAN filtering is off, and spanning tree is
+off too. Spanning tree is the protocol that lets a bridge find a loop and block
+one cable. This layout is named Flat. A board ships with Flat, and this page
+describes Flat below. Two consequences follow from Flat, and they are the
+reason this page exists.
 
 **The management plane shares a network with your workloads.** A container on
 a module can reach the interface that can power it off and overwrite it.
 
-**Two cables to the same switch is a loop.** With spanning tree off there is
-nothing to break it, so plugging both jacks into one network floods it. That
-is why `ge1` has been a cold spare rather than redundancy.
+**Two cables to the same switch make a loop, unless something breaks the
+loop.** In Flat, nothing on the board breaks the loop. Both jacks plugged into
+one network then flood that network. Two things on the board can break the
+loop. The first is an LACP bond, which makes the two cables act as one link.
+LACP is the Link Aggregation Control Protocol. The second is spanning tree.
+You must turn spanning tree on. Spanning tree works on the board from firmware
+v2.61.0.
+[Use both cables of a board](/guides/use-both-cables/) tells you which of the
+two to choose and how to set up each one.
 
 ## Three shapes to choose from
 
@@ -71,6 +80,11 @@ The second jack is **redundant by default**: `ge1` carries the same VLANs and
 spanning tree decides which one forwards. You may turn it off instead, leaving
 `ge1` carrying nothing. The board refuses two uplinks sharing a VLAN with
 spanning tree off, because that is the loop above.
+
+On firmware before v2.61.0, the board does not see spanning-tree messages.
+Spanning tree on the board then protects nothing. Only an upstream switch that
+runs spanning tree keeps the two uplinks free of a loop. From v2.61.0, the
+board takes part in spanning tree itself.
 
 The two VLAN numbers are **yours**. Your router has to use the same ones, and
 only you know what is free there.
@@ -321,9 +335,11 @@ first version. Ask if you want it.
 eight boards in one click is the worst thing this feature could do, and
 applying per board with a confirmation each costs about a minute.
 
-**LACP is not here either**, and is not planned: the driver has no link
-aggregation offload, and the gain would be board-aggregate bandwidth rather
-than per-module.
+**An LACP bond of both jacks has its own guide.** From firmware v2.52.0, the
+`flat-lag` and `trunk-lag` presets make `ge0` and `ge1` one bond. A bond adds
+bandwidth for the board as a whole. A bond does not add speed for one module.
+[Use both cables of a board](/guides/use-both-cables/) gives the steps for
+`flat-lag` and the speeds that we measured.
 
 <div class="tp-next">
 <a href="/features/see-what-the-board-sees/"><b>What the switch reports →</b><span>Link, speed and counters per port, before you move anything onto an uplink.</span></a>
