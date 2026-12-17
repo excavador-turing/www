@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16",
+ "as_of": "2026-12-17",
  "items": [
   {
    "number": 24,
@@ -117,6 +117,15 @@
    "status": "Open",
    "status_from": "default",
    "summary": "Currently the ge0 and ge1 port bonding only supports 802.3ad."
+  },
+  {
+   "number": 198,
+   "title": "OIDC login",
+   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/198",
+   "votes": 1,
+   "status": "Open",
+   "status_from": "default",
+   "summary": "would be nice to be able to login to the webui through oidc authority (zitadel, authentic etc)"
   }
  ]
 }

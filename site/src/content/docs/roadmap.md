@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: 'What is planned for the Turing Pi 2 BMC firmware and what has shipped: 11 open ideas ordered by your vote, proposed and voted on in GitHub Discussions.'
+description: 'What is planned for the Turing Pi 2 BMC firmware and what has shipped: 12 open ideas ordered by your vote, proposed and voted on in GitHub Discussions.'
 slug: roadmap
 tableOfContents: false
 tp:
@@ -10,15 +10,15 @@ tp:
 <div class="tp-hero-band">
 
 <span class="tp-eyebrow">Roadmap</span>
-# 11 things planned. Your vote orders them.
+# 12 things planned. Your vote orders them.
 
 <p>Every card is a GitHub Discussion. Upvote the ones you want and this page reorders itself: the votes are read every hour, so a vote cast now is on the page within one. Not on the list? <a href="https://github.com/excavador-turing/BMC-Firmware/discussions/new?category=ideas">Propose it</a> — a sentence about the problem is enough.</p>
 
 </div>
 
 <div class="tp-proof">
-<div><b>11</b><span>planned, ordered by votes</span></div>
-<div><b>34</b><span>votes cast, read hourly</span></div>
+<div><b>12</b><span>planned, ordered by votes</span></div>
+<div><b>35</b><span>votes cast, read hourly</span></div>
 <div><b>2</b><span>shipped from this list</span></div>
 </div>
 
@@ -34,6 +34,7 @@ tp:
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/174"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Version update notification</span><span class="tp-idea__what">- **BMC-Firmware:** report fix releases of the two bases the image is built on, and nothing else.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/177"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">MCP Interface</span><span class="tp-idea__what">I have been away from development of the BMC for a while.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/186"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">ge0 and ge1 LAG bonding modes - add static LAG (balance-xor) option</span><span class="tp-idea__what">Currently the ge0 and ge1 port bonding only supports 802.3ad.</span><span class="tp-idea__status">Open</span></a>
+<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/198"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">OIDC login</span><span class="tp-idea__what">would be nice to be able to login to the webui through oidc authority (zitadel, authentic etc)</span><span class="tp-idea__status">Open</span></a>
 </div>
 
 Something broken rather than missing? [Report it](/feedback/), and read [what is and isn't fixed](/reference/known-faults/) first, because it may already be there with a ticket.
@@ -62,7 +63,7 @@ One post per firmware release, from the repositories' own changelogs — [all of
 
 A feature is a ticket in the maintainer's tracker, a Discussion here, and then a page under [Features](/features/) with the numbers that prove it — in that order. The [known-faults page](/reference/known-faults/) is the other half of this one: what is wrong today, with the ticket that tracks it. A roadmap that lists only what is coming is advertising.
 
-Votes read 16 December 2026 by `just refresh-roadmap`, which runs every hour.
+Votes read 17 December 2026 by `just refresh-roadmap`, which runs every hour.
 
 <div class="tp-next">
 <a href="/news/"><b>What shipped →</b><span>One post per firmware release, newest first.</span></a>
