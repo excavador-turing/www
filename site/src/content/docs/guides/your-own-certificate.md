@@ -81,6 +81,12 @@ refuses with the reason if any of that is wrong, having written nothing.
 **It takes effect on the next connection, with no restart.** Open sessions are
 not dropped, including the one that installed it.
 
+**A certificate from a public CA comes with intermediates** (Let's Encrypt's
+`fullchain.pem`, for example): install the leaf followed by its intermediates
+in one PEM, and the board serves the whole chain. Since v2.62.1 it keeps that
+chain across a reboot. Before, it served only the leaf after the BMC
+restarted, and curl and `tpi` refused it.
+
 :::tip[The key is never written to a log]
 
 This takes a JSON body on its own path rather than the legacy
