@@ -52,11 +52,11 @@ Voted for, built, released. Each card still opens its discussion.
 One post per firmware release, from the repositories' own changelogs — [all of them](/news/), or [by feed](/feed.xml).
 
 <div class="tp-releases">
+<a href="/news/v2.62.1/"><b>v2.62.1</b><span>18 December 2026</span></a>
 <a href="/news/v2.62.0/"><b>v2.62.0</b><span>18 December 2026</span></a>
 <a href="/news/v2.61.0/"><b>v2.61.0</b><span>15 December 2026</span></a>
 <a href="/news/v2.60.0/"><b>v2.60.0</b><span>9 December 2026</span></a>
 <a href="/news/v2.59.1/"><b>v2.59.1</b><span>8 December 2026</span></a>
-<a href="/news/v2.59.0/"><b>v2.59.0</b><span>6 December 2026</span></a>
 </div>
 
 ## How a thing gets from here to there

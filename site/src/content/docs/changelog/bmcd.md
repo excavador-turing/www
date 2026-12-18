@@ -1,15 +1,47 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 65 entries, newest 2.52.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 66 entries, newest 2.52.1, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.52.0**, 6 December 2026. 65 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.52.1**, 18 December 2026. 66 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>2.52.1 — 18 December 2026</summary>
+
+Thank you, Ed Marshall ([@logic](https://github.com/logic)), for finding and
+fixing the certificate chain
+([#106](https://github.com/excavador-turing/bmcd/pull/106)). With Let's
+Encrypt certificates on a BMC, the chain went missing at the first reboot.
+
+**Fixed**
+
+- **An installed certificate keeps its chain across a restart.** The install
+  endpoint serves the leaf and intermediates it is given straight away and
+  writes them all to the certificate file, but startup read only the first
+  certificate from that file. After a BMC reboot the board served a CA-issued
+  certificate with no intermediate, and clients that do not fetch
+  intermediates themselves (curl, tpi, most libraries) refused it. Startup now
+  loads the whole chain, as does the reset to the board's own certificate.
+
+**Security**
+
+- **`serde_json` 1.0.157, from 1.0.154.** Three advisories against the
+  older version: parsing a `Value` from untrusted input could overflow the
+  stack ([RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659)),
+  deserializing a `RawValue` from a `Map` skipped JSON validation
+  ([RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650)), and a
+  `bool` map key could produce an error message that is not UTF-8
+  ([RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649)). The
+  daemon parses the JSON bodies of API requests with it. Only `Cargo.lock`
+  changes.
+
+</details>
+
+<details class="note">
 <summary>2.52.0 — 6 December 2026</summary>
 
 **Changed**

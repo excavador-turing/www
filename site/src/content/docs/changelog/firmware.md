@@ -1,13 +1,13 @@
 ---
 title: BMC-Firmware
-description: 'Every BMC-Firmware release and what changed in it: 60 entries, newest v2.62.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-Firmware release and what changed in it: 61 entries, newest v2.62.1, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/firmware
 tableOfContents: false
 ---
 
 The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.
 
-Newest release **v2.62.0**, 18 December 2026. 60 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v2.62.1**, 18 December 2026. 61 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 [Every release on GitHub](https://github.com/excavador-turing/BMC-Firmware/releases) carries a `.tpu` OTA package, an `.img` recovery image and a `SHA256SUMS` to check them against. New ones come through [the feed](/feed.xml).
 
@@ -21,6 +21,39 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
+<summary>v2.62.1 — 18 December 2026</summary>
+
+Pins **bmcd 2.52.1** (v2.62.0 had 2.52.0). BMC-UI 4.10.0, tpi 2.1.0, Linux
+6.18.67 and Buildroot 2025.02.20 are unchanged. A patch release.
+
+Thank you, Ed Marshall ([@logic](https://github.com/logic)), for finding and
+fixing the lost certificate chain
+([bmcd#106](https://github.com/excavador-turing/bmcd/pull/106)).
+
+**Fixed**
+
+- **A certificate installed with its chain keeps that chain after a reboot.**
+  Installing a CA-issued certificate (Let's Encrypt, for example) with its
+  intermediates served the whole chain straight away and saved all of it, but
+  bmcd read back only the first certificate when it started. After any reboot
+  of the BMC the board served its certificate with no intermediate, and
+  clients that do not fetch intermediates themselves (curl, `tpi`, most
+  libraries) refused the connection. bmcd now loads the whole chain at
+  startup, and when the board goes back to its own certificate. Nothing needs
+  doing after the update: the saved file already holds the chain.
+
+**Security**
+
+- **bmcd's `serde_json` is 1.0.157, from 1.0.154**
+  ([bmcd#107](https://github.com/excavador-turing/bmcd/pull/107)). Three
+  advisories against the older version, among them a stack overflow when
+  parsing untrusted input
+  ([RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659)).
+  bmcd parses the JSON bodies of API requests with it.
+
+</details>
+
+<details class="note">
 <summary>v2.62.0 — 18 December 2026</summary>
 
 A firmware update, and its rollback, are now kexecs like any other reboot of
