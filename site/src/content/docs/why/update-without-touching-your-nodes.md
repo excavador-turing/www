@@ -34,7 +34,7 @@ before it is kept.
 
 ## Measured on a nine-node cluster
 
-**On a Turing Pi 2 v2.5.** A v2.5 latches the node power rails, so a BMC that restarts leaves them as they were. A v2.4 has no latch and drives the rails from the BMC's own pins, so on a v2.4 any BMC reboot power-cycles all four nodes, whatever the daemon does, and they should be shut down first. Everything on this page was measured on v2.5 boards; I have no v2.4 to measure. See [the fault entry](/reference/known-faults/#the-reboot-dialog-told-v24-owners-their-nodes-keep-running).
+**On a Turing Pi 2 v2.5.** A v2.5 latches the node power rails, so a BMC that restarts leaves them as they were. A v2.4 has no latch and drives the rails from the BMC's own pins, so on a v2.4 any reboot that goes through U-Boot power-cycles all four nodes, whatever the daemon does. See [the fault entry](/reference/known-faults/#the-reboot-dialog-told-v24-owners-their-nodes-keep-running). Until v2.62.0 the reboot into an update, and the rollback reboot, both went through U-Boot. From v2.62.0 they are kexecs, like any other BMC reboot, so a v2.4 should keep its nodes powered through them. The reboot into an update is run by the firmware being replaced, so this starts with the update *after* v2.62.0; shut the nodes down for the update into v2.62.0 itself. Everything on this page was measured on v2.5 boards; I have no v2.4 to measure, and until a v2.4 owner reports an update that kept the nodes running ([#199](https://github.com/excavador-turing/BMC-Firmware/issues/199)), shutting them down before an update stays the safe choice there.
 
 Board B was upgraded from stock firmware to this fork while its four modules
 were running Kubernetes workloads, including an etcd member of the cluster's
