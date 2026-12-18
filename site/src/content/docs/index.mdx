@@ -53,7 +53,7 @@ Upstream promotes a new image the moment it boots, which proves the kernel start
 
 ## Patch the BMC, leave the cluster alone
 
-Upstream power-cycles all four compute modules to update the management computer beside them. This fork leaves their rails alone, so patching the board that manages your cluster does not take the cluster down. Measured on a Turing Pi 2 v2.5; a v2.4 drives its node rails from the BMC itself, so there any BMC reboot power-cycles all four.
+Upstream power-cycles all four compute modules to update the management computer beside them. This fork leaves their rails alone, so patching the board that manages your cluster does not take the cluster down. Measured on a Turing Pi 2 v2.5; a v2.4 drives its node rails from the BMC itself, and keeps them through an update only from the one after v2.62.0.
 
 <div class="tp-proof">
 <div><b>0</b><span>modules power-cycled by a BMC update</span></div>

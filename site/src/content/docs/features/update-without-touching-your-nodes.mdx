@@ -57,7 +57,7 @@ import { FeatureScreen } from '~/components/macros';
 
 ## The argument
 
-Upstream cycles the modules because its update path resets the board's USB multiplexer and power rails together. Separating them is most of the change. **Measured on a v2.5, which latches the node rails;** a v2.4 drives them from the BMC's pins, so any BMC reboot power-cycles all four nodes ([the fault](/reference/known-faults/#the-reboot-dialog-told-v24-owners-their-nodes-keep-running)).
+Upstream cycles the modules because its update path resets the board's USB multiplexer and power rails together. Separating them is most of the change. **Measured on a v2.5, which latches the node rails;** a v2.4 drives them from the BMC's pins, so any reboot through U-Boot power-cycles all four nodes ([the fault](/reference/known-faults/#the-reboot-dialog-told-v24-owners-their-nodes-keep-running)). From the update after v2.62.0, an update and its rollback reboot by kexec and should leave them powered on a v2.4 too, not yet tested there; the update into v2.62.0 still cycles them.
 
 [The full argument, with every measurement →](/why/update-without-touching-your-nodes/)
 

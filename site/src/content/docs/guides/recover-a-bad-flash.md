@@ -32,7 +32,8 @@ and in full, from the board's own log:
 ```
 
 About 35 seconds, and the compute modules kept running throughout (on a v2.5;
-a v2.4 power-cycles them on any BMC reboot). There is
+a v2.4 power-cycled them while the rollback went through U-Boot, and a rejected
+image of v2.62.0 or later rolls back by kexec, not yet tested on a v2.4). There is
 nothing to do except find out why the image was bad.
 
 The log is `/mnt/overlay/postupdate.log`, and it survives the rollback it

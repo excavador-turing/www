@@ -21,14 +21,17 @@ are asked:
 3. Is this the image that was staged, and does it serve metrics?
 
 If any answer is no, the board reboots. That is the entire rollback: nothing
-has been renamed yet, so U-Boot boots the volume still called `rootfs` — the
+has been renamed yet, so the reboot boots the volume still called `rootfs` — the
 old image — and the `nextboot` variable that steered this boot is one-shot and
 already consumed. The next boot has no `postupdate` in its command line, so
-the gate does nothing and there is no loop.
+the gate does nothing and there is no loop. From v2.62.0 that reboot is a
+kexec, as U-Boot would boot it; before, it went through U-Boot.
 
-A false rollback costs one extra BMC reboot. That does not power-cycle the
-compute modules, so the cost of being wrong is small and the direction is
-safe.
+A false rollback costs one extra BMC reboot. On a v2.5 that does not
+power-cycle the compute modules. On a v2.4 it did while the rollback went
+through U-Boot; a rejected image of v2.62.0 or later rolls back by kexec and
+should leave them powered, not yet tested on a v2.4. Either way the cost of
+being wrong is small and the direction is safe.
 
 ## It has actually said no
 
