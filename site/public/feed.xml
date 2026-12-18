@@ -5,8 +5,75 @@
   <link href="https://turingpi.xyz/feed.xml" rel="self"/>
   <link href="https://turingpi.xyz/news/"/>
   <id>https://turingpi.xyz/feed.xml</id>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
+  <entry>
+    <title>Firmware v2.62.0: Updates reboot by kexec too, so a v2.4 board's nodes keep their power from the next update on</title>
+    <link href="https://turingpi.xyz/news/v2.62.0/"/>
+    <id>tag:turingpi.xyz,2026-12-18:firmware/2.62.0</id>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="text">A firmware update, and its rollback, are now kexecs like any other reboot of
+the BMC, so a v2.4 board no longer switches its nodes off for them, starting
+with the update after this one. Only `/sbin/kexec-reboot` changes. bmcd 2.52.0,
+BMC-UI 4.10.0, tpi 2.1.0, Linux 6.18.67 and Buildroot 2025.02.20 are
+unchanged. A minor release, not a patch: updates take a new boot path.
+
+Tested on a v2.5 board over six reboots. An update staged and then rebooted
+into was a kexec, including one staged in the same boot that promoted the
+previous update. A rejected update rolled back by kexec too. Every node's
+uptime kept growing throughout. Not yet tested on a v2.4 board, where it
+matters: reports are welcome.
+
+Thank you, dojo-major, for the report from the Turing Pi Discord that started
+this ([#199](https://github.com/excavador-turing/BMC-Firmware/issues/199)).
+Thank you, [@j0ju](https://github.com/j0ju), for the kexec reboot of v2.58.0
+that this builds on, and to everyone with a v2.4 board who offered to test.
+
+### Fixed
+
+- **A firmware update and its rollback are kexecs too, so a v2.4 board keeps
+  its nodes powered through them
+  ([#199](https://github.com/excavador-turing/BMC-Firmware/issues/199)).**
+  `/sbin/kexec-reboot` used to refuse whenever `nextboot` was armed or the
+  boot was a tentative one, and leave those reboots to U-Boot; on a v2.4 board
+  the reset of U-Boot's path switches every node off. It now boots what U-Boot
+  would boot next. With a staged update it attaches `rootfs_new` read-only,
+  takes the kernel and device tree from its FIT and checks both against the
+  FIT's hashes, builds the command line that image's own boot script builds
+  (`ubi.block=0,rootfs_new` and `postupdate`), and deletes `nextboot` with
+  `fw_setenv` right before `kexec -e`, where U-Boot deletes it right before it
+  boots: a power cut in the tentative boot still brings back the old firmware
+  (#131). The reboot after a tentative boot, the rollback or any later reboot
+  of a promoted image, boots `rootfs` with `normalboot` the same way.
+  Everything it cannot read or does not expect falls back to U-Boot, as
+  before, and says why in `/mnt/overlay/kexec-reboot.log`: a `nextboot` other
+  than the one `osupdate` arms, a boot script of another shape, a running
+  command line its own boot script does not build, a hash mismatch, a delete
+  it cannot read back (the value is put back), a `kexec -e` that returns (put
+  back too, so U-Boot still boots the update).
+
+  The reboot into an update is run by the firmware being replaced, so this
+  takes effect from the update *after* this release: the update into this
+  release still goes through U-Boot, and on a v2.4 board still power-cycles
+  the nodes. Its rollback, if it is rejected, is already a kexec. A v2.5 board
+  kept its nodes powered either way. Not yet tested on a v2.4 board; until it
+  is, shutting the nodes down before an update on v2.4 stays the safe advice.
+  The comment in `S99postupdate` that said a rollback never power-cycles the
+  nodes now says when it does. Thanks to dojo-major for the report.
+
+### Documented
+
+- **A firmware update still power-cycles the nodes on a v2.4 board.** v2.58.0
+  made a reboot of the BMC a kexec, so the nodes keep their power, but an
+  update is not covered: the reboot into the staged firmware, and the rollback
+  reboot if it is rejected, both go through U-Boot, and on a v2.4 board that
+  reset switches every node off. v2.58.0's entry did not say so. A v2.5 board
+  keeps its nodes powered through both. The README's Reboots section said it,
+  with the advice to shut the nodes down before an update on v2.4; it now
+  describes the kexec of the Fixed entry above, which ends this for updates
+  from the next release on. Thank you for the report from the Turing Pi
+  Discord: an update from v2.59.0 to v2.61.0 rebooted all four RK1 nodes.</content>
+  </entry>
   <entry>
     <title>Firmware v2.61.0: Spanning tree works, and a bond of both cables carries about 1.7 Gbit/s</title>
     <link href="https://turingpi.xyz/news/v2.61.0/"/>
@@ -2204,70 +2271,5 @@ instead of flashing.
 - **tpi → 79ff091: the rename does not move your metrics history.** Renaming a
   board was described as carrying its metrics with it. The series carry no
   board name at all, so nothing moves, and the CLI stops claiming otherwise.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.23.0: TLS made usable — named, renewed, and every key served</title>
-    <link href="https://turingpi.xyz/news/v2.23.0/"/>
-    <id>tag:turingpi.xyz,2026-09-11:firmware/2.23.0</id>
-    <updated>2026-09-11T00:00:00Z</updated>
-    <content type="text">TLS, made usable rather than merely present.
-
-### Changed
-
-- **bmcd v2.30.0 → v2.32.0: the daemon offers TLS 1.3, with 1.2 as the
-  fallback** (SQU-136). Its acceptor was built from Mozilla's version 4
-  intermediate profile, which pins the maximum protocol version to TLS 1.2.
-  The board's OpenSSL is 3.5.7 and was capable of 1.3 the whole time.
-
-  Not housekeeping. Under TLS 1.2 a client's `supported_groups` extension
-  constrains the curve of the **server's** certificate as well as the key
-  exchange, so a client whose list stops at P-256 — Envoy's default — cannot
-  use a P-384 certificate at all. Every certificate in the estate these boards
-  run in is P-384, so the gateway in front of them failed every handshake and
-  both boards showed as unreachable behind a login page that worked perfectly.
-
-- **The self-signed certificate is one a client can actually trust, and it
-  renews itself.** The script that issues it, when nobody has installed a real
-  certificate, had four problems, each now fixed:
-
-  - It set **no subjectAltName**. Every browser since 2017 matches on the SAN
-    and ignores the common name, so that certificate could not be accepted by
-    any of them. A self-signed certificate nobody can choose to trust is
-    decoration. It now names the board's hostname, its `.local` name and every
-    global address it holds.
-  - It was valid for **30 days** — openssl's default, never passed — and only
-    ever regenerated when a file was missing. A board left running served an
-    expired certificate for as long as it stayed up; one here did for over a
-    year (SQU-115). It now issues for 825 days and reissues 30 days before
-    expiry, so neither a long uptime nor a month powered off produces an
-    expired certificate.
-  - It generated **RSA 4096** on a board with about 87 MB of usable RAM. Now
-    EC P-384, the estate's standing key type: stronger per bit, faster, smaller.
-  - Its pair check ran `openssl rsa -noout -modulus`, which **fails on any key
-    that is not RSA** — and the failure branch deletes both files and
-    regenerates. An operator installing an EC or Ed25519 certificate could have
-    it destroyed at the next boot. It now compares public keys, which works for
-    every key type, and **refuses to touch any certificate it did not issue**:
-    a certificate from a real CA is left exactly where it is, expired or not,
-    with a warning rather than a replacement.
-
-  Fifteen assertions cover this in CI, including the two that matter most: a
-  certificate this script did not issue comes out byte for byte unchanged.
-
-### Added
-
-- **`/metrics` says when the serving certificate expires** —
-  `bmcd_tls_certificate_expiry_timestamp_seconds` — and which key it is built
-  on, `bmcd_tls_certificate_info{key=&quot;ecdsa-p384&quot;}`. A number a scrape can
-  alert on is the difference between noticing an expiry and a calendar
-  reminder somebody stops reading. A date the daemon cannot parse reports no
-  series at all rather than a zero, which would read as 1970 and fire every
-  rule written against it.
-
-### Confirmed
-
-- **Every key an operator might install is served**, over TLS 1.3 and 1.2
-  alike: RSA, EC P-256, P-384 and P-521, and Ed25519. Already true, now a test
-  that performs a real handshake per key type against the real acceptor.</content>
   </entry>
 </feed>
