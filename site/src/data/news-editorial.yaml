@@ -504,3 +504,18 @@ v2.62.0:
     for the kexec reboot of v2.58.0 that this builds on; and everyone with a
     v2.4 board who offered to test. bmcd, tpi, BMC-UI, Buildroot and the
     kernel are unchanged.
+v2.62.1:
+  title: "A Let's Encrypt certificate keeps its chain after a reboot"
+  summary: >-
+    A certificate installed with its intermediates was served with the whole
+    chain straight away, but after any reboot of the BMC the board sent only
+    the leaf: bmcd read just the first certificate from the saved file when it
+    started. Clients that do not fetch intermediates themselves, curl and tpi
+    among them, then refused the connection. bmcd 2.52.1 loads the whole chain
+    at startup. Nothing needs doing after the update, because the saved file
+    already holds the chain. bmcd's serde_json also moves to 1.0.157, for
+    three advisories, one of them a stack overflow when parsing untrusted
+    input. Thank you, Ed Marshall
+    ([@logic](https://github.com/logic)), for finding and fixing the chain
+    ([bmcd#106](https://github.com/excavador-turing/bmcd/pull/106)). BMC-UI,
+    tpi, Buildroot and the kernel are unchanged.
