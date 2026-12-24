@@ -168,7 +168,9 @@ release.
 Release binaries are built for five targets — Linux (x86-64, aarch64), macOS
 (Intel and Apple silicon) and Windows — plus Debian packages for both Linux
 architectures, on the
-[releases page](https://github.com/excavador-turing/tpi/releases).
+[releases page](https://github.com/excavador-turing/tpi/releases). v3.1.1 has no
+file for Intel Macs; use
+[v3.1.0](https://github.com/excavador-turing/tpi/releases/tag/v3.1.0) there.
 
 The copy on the board needs nothing: it arrives with the firmware.
 
