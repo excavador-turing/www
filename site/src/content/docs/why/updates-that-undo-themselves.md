@@ -29,8 +29,9 @@ kexec, as U-Boot would boot it; before, it went through U-Boot.
 
 A false rollback costs one extra BMC reboot. On a v2.5 that does not
 power-cycle the compute modules. On a v2.4 it did while the rollback went
-through U-Boot; a rejected image of v2.62.0 or later rolls back by kexec and
-should leave them powered, not yet tested on a v2.4. Either way the cost of
+through U-Boot; a rejected image of v2.62.0 or later rolls back by kexec, and if
+the old firmware is v2.65.0 or later it should leave them powered, not yet
+tested on a v2.4. Either way the cost of
 being wrong is small and the direction is safe.
 
 ## It has actually said no

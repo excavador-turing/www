@@ -557,3 +557,18 @@ v2.64.0:
     confirm window for the switch outside 10 to 300 seconds is refused. Tested
     on two v2.5.2 boards, not on a v2.4 board. bmcd is 2.54.0, tpi 3.1.0 and
     BMC-UI 4.11.0. Buildroot and the kernel are unchanged.
+
+v2.65.0:
+  title: "Flash a CM5, and restarts that spare the nodes of a v2.4"
+  summary: >-
+    A Raspberry Pi CM5 can be flashed, and on a v2.4 board the daemon no longer
+    switches running nodes off and on again when it starts. Both are the work of
+    [@Ayuei](https://github.com/Ayuei), and
+    [@adberger](https://github.com/adberger) tested both on a v2.4 board and
+    fixed the restart of the daemon over SSH, which did not return. Thank you
+    both. The checksum file next to each image works with `sha256sum -c` now.
+    Before you update: flashing a CM5 needs about 12 MB of files that are not in
+    the image, and a v2.4 still cuts the power of its nodes when a restart goes
+    through U-Boot. Tested by us on two v2.5.2 boards, not on a v2.4 board and
+    not with a CM5. bmcd is 2.55.0 and tpi 3.1.1. BMC-UI, Buildroot and the
+    kernel are unchanged.
