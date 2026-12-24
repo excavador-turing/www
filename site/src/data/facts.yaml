@@ -23,7 +23,7 @@ releases:
     newest: v4.11.0
     count: 54
   tpi:
-    newest: v3.1.0
+    newest: v3.1.1
     count: 23
   total: 209
 features:
