@@ -188,6 +188,28 @@ after a node reboot, tell us in
 [#178](https://github.com/excavador-turing/BMC-Firmware/issues/178).
 [What the console does →](/features/a-console-to-every-module/)
 
+## Does a Raspberry Pi CM5 work?
+
+**It boots, in Turing's CM4 adapter.** A reader ran a CM5 (4 GB, 16 GB eMMC,
+Raspberry Pi OS Lite) in all four slots of a v2.4, one slot at a time, in an
+adapter marked `JETSON_CM4_BD_V12` (2026-12-23). Each run lasted 12 to 25
+minutes with the module idle. Load, a SATA drive, mini-PCIe cards and HDMI were
+not tested, and neither was a v2.5.
+
+Two lines in `config.txt` on the boot partition matter:
+
+- `dtoverlay=pcie-32bit-dma-pi5` for slot 4. Without it the USB 3.0 chip there
+  hung and booting took over three minutes; with it, 11 seconds.
+- `enable_uart=1` for the console, as on a CM4.
+
+**Do not expect the M.2 slot to work.** The CM5 has one PCIe lane, and this
+adapter connects it to the slot's other device: mini-PCIe on nodes 1 and 2, SATA
+on node 3, USB 3.0 on node 4. The CM5's own USB 3.0 does not reach the board's
+ports either.
+
+The released firmware cannot flash a CM5 yet. That is
+[bmcd#69](https://github.com/excavador-turing/bmcd/pull/69).
+
 ## Which board revisions does it run on?
 
 **v2.5.2**, on the two boards this fork is developed against, and **v2.4**,
