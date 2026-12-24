@@ -1,16 +1,16 @@
 ---
 title: tpi
-description: 'Every tpi release and what changed in it: 21 entries, newest v2.1.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every tpi release and what changed in it: 21 entries, newest v3.0.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/tpi
 tableOfContents: false
 ---
 
 The command-line client.
 
-Newest release **v2.1.0**, 25 November 2026. 21 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v3.0.0**, 24 December 2026. 21 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
-<summary>v3.0.0 — 24 December 2026 (no release of its own)</summary>
+<summary>v3.0.0 — 24 December 2026</summary>
 
 Safer logins, and failures that exit non-zero. This release is
 [@danste22](https://github.com/danste22)'s (Daniel Steinhauf) work, carried in
