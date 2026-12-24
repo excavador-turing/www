@@ -572,3 +572,17 @@ v2.65.0:
     through U-Boot. Tested by us on two v2.5.2 boards, not on a v2.4 board and
     not with a CM5. bmcd is 2.55.0 and tpi 3.1.1. BMC-UI, Buildroot and the
     kernel are unchanged.
+
+v2.66.0:
+  title: "A smaller kernel, with only what the board needs"
+  summary: >-
+    The kernel is packed tighter and has lost the parts this board never used,
+    so the update file is 1.9 MB smaller. The driver that writes an RK1 over USB
+    is built in now, and the kernel loads no modules at all. This is the work of
+    Daniel Steinhauf ([@danste22](https://github.com/danste22)). Thank you.
+    Before you update: the BMC can no longer use swap, load a kernel module,
+    open an IPv6 tunnel, or use a USB keyboard or mouse. `osupdate` also refuses
+    an argument that is not an image, and an update can be staged again after it
+    was cancelled. Tested on two v2.5.2 boards, not on a v2.4 board: there, shut
+    the nodes down cleanly first. bmcd, BMC-UI, tpi, Buildroot and the kernel
+    version are unchanged.
