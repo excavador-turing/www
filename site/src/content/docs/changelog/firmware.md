@@ -1,13 +1,13 @@
 ---
 title: BMC-Firmware
-description: 'Every BMC-Firmware release and what changed in it: 64 entries, newest v2.65.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-Firmware release and what changed in it: 65 entries, newest v2.66.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/firmware
 tableOfContents: false
 ---
 
 The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.
 
-Newest release **v2.65.0**, 24 December 2026. 64 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v2.66.0**, 24 December 2026. 65 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 [Every release on GitHub](https://github.com/excavador-turing/BMC-Firmware/releases) carries a `.tpu` OTA package, an `.img` recovery image and a `SHA256SUMS` to check them against. New ones come through [the feed](/feed.xml).
 
@@ -21,6 +21,67 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
+<summary>v2.66.0 — 24 December 2026</summary>
+
+**A smaller kernel, without the parts this board never used.** The update file is
+31.3 MB, 1.9 MB less than v2.65.0. The work is Daniel Steinhauf's
+([@danste22](https://github.com/danste22)); thank you.
+
+Pins are those of v2.65.0: bmcd 2.55.0, tpi 3.1.1 and BMC-UI 4.11.0. Linux
+6.18.67 and Buildroot 2025.02.20 are the same versions, but the kernel is built
+with a different configuration.
+
+Tested by us on two v2.5.2 boards, updated from v2.65.0: the image passed every
+check of the promotion gate, and all eight nodes kept running. On one of them we
+also made the board refuse the new image, and it went back to v2.65.0 by itself;
+restarted through U-Boot; and wrote to the eMMC of an RK1 over USB and read the
+same data back. **We did not test this firmware on a v2.4 board, and we did not
+flash a complete image to a module with it.**
+
+##### Before you update
+
+- **On a v2.4 board, wait, or shut the nodes down cleanly first.** The update
+  starts the new kernel from the running one (kexec). That works on our v2.5.2
+  boards. If it fails, the board restarts through U-Boot, and a v2.4 then cuts the
+  power of its nodes.
+- **The BMC can no longer use swap, load a kernel module, open an IPv6 tunnel
+  (SIT included), or use a USB keyboard or mouse.** IPv6 itself and the serial
+  console stay. If a script of yours on the board runs `swapon` or `modprobe`,
+  it will stop working. Mounting an NFS or CIFS (SMB) share did not work
+  before either.
+
+**Changed**
+
+- **The kernel is smaller.** It is compressed with xz instead of gzip, and the
+  parts listed above are gone, with the kernel crypto API for programs
+  (`AF_ALG`) and System V IPC, which nothing in the image needs. Written by
+  Daniel Steinhauf ([@danste22](https://github.com/danste22),
+  [#169](https://github.com/excavador-turing/BMC-Firmware/pull/169)).
+- **`rockusb`, the driver that writes an RK1's eMMC over USB, is built into the
+  kernel.** It was the only module, so the kernel no longer loads modules at
+  all, and `/lib/modules`, `/etc/modules` and `S92modules` are gone. The driver
+  is the same code. `post_build_nomodprobe.sh` takes `modprobe` out of
+  `S10mdev` and fails the build if that script is left wrong. Written by
+  Daniel Steinhauf
+  ([#170](https://github.com/excavador-turing/BMC-Firmware/pull/170)).
+- **The kexec reboot hook no longer requires the inittab `swapoff` line.**
+  `post_build_swap.sh` deletes that line, and the next build used to stop.
+  The exec step now sits just before `umount -a -r`.
+- **The shipped network file no longer runs `/etc/network/nfs_check`.** It only
+  mattered to a board whose root is on NFS. The script itself stays in the
+  image, because a network file saved by an earlier version still calls it.
+
+**Fixed**
+
+- **`osupdate` refuses an argument that is not an image.** `osupdate --help`, a
+  wrong path or an empty file used to stage an empty update for the next boot.
+- **An update can be staged again after it was cancelled.** In the boot right
+  after an update, a second staging failed with "File exists" until the BMC was
+  rebooted.
+
+</details>
+
+<details class="note">
 <summary>v2.65.0 — 24 December 2026</summary>
 
 **A CM5 can be flashed, and a v2.4 board keeps its nodes running when the BMC
@@ -2748,8 +2809,6 @@ TLS, made usable rather than merely present.
 > **The `tpi` change below is inert.** It describes behaviour v1.5.0 did not
 > have; v2.18.0 carries the version that does. Kept as written, because a
 > release note that quietly becomes true later teaches nobody anything.
-
-
 
 **Changed**
 

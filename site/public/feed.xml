@@ -8,6 +8,67 @@
   <updated>2026-12-24T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
   <entry>
+    <title>Firmware v2.66.0: A smaller kernel, with only what the board needs</title>
+    <link href="https://turingpi.xyz/news/v2.66.0/"/>
+    <id>tag:turingpi.xyz,2026-12-24:firmware/2.66.0</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <content type="text">**A smaller kernel, without the parts this board never used.** The update file is
+31.3 MB, 1.9 MB less than v2.65.0. The work is Daniel Steinhauf's
+([@danste22](https://github.com/danste22)); thank you.
+
+Pins are those of v2.65.0: bmcd 2.55.0, tpi 3.1.1 and BMC-UI 4.11.0. Linux
+6.18.67 and Buildroot 2025.02.20 are the same versions, but the kernel is built
+with a different configuration.
+
+Tested by us on two v2.5.2 boards, updated from v2.65.0: the image passed every
+check of the promotion gate, and all eight nodes kept running. On one of them we
+also made the board refuse the new image, and it went back to v2.65.0 by itself;
+restarted through U-Boot; and wrote to the eMMC of an RK1 over USB and read the
+same data back. **We did not test this firmware on a v2.4 board, and we did not
+flash a complete image to a module with it.**
+
+### Before you update
+
+- **On a v2.4 board, wait, or shut the nodes down cleanly first.** The update
+  starts the new kernel from the running one (kexec). That works on our v2.5.2
+  boards. If it fails, the board restarts through U-Boot, and a v2.4 then cuts the
+  power of its nodes.
+- **The BMC can no longer use swap, load a kernel module, open an IPv6 tunnel
+  (SIT included), or use a USB keyboard or mouse.** IPv6 itself and the serial
+  console stay. If a script of yours on the board runs `swapon` or `modprobe`,
+  it will stop working. Mounting an NFS or CIFS (SMB) share did not work
+  before either.
+
+### Changed
+
+- **The kernel is smaller.** It is compressed with xz instead of gzip, and the
+  parts listed above are gone, with the kernel crypto API for programs
+  (`AF_ALG`) and System V IPC, which nothing in the image needs. Written by
+  Daniel Steinhauf ([@danste22](https://github.com/danste22),
+  [#169](https://github.com/excavador-turing/BMC-Firmware/pull/169)).
+- **`rockusb`, the driver that writes an RK1's eMMC over USB, is built into the
+  kernel.** It was the only module, so the kernel no longer loads modules at
+  all, and `/lib/modules`, `/etc/modules` and `S92modules` are gone. The driver
+  is the same code. `post_build_nomodprobe.sh` takes `modprobe` out of
+  `S10mdev` and fails the build if that script is left wrong. Written by
+  Daniel Steinhauf
+  ([#170](https://github.com/excavador-turing/BMC-Firmware/pull/170)).
+- **The kexec reboot hook no longer requires the inittab `swapoff` line.**
+  `post_build_swap.sh` deletes that line, and the next build used to stop.
+  The exec step now sits just before `umount -a -r`.
+- **The shipped network file no longer runs `/etc/network/nfs_check`.** It only
+  mattered to a board whose root is on NFS. The script itself stays in the
+  image, because a network file saved by an earlier version still calls it.
+
+### Fixed
+
+- **`osupdate` refuses an argument that is not an image.** `osupdate --help`, a
+  wrong path or an empty file used to stage an empty update for the next boot.
+- **An update can be staged again after it was cancelled.** In the boot right
+  after an update, a second staging failed with &quot;File exists&quot; until the BMC was
+  rebooted.</content>
+  </entry>
+  <entry>
     <title>Firmware v2.65.0: Flash a CM5, and restarts that spare the nodes of a v2.4</title>
     <link href="https://turingpi.xyz/news/v2.65.0/"/>
     <id>tag:turingpi.xyz,2026-12-24:firmware/2.65.0</id>
@@ -2390,48 +2451,5 @@ this image adds on top of them.
   a person reading it is told the board is broken when the request was. The
   guards themselves were correct throughout; only the number on them was
   wrong.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.28.0: Who may reach this board, from the interface that asks for the password</title>
-    <link href="https://turingpi.xyz/news/v2.28.0/"/>
-    <id>tag:turingpi.xyz,2026-09-12:firmware/2.28.0</id>
-    <updated>2026-09-12T00:00:00Z</updated>
-    <content type="text">Pins bmcd 2.36.0 and BMC-UI 3.27.0; tpi is unchanged and already current.
-
-### Added
-
-- **Who may reach a board, from the interface that asks for the password.**
-  Settings gains a card for the two things that decide who gets in and which
-  until now existed only on the filesystem: the local password, and the
-  certificate authority whose client certificates may name an operator. It
-  shows how *you* got here first, because an operator arriving through the
-  fleet is not holding the board's password and the rest of the card reads
-  differently depending on which you are.
-
-  The daemon's rules appear as disabled controls rather than refusals after
-  the fact: the current password is required even from an operator a proxy
-  vouched for, twelve characters counted as characters, and &quot;stop trusting any
-  proxy&quot; is unavailable when you are authenticated by that proxy.
-
-### Fixed
-
-- **The fleet's serial console could not connect.** It refused before opening
-  a socket, demanding a session token the fleet has no reason to hold, while
-  every other tab on the same page answered normally. The certificate was
-  never involved: the browser talks to its own origin and never to a board.
-  Through the gateway the browser presents nothing, and the identity is
-  attached on a hop it is not part of.
-
-  Proved against bmc-1 through a stand-in for the gateway — `101 Switching
-  Protocols`, subprotocol `bmcd.serial.v1` — and then &quot;connected&quot; in a real
-  browser with zero console errors.
-
-### Note
-
-v2.26.0 and v2.27.0 were released without entries here. What they carried is
-recorded in the package hash files, which document every pin bump with its
-measurement: BMC-UI 3.25.0 (the SD card picker and two dead flash buttons) and
-3.26.0 (temperature on Board Health, an honest console hint), and bmcd 2.35.0
-(the catalogue refresh that could wedge for ever, and the on-disk listing).</content>
   </entry>
 </feed>
