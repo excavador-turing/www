@@ -17,7 +17,7 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.5",
     "@astrojs/starlight": "0.42.7",
-    "astro": "7.4.2",
+    "astro": "7.4.7",
     "astro-mermaid": "2.2.0",
     "mermaid": "12.2.0",
     "satteri": "0.10.5",
@@ -28,5 +28,11 @@
   },
   "devDependencies": {
     "wrangler": "4.156.0"
+  },
+  "resolutions": {
+    "node-gyp/tar": "8.0.2",
+    "hast-util-from-html/parse5": "8.1.1",
+    "svgo/css-select": "7.0.0",
+    "svgo/css-what": "8.1.0"
   }
 }
