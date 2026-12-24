@@ -65,6 +65,15 @@
    "summary": "If you run a private certificate authority \u2014 step-ca, your router's, your own \u2014 you can already trust its root in your browser and get a green padlock on anything it issues."
   },
   {
+   "number": 174,
+   "title": "Version update notification",
+   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/174",
+   "votes": 2,
+   "status": "Open",
+   "status_from": "default",
+   "summary": "- **BMC-Firmware:** report fix releases of the two bases the image is built on, and nothing else."
+  },
+  {
    "number": 22,
    "title": "OpenTelemetry: traces, logs and metrics over OTLP, opt-in",
    "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/22",
@@ -90,15 +99,6 @@
    "status": "Open",
    "status_from": "default",
    "summary": "The BMC controls power, flashing and the serial consoles of every node."
-  },
-  {
-   "number": 174,
-   "title": "Version update notification",
-   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/174",
-   "votes": 1,
-   "status": "Open",
-   "status_from": "default",
-   "summary": "- **BMC-Firmware:** report fix releases of the two bases the image is built on, and nothing else."
   },
   {
    "number": 177,

@@ -540,3 +540,20 @@ v2.63.0:
     command, on the board too; `force=0` and `allow_downgrade=0` in the API now
     mean no; and changing the password signs out every session. bmcd is 2.53.0
     and BMC-UI 4.10.1. Buildroot and the kernel version are unchanged.
+
+v2.64.0:
+  title: "Logins that stay open under attack, and less code"
+  summary: >-
+    Somebody who guesses passwords can no longer sign you out or keep a new
+    device out: an open session works on while its address is blocked, and logins
+    from new addresses wait their turn instead of being refused. A settings
+    backup finds SSH keys behind more links, and the two libraries with security
+    notices are up to date. The rest is a clean-up by Daniel Steinhauf
+    ([@danste22](https://github.com/danste22)), twelve pull requests in the
+    daemon, the interface and tpi: code that existed two or three times exists
+    once. Thank you. Before you update: a login from a new device can take up to
+    a minute while somebody is guessing passwords, more than eight password
+    checks at the same time from one address get a 429 for the rest, and a
+    confirm window for the switch outside 10 to 300 seconds is refused. Tested
+    on two v2.5.2 boards, not on a v2.4 board. bmcd is 2.54.0, tpi 3.1.0 and
+    BMC-UI 4.11.0. Buildroot and the kernel are unchanged.

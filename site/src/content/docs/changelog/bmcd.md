@@ -1,15 +1,168 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 67 entries, newest 2.53.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 69 entries, newest 2.55.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.53.0**, 24 December 2026. 67 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.55.0**, 24 December 2026. 69 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>2.55.0 — 24 December 2026</summary>
+
+Thank you, Ayuei ([@Ayuei](https://github.com/Ayuei)), for the
+flashing of a CM5 ([#69](https://github.com/excavador-turing/bmcd/pull/69)) and
+the fix to the restart of the daemon on a v2.4 board
+([#67](https://github.com/excavador-turing/bmcd/pull/67)). Thank you, adberger
+([@adberger](https://github.com/adberger)), for testing both on a v2.4 board,
+for the pinned payload build, and for
+[#136](https://github.com/excavador-turing/bmcd/pull/136).
+
+**Added**
+
+- **A CM5 can be flashed.** A module whose ROM answers as `0a5c:2712` (BCM2712)
+  used to time out with "the module's USB boot device ... did not appear":
+  only the BCM2711's `0a5c:2711` was recognised, and `rustpiboot` knows no
+  BCM2712. The new `rpiboot-2712` backend speaks Raspberry Pi's `usbboot`
+  protocol itself: `bootcode5.bin` to the ROM, then a file server that looks up
+  what the bootloader asks for instead of answering with one embedded file.
+  The module boots a ramdisk that exports its eMMC as USB mass storage, which
+  is found as SCSI vendor `mmcblk0` on the node's port. Flashing and
+  `advanced msd` both work this way. The module is followed through each
+  re-enumeration by its port chain, never by bus or by "the first BCM2712".
+- **`tools/cm5-payload`** builds and installs what a CM5 boots, from
+  Raspberry Pi's `usbboot` at a pinned commit, checked by sha256, with a
+  ramdisk of Debian's static busybox rebuilt around a small `init`. It is
+  about 12 MB, too much for the firmware image, so it lives on the overlay at
+  `/mnt/overlay/rpiboot-2712`. Without it a CM5 flash fails naming the missing
+  files; a CM4 needs none of it. Verified on a v2.4 board: two CM5s flashed,
+  eMMC exposed 14 s after power-on.
+  adberger ([@adberger](https://github.com/adberger)) repeated it on another
+  v2.4 board, where the payload also outlived a firmware update. Not tested: a
+  v2.5 board, a CM5 Lite, and a module with secure boot, which is not supported.
+
+**Changed**
+
+- **The boot device timeout names `0a5c:2712`** alongside the Rockchip and
+  BCM2711 IDs.
+
+**Fixed**
+
+- **Restarting the daemon on a v2.4 board no longer power-cycles every node.**
+  A v2.4 board has no latch to read back, so the daemon requested the four
+  enable lines at 0, which cut the power of every running node, then read them
+  as all off, took that for a cold boot and switched the persisted nodes back
+  on. It now requests the lines at what the kernel's node power devices
+  (`/sys/bus/platform/devices/nodeN-power/state`) were last set to: the state
+  the previous daemon left. This is the v2.4 half of #58, which did the same
+  for latching boards from the latch shadow. If a device cannot be read, the
+  daemon logs an error and requests the lines at 0 as before, which cuts the
+  power of running nodes. With the firmware's kexec reboot a node also keeps
+  running through a reboot of the BMC, an update included: tested on a v2.4
+  board with one CM5. A reset through U-Boot still powers the modules down
+  there; the persisted state is then restored as before.
+
+</details>
+
+<details class="note">
+<summary>2.54.0 — 24 December 2026</summary>
+
+**Changed**
+
+- **Temperature and cooling reads go through one sysfs reader and one thermal
+  walk.** Metrics, firmware volumes, NAND accounting and the fan control used
+  to each open `/sys` themselves. They now use `app/sysfs` and, for zones and
+  trip points, `app/thermal_info`. The numbers on `/metrics`, `/thermal` and
+  the fan control stay the same.
+- **The address document renders the bridge through the same function as the
+  file the board writes.** `AddressDocument::render` calls `render_with` with
+  the flat preset and the bond executor off, so the br0 stanza is not written
+  twice. That call emits no `post-up` lines. A stock DHCP file still matches
+  on significant lines. The bytes written at confirm are unchanged.
+- **Switch and address share one confirm-window state machine.** Apply,
+  confirm, revert and the timer live in `app/change_window.rs`. The address
+  still counts from the apply. The switch still waits until its uplink
+  forwards, and still gives up at the start ceiling. A successful switch
+  confirm now clears the previous revert record, which an address confirm
+  already did. An actor the request does not name is logged as
+  `unattributed` on the address handlers as well as the switch. The token
+  generator and the significant-line comparison of an interfaces file are
+  each one function.
+- **`tpi-selfupdate` and `osunstage` are run from one place.** The catalog,
+  the update check, the install path and unstage share `app/selfupdate.rs`.
+  The catalog still gives up at its deadline and still reads the exit status
+  before stdout. The update check still trusts a `{` line before the exit
+  status. The sentences and status codes a caller returns are unchanged.
+- **The firmware version, the kernel release, the EEPROM identity and the live
+  hostname are read in `app`.** About, system information, the catalog, the
+  upgrade worker, metrics and a settings export ask `app/bmc_info` and
+  `app/hostname`. The persisted hostname file is `hostname::HOSTNAME_FILE`.
+  About still drops only a trailing NUL or newline. The hostname endpoint
+  and a settings export still trim whitespace and leave a trailing NUL.
+  The strings on `/api/bmc` stay the same.
+- **The constant-time compare, the 64-character token, an X.509 name and a
+  document refusal each exist once.** Login and the local token share
+  `authentication/secret`. Access and TLS share `api/x509_name`. A switch
+  refusal and an address refusal are `app/refusal::Refusal`. The bytes of a
+  token, a compare and a refusal are unchanged.
+
+**Fixed**
+
+- **People behind one address no longer sign each other out.** A ban of an
+  address refused every session from it as well, and a page using a session
+  cleared the count of wrong passwords from the same address. An open session
+  now works during a ban, and only a correct password clears a count. A wrong
+  current password from a person behind a gateway counts against that person,
+  not against the gateway's address.
+- **A burst of logins no longer takes the CPU.** Every login ran its password
+  hash at once. Now one runs at a time and the others wait, at most eight for
+  one address; one more is a 429 that says to try again in a second. A check
+  that waited is not run if its address has been banned in the meantime.
+- **A settings backup finds SSH keys behind more links.** A `.ssh` link is now
+  followed the way the board follows it: through a link in the middle of its
+  path, and with more `..` than there are directories. The file that an `id_*`
+  link in a `.ssh` directory points at is left out too, whatever its name.
+- **A login that is under way ends with a password change.** A login checking
+  the old password while it was being changed still got a session. The stored
+  hash is now compared again before the session is made, also for Basic.
+- **Changing your own password does not forgive misses against another
+  account.** It cleared the caller's whole count, so somebody signed in could
+  guess another account's password without ever being banned. Now only the
+  misses against the changed account are forgotten.
+- **Guessing from many addresses no longer keeps you out.** Twenty wrong
+  passwords, from any addresses, made every address without a recent login wait
+  a minute, and somebody could renew that for as long as they liked. Such
+  addresses are now slowed down instead: 20 password checks at once, and then
+  one every three seconds for all of them together. The networks take turns and
+  so do the addresses in a network, so a login with the right password gets in,
+  after a minute at the most once it is in line. At most 20 checks wait; one
+  more is a 429 with `Retry-After`. Sessions and addresses that logged in
+  within a day are not slowed, and the ban of a single address is as before.
+- **A login forgives only the misses against the same account.** It cleared
+  every miss of its address, so somebody with an account could guess another
+  one from there without ever being banned. A miss with a mistyped user name
+  now stays on the count too, for a day after the last miss.
+
+**Security**
+
+- **actix-files 0.7.10**, the library that serves the web interface. It had two
+  notices: files next to the daemon could be read when the folder of the pages
+  is missing, and hidden files on Windows. The image always has that folder, so
+  no board is known to be affected. An empty `www:` in the configuration now
+  means the pages of the image.
+
+##### Dependencies
+
+- `actix-files` 0.6.10 to 0.7.10
+- `v_escape-base` 0.1.0, new
+- `v_htmlescape` 0.15.8 to 0.17.0
+- `winapi-util` 0.1.11, new
+
+</details>
+
+<details class="note">
 <summary>2.53.0 — 24 December 2026</summary>
 
 Most of this release is the work of Daniel Steinhauf
