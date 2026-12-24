@@ -129,9 +129,11 @@ $ for p in 22 80 443; do nc -z -w3 <bmc> $p && echo "$p open" || echo "$p closed
 ```
 
 If the kernel answers and every port is closed, there is no remote path back
-in. The board needs its power cut. That is the situation a hardware watchdog
-would fix, and this firmware does not arm one yet — see
-[what is and isn't fixed](/reference/known-faults/).
+in. The board needs its power cut. Since v2.67.0 a v2.5 board has a hardware
+watchdog, which resets a board that hangs completely. It does not help here
+while the rest of the system still runs, because it does not notice a single
+dead service — see
+[what is and isn't fixed](/reference/known-faults/#the-watchdog-does-not-see-everything-and-is-off-on-a-v24).
 
 ## If you gave the board an address you cannot reach
 

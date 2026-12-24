@@ -58,7 +58,7 @@ faults:
     - Flashing a module in slot 1 or 2 fails when a mini-PCIe card uses USB
     - Nothing shuts the board down if it overheats
     - The board can stop reading its own flash until you cut the power
-    - There is no watchdog
+    - The watchdog does not see everything, and is off on a v2.4
 roadmap:
   source: data/roadmap.json, written by `just refresh-roadmap` from the Ideas discussions
   as_of: 2026-12-25

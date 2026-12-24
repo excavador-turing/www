@@ -71,9 +71,11 @@ A failure at any of them reboots, which lands on the previous image because
 nothing has been renamed and the boot variable is one-shot.
 
 :::caution[What it does not prove]
-The gate only runs on an image that boots far enough to run it. One that
-hangs earlier still needs power cut, which hard-cuts the compute modules.
-A hardware watchdog is the fix and is not built yet.
+The gate only runs on an image that boots far enough to run it. Since v2.67.0
+a v2.5 board has a hardware watchdog for the time before that: an image that
+hangs after the watchdog has started is reset, and the previous image comes
+back. One that hangs even earlier, or on a v2.4 board, where the watchdog is
+off, still needs its power cut, which hard-cuts the compute modules.
 
 It also proves the daemon is *serving*, not that it is *correct in every
 respect*. On 2026-09-09 a board that had passed the gate cleanly went on

@@ -86,6 +86,14 @@ cat /proc/net/bonding/bond0
 
 In the output, `ge0` and `ge1` have the same aggregator ID.
 
+From firmware v2.67.0, the board also shows the switch port at the other end of each cable, if your switch speaks LLDP:
+
+```sh
+lldpcli show neighbors
+```
+
+Both cables must go to the same switch. Your switch also lists the board on both ports.
+
 ### What the bond gives you
 
 **One conversation stays on one cable.** The board and the switch each choose a cable for each pair of MAC and IP addresses. One transfer between two modules never runs faster than one cable, which is 1 Gbit/s. Several transfers between different pairs of modules can spread over both cables.

@@ -187,13 +187,26 @@ v2.63.0 or newer prints those lines, please say so in
 Thank you, [@nason](https://github.com/nason), for the report and the
 measurements in it.
 
-### There is no watchdog
+<a id="there-is-no-watchdog"></a>
 
-Everything above has the same last resort: a person walking to the rack. The
-SoC has a hardware watchdog and this firmware does not arm it, so a BMC whose
-userspace dies stays dead until someone cuts its power.
+### The watchdog does not see everything, and is off on a v2.4
 
-*Tracked as SQU-106, and it is the most valuable unbuilt thing on the list.*
+Since **v2.67.0** the board's hardware watchdog is on for v2.5 boards. When a
+kernel panic or a hard hang stops it for 16 seconds, the chip resets the board,
+and the compute modules keep running. We made the kernel of a v2.5.2 board
+panic on purpose (2026-12-24): SSH answered again after 38 seconds, and its four
+modules kept running.
+
+What it does not cover:
+
+* **A v2.4 board.** There the reset cuts the power of all four modules, so it is
+  off. `WATCHDOG=on` in `/etc/default/watchdog` switches it on if you prefer a
+  power cut to a dead BMC. We have not tested it on a v2.4.
+* **A single service that died.** While the rest of the system runs, the
+  watchdog is fed.
+* **The first seconds of a boot,** before its script starts.
+
+In those cases the last resort is still a person walking to the rack.
 
 ## Fixed, and worth knowing about
 

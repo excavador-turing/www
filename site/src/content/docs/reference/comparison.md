@@ -104,8 +104,11 @@ Upstream has no metrics endpoint, so it has no equivalent question.
 
 Honest gaps, not roadmap:
 
-- **A hardware watchdog.** The gate cannot save an image that hangs before it
-  runs. That still needs physical access.
+- **A watchdog that covers everything.** Since v2.67.0 the hardware watchdog
+  runs on v2.5 boards, and an image that hangs between its start and the gate
+  goes back by itself. A hang earlier in the boot still needs physical access,
+  and on a v2.4 board the watchdog is off, because its reset cuts the power of
+  the modules.
 - **A usable TLS certificate.** The daemon mints a self-signed one only when
   the files are *missing*; if it finds an expired one it uses it. The
   certificate on the reference board was issued June 2025 and **expired in
