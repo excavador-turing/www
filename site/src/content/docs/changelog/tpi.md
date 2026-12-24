@@ -10,6 +10,18 @@ The command-line client.
 Newest release **v3.1.1**, 24 December 2026. 23 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>Unreleased — merged, not yet on a board</summary>
+
+**Changed**
+
+- **A release no longer waits for a Mac.** GitHub sometimes has no free Mac
+  machine for hours. The Linux and Windows files are published without it, and
+  the two Mac files are added when there is one, usually within a day. This is
+  also how v3.1.1 gets its missing file for Intel Macs.
+
+</details>
+
+<details class="note">
 <summary>v3.1.1 — 24 December 2026</summary>
 
 **Fixed**
