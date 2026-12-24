@@ -1,13 +1,13 @@
 ---
 title: BMC-Firmware
-description: 'Every BMC-Firmware release and what changed in it: 63 entries, newest v2.64.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-Firmware release and what changed in it: 64 entries, newest v2.65.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/firmware
 tableOfContents: false
 ---
 
 The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.
 
-Newest release **v2.64.0**, 24 December 2026. 63 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v2.65.0**, 24 December 2026. 64 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 [Every release on GitHub](https://github.com/excavador-turing/BMC-Firmware/releases) carries a `.tpu` OTA package, an `.img` recovery image and a `SHA256SUMS` to check them against. New ones come through [the feed](/feed.xml).
 
@@ -21,7 +21,38 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
-<summary>Unreleased — merged, not yet on a board</summary>
+<summary>v2.65.0 — 24 December 2026</summary>
+
+**A CM5 can be flashed, and a v2.4 board keeps its nodes running when the BMC
+restarts.** Both come from the community and were tested on v2.4 boards there.
+Restarting the daemon over SSH returns again, and the checksum file next to each
+image works.
+
+Pins **bmcd 2.55.0** (v2.64.0 had 2.54.0) and **tpi 3.1.1** (3.1.0). BMC-UI
+4.11.0, Linux 6.18.67 and Buildroot 2025.02.20 are unchanged.
+
+Tested by us on two v2.5.2 boards, updated from v2.64.0: the image passed every
+check of the promotion gate, and all eight nodes kept running. On one of them,
+restarting the daemon over SSH returned after 2 seconds with its four nodes
+running. **We did not test this firmware on a v2.4 board**, and we have no CM5.
+[@adberger](https://github.com/adberger) tested both on a v2.4 board with their
+own build, and [@Ayuei](https://github.com/Ayuei) flashed two CM5s on another one.
+
+Thank you, Ayuei, for the CM5 flashing and the v2.4 fix, and adberger, for
+testing them and for the fix to the restart over SSH.
+
+##### Before you update
+
+- **Flashing a CM5 needs files that are not in the image.** They are about 12 MB.
+  [`tools/cm5-payload`](https://github.com/excavador-turing/bmcd/tree/v2.55.0/tools/cm5-payload)
+  in bmcd builds and installs them. A CM4 needs none of them.
+- **Not tested with a CM5:** a v2.5 board, a CM5 Lite, and whether those files
+  survive a factory reset. A module with secure boot is not supported.
+- **A v2.4 board still cuts the power of its nodes when the BMC resets through
+  U-Boot.** The nodes that were on are then switched on again. An update from
+  v2.61.0 or older goes that way, and so does any restart that falls back to
+  U-Boot. Shut the nodes down cleanly before you update, until you have seen one
+  update keep them running ([Reboots](https://github.com/excavador-turing/BMC-Firmware/blob/hive/README.md#reboots)).
 
 **Fixed**
 
