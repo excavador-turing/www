@@ -1,0 +1,24 @@
+// Renovate for the site. The rules are in BMC-Firmware/.github/renovate-shared.json5:
+// security fixes at once, everything else on Monday, a person merges.
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["github>excavador-turing/BMC-Firmware//.github/renovate-shared.json5"],
+
+  // devbox.json is left out on purpose: Node and Yarn are pinned there and in
+  // site/package.json, and move together, by hand.
+  enabledManagers: ["github-actions", "npm", "pip_requirements"],
+
+  // A package that comes in through another one is only in yarn.lock, and a
+  // security fix for it arrives here, with the weekly refresh of that file. The
+  // waiting time is handed to Yarn, which then ignores younger versions.
+  lockFileMaintenance: { enabled: true, schedule: ["before 7am on monday"] },
+  minimumReleaseAgePackageManagerSync: true,
+
+  packageRules: [
+    {
+      description: "Yarn goes with devbox.json",
+      matchDepTypes: ["packageManager"],
+      enabled: false,
+    },
+  ],
+}
