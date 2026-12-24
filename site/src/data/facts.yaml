@@ -24,8 +24,8 @@ releases:
     count: 52
   tpi:
     newest: v2.1.0
-    count: 20
-  total: 199
+    count: 21
+  total: 200
 features:
   source: features/*.mdx -- a feature is a page
   count: 11
