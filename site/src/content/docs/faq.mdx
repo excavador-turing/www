@@ -198,6 +198,17 @@ says so rather than implying a test matrix that does not exist.
 
 [What you need →](/guides/install/)
 
+## My case fan does not show up on a v2.4 board. Why?
+
+**The board cannot see it.** The case fan header on a v2.4 has two pins, 12 V
+and ground. There is no wire to set the speed and none to read it, so the fan
+runs at full speed and no firmware can report or slow it. The Cooling page has a
+fan to show only on a v2.5 or later, whose header has four pins.
+
+A v2.4 does have empty pads for a 4-pin header (J16) and a fan controller chip
+(U109, an EMC2301). Some owners solder both on. This firmware carries the driver
+and looks for the chip at boot, but I have no such board to test it on.
+
 ## The clock says "not synchronised". What now?
 
 Since v2.35.0 the Time card on the Maintenance page lists every source chrony knows and

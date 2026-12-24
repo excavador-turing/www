@@ -150,6 +150,36 @@ which is a weaker guarantee than a kernel trip.
 *No ticket yet. A `critical` trip is a device-tree change and wants a decision
 about what it should do at what temperature, not a number picked here.*
 
+### The board can stop reading its own flash until you cut the power
+
+**Reported on v2.61.0 and v2.62.1, twice in one week, on one v2.5.1 board. The
+cause is not proven yet.** Every read from the BMC's own flash that is not
+already in memory times out. The daemon keeps running from memory, so the board
+looks healthy at first; then files, and later commands such as `tpi`, fail with
+`Input/output error`. The compute modules are not involved.
+
+Check your board over SSH:
+
+```
+$ dmesg | grep ubi_io_read
+[432449.028560] ubi0 warning: ubi_io_read: error -110 while reading 65536 bytes from PEB 213:4096 ...
+```
+
+No output is the good answer. A second sign is the metrics page: it normally
+answers in about 0.05 s, and takes about 1.65 s once the fault has started.
+
+**What clears it:** cutting the board's power, which also cuts the compute
+modules, so shut them down first. A forced reset of the BMC alone did not bring
+the reporter's board back.
+
+The suspect is a fast read mode of the flash chip ("continuous read"), which the
+kernel turns on for this chip. The two boards this fork is developed on have
+flash of the same make and size, on v2.61.0, and showed none of this on
+2026-12-24 after 6 and 8 days up. If your board prints those lines, please say so in
+[#244](https://github.com/excavador-turing/BMC-Firmware/issues/244).
+Thank you, [@nason](https://github.com/nason), for the report and the
+measurements in it.
+
 ### There is no watchdog
 
 Everything above has the same last resort: a person walking to the rack. The
