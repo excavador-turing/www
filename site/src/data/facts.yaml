@@ -14,18 +14,18 @@ gate:
 releases:
   source: "changelog/*.md, written by `just refresh-changelog` from each repository's CHANGELOG.md"
   firmware:
-    newest: v2.63.0
-    count: 62
+    newest: v2.64.0
+    count: 63
   bmcd:
-    newest: 2.53.0
-    count: 67
+    newest: 2.55.0
+    count: 69
   ui:
-    newest: v4.10.1
-    count: 53
+    newest: v4.11.0
+    count: 54
   tpi:
-    newest: v3.0.0
-    count: 21
-  total: 203
+    newest: v3.1.0
+    count: 23
+  total: 209
 features:
   source: features/*.mdx -- a feature is a page
   count: 11
@@ -64,7 +64,7 @@ roadmap:
   as_of: 2026-12-24
   count: 12
   shipped: 2
-  votes: 35
+  votes: 36
   top: A hardware watchdog, so a hung daemon does not mean a trip to the rack
 platform:
   source: reference/comparison.md, measured on a running board

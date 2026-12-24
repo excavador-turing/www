@@ -18,7 +18,7 @@ tp:
 
 <div class="tp-proof">
 <div><b>12</b><span>planned, ordered by votes</span></div>
-<div><b>35</b><span>votes cast, read hourly</span></div>
+<div><b>36</b><span>votes cast, read hourly</span></div>
 <div><b>2</b><span>shipped from this list</span></div>
 </div>
 
@@ -28,10 +28,10 @@ tp:
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/29"><b class="tp-idea__votes">4<small>votes</small></b><span class="tp-idea__title">Manage the BMC&#x27;s SSH keys and change its password from the interface and the fleet</span><span class="tp-idea__what">The only way to put an SSH key on the BMC, or take one off, is to log in over SSH and edit <code>/root/.ssh/authorized_keys</code> by hand.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/46"><b class="tp-idea__votes">3<small>votes</small></b><span class="tp-idea__title">ACME against a private CA, so the certificate renews itself</span><span class="tp-idea__what">ACME is a protocol, not a company.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/26"><b class="tp-idea__votes">2<small>votes</small></b><span class="tp-idea__title">Choose the self-signed certificate&#x27;s key type and validity</span><span class="tp-idea__what">When no operator certificate is installed the board issues its own: EC P-384, real names, 825 days, renewed 30 days out.</span><span class="tp-idea__status">Open</span></a>
+<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/174"><b class="tp-idea__votes">2<small>votes</small></b><span class="tp-idea__title">Version update notification</span><span class="tp-idea__what">- **BMC-Firmware:** report fix releases of the two bases the image is built on, and nothing else.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--started" href="https://github.com/excavador-turing/BMC-Firmware/discussions/22"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">OpenTelemetry: traces, logs and metrics over OTLP, opt-in</span><span class="tp-idea__what">The board already exposes Prometheus metrics on their own credential-free listener, which is the right thing when the cluster is down.</span><span class="tp-idea__status">Designed, not started</span></a>
 <a class="tp-idea tp-idea--started" href="https://github.com/excavador-turing/BMC-Firmware/discussions/23"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">SD card: checksums computed on the board, upload, rename and move</span><span class="tp-idea__what">The interface can now list what is on the card and say which files can be written to a module (v3.25.0).</span><span class="tp-idea__status">Listing shipped in v3.25.0; the rest is open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/173"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Firmware Hardening</span><span class="tp-idea__what">The BMC controls power, flashing and the serial consoles of every node.</span><span class="tp-idea__status">Open</span></a>
-<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/174"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Version update notification</span><span class="tp-idea__what">- **BMC-Firmware:** report fix releases of the two bases the image is built on, and nothing else.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/177"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">MCP Interface</span><span class="tp-idea__what">I have been away from development of the BMC for a while.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/186"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">ge0 and ge1 LAG bonding modes - add static LAG (balance-xor) option</span><span class="tp-idea__what">Currently the ge0 and ge1 port bonding only supports 802.3ad.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/198"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">OIDC login</span><span class="tp-idea__what">would be nice to be able to login to the webui through oidc authority (zitadel, authentic etc)</span><span class="tp-idea__status">Open</span></a>
@@ -52,11 +52,11 @@ Voted for, built, released. Each card still opens its discussion.
 One post per firmware release, from the repositories' own changelogs — [all of them](/news/), or [by feed](/feed.xml).
 
 <div class="tp-releases">
+<a href="/changelog/firmware/"><b>Unreleased</b><span>merged, not yet on a board</span></a>
+<a href="/news/v2.64.0/"><b>v2.64.0</b><span>24 December 2026</span></a>
 <a href="/news/v2.63.0/"><b>v2.63.0</b><span>24 December 2026</span></a>
 <a href="/news/v2.62.1/"><b>v2.62.1</b><span>18 December 2026</span></a>
 <a href="/news/v2.62.0/"><b>v2.62.0</b><span>18 December 2026</span></a>
-<a href="/news/v2.61.0/"><b>v2.61.0</b><span>15 December 2026</span></a>
-<a href="/news/v2.60.0/"><b>v2.60.0</b><span>9 December 2026</span></a>
 </div>
 
 ## How a thing gets from here to there

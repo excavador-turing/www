@@ -1,13 +1,13 @@
 ---
 title: BMC-Firmware
-description: 'Every BMC-Firmware release and what changed in it: 62 entries, newest v2.63.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-Firmware release and what changed in it: 63 entries, newest v2.64.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/firmware
 tableOfContents: false
 ---
 
 The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.
 
-Newest release **v2.63.0**, 24 December 2026. 62 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v2.64.0**, 24 December 2026. 63 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 [Every release on GitHub](https://github.com/excavador-turing/BMC-Firmware/releases) carries a `.tpu` OTA package, an `.img` recovery image and a `SHA256SUMS` to check them against. New ones come through [the feed](/feed.xml).
 
@@ -21,6 +21,87 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
+<summary>Unreleased — merged, not yet on a board</summary>
+
+**Fixed**
+
+- **Restarting bmcd over SSH no longer ties it to that session.** `S94bmcd`
+  gives the daemon the console, as at boot, instead of the caller's pipes. Before,
+  the SSH command did not return, and after it was ended a firmware update could
+  fail to stage with exit 141. By adberger
+  ([@adberger](https://github.com/adberger),
+  [#249](https://github.com/excavador-turing/BMC-Firmware/pull/249)).
+
+</details>
+
+<details class="note">
+<summary>v2.64.0 — 24 December 2026</summary>
+
+**Logins that stay open under attack, and less code.** Somebody who guesses
+passwords can no longer sign you out or keep a new device out, a settings backup
+finds SSH keys behind more links, and the libraries with security notices are up
+to date. The rest is a clean-up of all three programs: code that existed two or
+three times exists once.
+
+Pins **bmcd 2.54.0** (v2.63.0 had 2.53.0), **tpi 3.1.0** (3.0.0) and **BMC-UI
+4.11.0** (4.10.1). Linux 6.18.67 and Buildroot 2025.02.20 are unchanged.
+
+Tested on two v2.5.1 boards, updated from v2.63.0: the image passed every check
+of the promotion gate, and all eight nodes kept running. On one of them, a switch
+and an address change that nobody confirmed went back by themselves, a confirm
+window of 5 seconds was refused, the fifth wrong password blocked its address for
+a minute, and of twelve wrong logins sent at once, two were told to try again in
+a second. That an open session keeps working during a block is covered by bmcd's
+own tests and was not tried on a board. Not tested on a v2.4 board.
+
+Thank you, Daniel Steinhauf ([@danste22](https://github.com/danste22)), for the
+whole clean-up: twelve pull requests in bmcd, tpi and BMC-UI.
+
+##### Before you update
+
+- **A login from a new device can take up to a minute** while somebody is
+  guessing passwords from many addresses. It waits its turn; it used to be
+  refused. The web interface waits long enough. A script should follow
+  `Retry-After` on a 429. An address that logged in within a day does not wait.
+- **More than eight password checks at the same time from one address** get a
+  429 for the rest. Use a session token in a script that sends many requests; a
+  token has no such limit.
+- **The fleet view opens a board on Dashboard**, the first page of the sidebar,
+  and no longer on Power Control.
+- **A confirm window for the switch outside the allowed range is refused** and
+  not pulled into the range.
+
+##### Components
+
+- **bmcd 2.54.0**, from 2.53.0 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.54.0/CHANGELOG.md)).
+- **tpi 3.1.0**, from 3.0.0 ([what changed](https://github.com/excavador-turing/tpi/blob/v3.1.0/CHANGELOG.md)).
+- **BMC-UI 4.11.0**, from 4.10.1 ([what changed](https://github.com/excavador-turing/BMC-UI/blob/v4.11.0/CHANGELOG.md)).
+
+**Changed**
+
+- **bmcd 2.54.0**
+  ([notes](https://github.com/excavador-turing/bmcd/blob/v2.54.0/CHANGELOG.md)):
+  people behind one address no longer sign each other out, one password hash
+  runs at a time, a login under way ends when the password changes, and a login
+  forgives only the misses of its own account.
+- **tpi 3.1.0**: `TPI_OUTPUT_JSON=1` works. Only `true` and `false` were
+  accepted before.
+- **BMC-UI 4.11.0**
+  ([notes](https://github.com/excavador-turing/BMC-UI/blob/v4.11.0/CHANGELOG.md)):
+  signing in waits as long as the board may make it wait, the Temperature card
+  no longer speaks of a fan the board does not have, and the switch and the
+  address show a refusal in the same way.
+
+**Security**
+
+- **A settings backup finds SSH keys behind more links**, and leaves out the
+  file such a link points at. Keep a backup as private as the board itself.
+- **actix-files 0.7.10 and axios 1.22.0**, the two libraries with security
+  notices. No way to use either notice on a board is known.
+
+</details>
+
+<details class="note">
 <summary>v2.63.0 — 24 December 2026</summary>
 
 **Fixes, most of them from the community.** A metrics scrape no longer reads the

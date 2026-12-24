@@ -1,15 +1,79 @@
 ---
 title: BMC-UI
-description: 'Every BMC-UI release and what changed in it: 53 entries, newest v4.10.1, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-UI release and what changed in it: 54 entries, newest v4.11.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmc-ui
 tableOfContents: false
 ---
 
 The web interface the board serves.
 
-Newest release **v4.10.1**, 24 December 2026. 53 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v4.11.0**, 24 December 2026. 54 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v4.11.0 — 24 December 2026</summary>
+
+**Changed**
+
+- **API types the generated schema already describes are aliases of it.**
+  Hostname, the NTP clock, the TLS certificate and access state follow
+  `schema.d.ts`. `APIResponse` is declared once. `factory_password` and the
+  chrony source stay local until the next `api:refresh`, because the pinned
+  document does not name them yet. Nothing on the page changes.
+- **A refusal is read in one place.** Toasts and the switch's validate prompt
+  both use `daemonReason`: problem+json `detail`, then the legacy
+  `response[0].result`, then a string body. The address check now catches a
+  refusal the same way the switch does, and shows that sentence. A legacy
+  envelope still shows the same words.
+- **The switch and the address share one pending change.** One apply body,
+  one debounce, one countdown, and one parser for unix seconds and the
+  daemon's time object. The countdown uses `counting_from` when the payload
+  has it, and otherwise `applied_at`, and it ticks once a second while a
+  change is pending. An out-of-range window disables Apply on the switch, as
+  it already did on the address. The switch no longer pulls that window into
+  range.
+- The fleet's board cards and tabs follow the active language and the same
+  formatting as the board pages. Uptime, promotion time, slots and ports use
+  the shared formatters, and the tabs are taken from the sidebar navigation so
+  their order and labels match. A board opened from the fleet now starts on
+  Dashboard, the first page of the sidebar, not on Power Control.
+- **The legacy envelope, an upload, a reboot, a byte count and the query
+  client each exist once.** `legacyGet`, `legacySet` and `guardedGet` are the
+  `opt=` calls and the "this daemon has no …" check. Both uploads post the
+  file through one helper. A reboot still closes its dialog before the
+  request. Byte sizes use `bytesLabel`. Locale strings that were a copy of
+  English are left out, so a change to `en.ts` shows through. The fleet still
+  does not retry a failed read, and the board application still does. The
+  reboot dialog stays its own component, because its button is the loading
+  button.
+
+**Fixed**
+
+- **Signing in waits as long as the board may make it wait.** While someone is
+  guessing passwords, bmcd lets a login from a new address wait its turn, for
+  up to a minute. The page gave up after 15 seconds and lost its place in the
+  line. It now waits 75 seconds. Any other login answers as fast as before.
+- **The Temperature card no longer speaks of a fan the board does not have.**
+  On a board with no fan it can control, the marks under the temperature were
+  headed "Fan steps up at", beside a card saying there is no such fan. They are
+  headed "Temperature thresholds" there. A board with no thermal sensor is told
+  that its fan runs at the last setting only when it reports a fan. Translated
+  in every locale.
+
+**Security**
+
+- **axios 1.22.0.** It fixes two security notices of the library that carries
+  the page's requests. The one that matters in a browser: a request path that
+  starts with a backslash or a tab could go to another host. The pages build
+  their paths from fixed text, so no way to use this is known here.
+
+##### Dependencies
+
+- `axios` 1.20.0 to 1.22.0
+- `proxy-from-env` 2.1.0, removed
+
+</details>
+
+<details class="note">
 <summary>v4.10.1 — 24 December 2026</summary>
 
 Five fixes. Daniel Steinhauf ([@danste22](https://github.com/danste22)) wrote

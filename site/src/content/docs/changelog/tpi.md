@@ -1,15 +1,46 @@
 ---
 title: tpi
-description: 'Every tpi release and what changed in it: 21 entries, newest v3.0.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every tpi release and what changed in it: 23 entries, newest v3.1.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/tpi
 tableOfContents: false
 ---
 
 The command-line client.
 
-Newest release **v3.0.0**, 24 December 2026. 21 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v3.1.0**, 24 December 2026. 23 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v3.1.1 — 24 December 2026 (no release of its own)</summary>
+
+**Fixed**
+
+- **`tpi ... | head -1` no longer panics.** When the reader of its output goes
+  away, `tpi` stops without a message and exits 141, as a program that
+  `SIGPIPE` ended does.
+
+</details>
+
+<details class="note">
+<summary>v3.1.0 — 24 December 2026</summary>
+
+**Changed**
+
+- **A legacy call, the y/N prompt, a cache path and `--json` each exist once.**
+  `fork::get` and `fork::set` are `fork::call` with `opt`. Tokens and pins
+  share `cache::cache_path`. `--json` prints through `printed_json`. The
+  address command still checks the daemon version first; the switch does not,
+  and its path calls still rely on the board's answer.
+  ([#45](https://github.com/excavador-turing/tpi/pull/45), thanks
+  [@danste22](https://github.com/danste22))
+
+**Fixed**
+
+- **`TPI_OUTPUT_JSON=1` works.** Only `true` and `false` were accepted, and any
+  other value stopped every command, as `TPI_INSECURE=1` did before 3.0.0.
+
+</details>
+
+<details class="note">
 <summary>v3.0.0 — 24 December 2026</summary>
 
 Safer logins, and failures that exit non-zero. This release is
