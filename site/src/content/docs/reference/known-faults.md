@@ -153,7 +153,7 @@ about what it should do at what temperature, not a number picked here.*
 ### The board can stop reading its own flash until you cut the power
 
 **Reported on v2.61.0 and v2.62.1, twice in one week, on one v2.5.1 board. The
-cause is not proven yet.** Every read from the BMC's own flash that is not
+cause is not proven yet. v2.63.0 stops using what we suspect.** Every read from the BMC's own flash that is not
 already in memory times out. The daemon keeps running from memory, so the board
 looks healthy at first; then files, and later commands such as `tpi`, fail with
 `Input/output error`. The compute modules are not involved.
@@ -173,9 +173,14 @@ modules, so shut them down first. A forced reset of the BMC alone did not bring
 the reporter's board back.
 
 The suspect is a fast read mode of the flash chip ("continuous read"), which the
-kernel turns on for this chip. The two boards this fork is developed on have
-flash of the same make and size, on v2.61.0, and showed none of this on
-2026-12-24 after 6 and 8 days up. If your board prints those lines, please say so in
+kernel turned on for this chip up to v2.62.1. Since v2.63.0 the kernel leaves it
+off, and a metrics scrape no longer reads the flash each time. Nobody has made
+the fault happen on demand, so this is a precaution and not a proven fix. It has a
+price: reading the whole 47 MB system image took 6.8 s on our board, against
+1.75 s before, and a boot took about 0.3 s longer. The two
+boards this fork is developed on have flash of the same make and size, and
+showed none of this on v2.61.0 after 6 and 8 days up (2026-12-24). If a board on
+v2.63.0 or newer prints those lines, please say so in
 [#244](https://github.com/excavador-turing/BMC-Firmware/issues/244).
 Thank you, [@nason](https://github.com/nason), for the report and the
 measurements in it.

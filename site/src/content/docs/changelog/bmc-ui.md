@@ -1,15 +1,64 @@
 ---
 title: BMC-UI
-description: 'Every BMC-UI release and what changed in it: 52 entries, newest v4.10.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-UI release and what changed in it: 53 entries, newest v4.10.1, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmc-ui
 tableOfContents: false
 ---
 
 The web interface the board serves.
 
-Newest release **v4.10.0**, 9 December 2026. 52 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v4.10.1**, 24 December 2026. 53 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v4.10.1 — 24 December 2026</summary>
+
+Five fixes. Daniel Steinhauf ([@danste22](https://github.com/danste22)) wrote
+three of them: the factory password page, the clock offset, and the config
+export. A fourth finishes the password change at the login page, and the fifth
+answers a question from "Tea, Earl Grey, Hot" (Discord) about the case fan.
+Thank you both.
+
+**Fixed**
+
+- **Changing the factory password leaves the gate and shows the board.** The
+  change itself succeeded, and the daemon's next read of `/bmc/access` reports
+  `factory_password: false`, but the page kept the cached access document, so
+  the gate stayed up. A reread that failed was treated as success too: the
+  form cleared and the page said the password had changed while the gate was
+  still up. The change now rereads `/bmc/access` and only then counts as
+  done. If that read fails, or the board still reports the factory password,
+  the form stays filled and the page says the password was saved but could
+  not be reloaded. Login already selected the Info page, and that page
+  appears once the gate is gone.
+- **After a password change the login page says why it is there.** The board
+  drops every session when the password changes, this browser's included, so a
+  page that signed in with a password is sent to log in again. That page now
+  says "Password changed. Sign in with the new password." in every language,
+  and the board refusing the old session is not reported as an error. Behind a
+  gateway, where the operator stays signed in, nothing changes. The note under
+  the password form no longer says that open sessions keep working.
+- **A clock offset of a few microseconds no longer reads as "-0.0 ms".** The
+  Time card multiplied `offset_seconds` by 1000 and rounded to one decimal, so
+  `-3.077e-6` seconds became "-0.0 ms". It now uses `offsetReading`, and the
+  locale string carries the unit (`µs` for microseconds) in every language.
+  The synchronised / not synchronised / unknown state is one component, shared
+  with the health card.
+- **The config export no longer offers an "include the metrics token" switch.**
+  The daemon ignores `secrets` and an export has no secrets key, so the
+  switch changed nothing. The parameter and the warning that the file was a
+  credential are gone with it.
+- **The Cooling page says so when the board has no fan it can control.** A fan
+  on a 2-pin header has 12 V and ground and nothing else, so the board
+  describes no cooling device, and the Fan Control card was a title over
+  nothing. It now says that the board reports no fan it can control, and that a
+  fan on a 2-pin header runs at full speed where the BMC cannot see it. The
+  card waits for the board's answer before it says this. Translated in every
+  locale. Thanks to "Tea, Earl Grey, Hot" (Discord), who asked why the case fan
+  was not registered.
+
+</details>
+
+<details class="note">
 <summary>v4.10.0 — 9 December 2026</summary>
 
 The name you gave each node now shows beside its number wherever a page
@@ -664,8 +713,8 @@ the daemon changed.
   ([BMC-Firmware#59](https://github.com/excavador-turing/BMC-Firmware/issues/59))
   and went looking at his board revision, when the daemon had refused the
   request over how it reads names — fixed in bmcd 2.38.3. From now on a
-  rejected request reads *"The board refused the question rather than the
-  layout: …"* with the daemon's reason, so the next reader is told which it
+  rejected request reads _"The board refused the question rather than the
+  layout: …"_ with the daemon's reason, so the next reader is told which it
   was.
 
 </details>
@@ -682,7 +731,7 @@ the daemon changed.
   Install button for the whole of that and nothing else, and a reader on
   Discord wondered whether to refresh (he did not need to; nothing is armed
   until the board says staged, and now the page says that too). The
-  candidate's button reads *Installing…* and a status line beneath the list
+  candidate's button reads _Installing…_ and a status line beneath the list
   gives "about 26 s, now at N" — the same shape as the reboot banner, and the
   number is measured the same way: a real install on board B, v2.37.0 from
   GitHub, 26 s wall on 2026-09-23. Past it the line says the board is still
@@ -730,7 +779,7 @@ the daemon changed.
 
 **Added**
 
-- **The demo can be *used*, not only read, on the one card whose subject is
+- **The demo can be _used_, not only read, on the one card whose subject is
   time passing.** Every write in the demo is refused -- a captured board
   cannot be changed -- and for the address card that made the feature
   unshowable: apply, a window running, a confirmation that must arrive over
@@ -742,7 +791,7 @@ the daemon changed.
   back.
 
   **The card is unchanged.** The interface still keeps no copy of the
-  daemon's rules: the new file is the demo's stand-in for the *board*, the
+  daemon's rules: the new file is the demo's stand-in for the _board_, the
   thing on the other side of the wire, and it exists only under
   `VITE_DEMO=1`. Its refusals and warnings are `address_document.rs`'s own
   words, so what the demo says is what a board would say. Nothing persists; a
@@ -768,14 +817,14 @@ the daemon changed.
 
 **Added**
 
-- **The BMC's address, from the Network tab.** An *Address* card beside
+- **The BMC's address, from the Network tab.** An _Address_ card beside
   Hostname: what the bridge has now (the DHCP lease, or the fixed address),
   DHCP or Static as two pills, and for static the address with its prefix,
   the gateway, the resolvers and a search domain. Every rule is the board's
   (`POST /network/address/validate` as you type); the card only checks that
   what was typed has the shape of an address. **Apply** and **Try it** work as
   they do for the switch: the address goes on the board and is not kept until
-  a confirmation reaches it -- *at the new address*, which means this page,
+  a confirmation reaches it -- _at the new address_, which means this page,
   reloaded there -- or the board puts the old one back by itself. Needs bmcd
   2.38.0; on an older daemon the card is not shown. Asked for from the
   Discord on 2026-09-21 by a user who had done it over SSH -- and whose board
@@ -783,7 +832,7 @@ the daemon changed.
 
 - **The Time card says what chrony thinks of each source**: selected,
   combined in, excluded, unreachable, refused for reporting itself
-  unsynchronised, or -- the case that actually happened -- *unresolved*: a
+  unsynchronised, or -- the case that actually happened -- _unresolved_: a
   name chrony was given and never managed to look up, because the board has
   no working resolver. Stratum, how many of the last eight polls answered, the
   offset, and which ones are yours. When nothing is selected it says what the
@@ -923,8 +972,8 @@ the daemon changed.
   device, its address and its MAC are one fact about one thing.
 
 - **Installing a certificate is behind a disclosure.** Two PEM boxes were
-  250 px of a card whose everyday job is answering *what certificate does this
-  board serve, and when does it expire*.
+  250 px of a card whose everyday job is answering _what certificate does this
+  board serve, and when does it expire_.
 
 - **The switch's link column reads `1 Gb`**, not `1000 Mb/s · full duplex` —
   which was most of the table's width and pushed it into a horizontal
@@ -1004,8 +1053,8 @@ the daemon changed.
 
 - **The Firmware tab shows the newest release per source, not three.** Four
   sources at three rows each was twelve rows of catalogue; the question the
-  page exists to answer is *is there something newer than what I am running,
-  and where from*. Each source now shows its newest, with **show all N**
+  page exists to answer is _is there something newer than what I am running,
+  and where from_. Each source now shows its newest, with **show all N**
   opening the rest of that source in place. Nothing on offer changed, only how
   much of it is open at once — and a source that returned an error still shows
   the error where its row would be, because an empty list and an unreadable
@@ -1075,8 +1124,8 @@ the daemon changed.
   a year later.
 
   **One table, not two.** Link state and VLAN membership were separate panels
-  about the same seven ports, so answering *is node 3's cable in, and which
-  network is it on* meant matching names between them. They are now one row
+  about the same seven ports, so answering _is node 3's cable in, and which
+  network is it on_ meant matching names between them. They are now one row
   per port: link, negotiated rate, untagged, tagged — with traffic and error
   counters one click away. The unprobed-port alarm moved with them, and the
   table still renders on a board whose daemon has no switch configuration at
@@ -1101,8 +1150,8 @@ the daemon changed.
   switch and starts a window; confirming is a second request, and the fact
   that it arrives at all is the proof that the new configuration works. If the
   page cannot reach the board there is nothing to press, the board puts the
-  old configuration back by itself, and the next load says *your change at
-  12:03 was put back because it was not confirmed in time*.
+  old configuration back by itself, and the next load says _your change at
+  12:03 was put back because it was not confirmed in time_.
 
   **The countdown does not start until the uplink forwards**, and the card
   says which of the two it is waiting on. Spanning tree holds a port for its
@@ -1122,7 +1171,6 @@ the daemon changed.
 
   Six locales. Needs a daemon with `/bmc/network/switch`; on an older board
   the card hides itself rather than appearing broken.
-
 
 **Added**
 
@@ -1163,7 +1211,6 @@ the daemon changed.
   in a 200, which the mutation reads as success, so without the guard the
   exhibit would raise a banner and eventually reload itself.
 
-
 **Changed**
 
 - **The console says why it failed, instead of listing three possibilities.**
@@ -1189,7 +1236,6 @@ the daemon changed.
   untrusted.
 
   Six locales. The demo never opens a socket, so it cannot reach the probe.
-
 
 **Added**
 
@@ -1243,7 +1289,7 @@ the daemon changed.
   of those read perfectly normal in this failure.
 
   The USB selector on the same card already showed `Flash` for that node. A
-  select says what you may *set*, not what is *wrong*, and says nothing about
+  select says what you may _set_, not what is _wrong_, and says nothing about
   the consequence or the remedy; the note beside the warning names both.
 
 **Changed**
@@ -1599,7 +1645,7 @@ the daemon changed.
 **Fixed**
 
 - **After an upload the interface offered a reboot that would have done
-  nothing** (SQU-134). The browser's upload was changed to *park* the image on
+  nothing** (SQU-134). The browser's upload was changed to _park_ the image on
   the SD card rather than install it, but the completion path still spoke the
   language of the old upload-and-stage flow: it opened a modal saying "to
   finalize the upgrade, a system reboot is necessary" and offered to do it.
@@ -1656,11 +1702,11 @@ the daemon changed.
 
 - **The console replays the module's scrollback when you open it** (SQU-156).
   It used to open blank however long the module had been running: the daemon
-  forwards only bytes that arrive *after* a subscriber joins, and the panel
+  forwards only bytes that arrive _after_ a subscriber joins, and the panel
   asked for nothing on connect. Meanwhile bmcd held the last 16 KiB the whole
   time and already served it.
 
-  The panel now reads that buffer and writes it into the terminal *before*
+  The panel now reads that buffer and writes it into the terminal _before_
   attaching the websocket, so history sits above live output rather than
   below it. Reading is free: the daemon copies the buffer rather than draining
   it, checked against a board, so this takes nothing away from the socket.
@@ -1686,7 +1732,7 @@ the daemon changed.
 **Changed**
 
 - **Reset network is red and confirms first** (SQU-161's colour rule). It was
-  lime, which in this interface means *safe to press* — and on a headless
+  lime, which in this interface means _safe to press_ — and on a headless
   board reached over that same network it is the control most able to end the
   session using it. The confirmation says exactly that, rather than asking
   "are you sure".
@@ -1711,6 +1757,7 @@ the daemon changed.
   general caution is shown rather than nothing. It appears only on v2.5, since
   a warning that is always on is one nobody reads, and it goes in the same
   change that closes SQU-105.
+
 - The rollback slot shows the version a reboot would land on, when bmcd 2.19.0
   reports one. Older daemons still say "not readable", which is what the board
   actually knows.
@@ -1778,14 +1825,14 @@ the daemon changed.
 
 - **Seven tabs, ordered by what a person is doing** (SQU-139): Overview, Nodes,
   Console, Network, Firmware, Settings, About. The old eight mixed what you
-  *look at* with what you *do*, and four of them — Nodes, Console, USB, Flash
+  _look at_ with what you _do_, and four of them — Nodes, Console, USB, Flash
   Node — were about the same four objects with no path between them.
 - **Info becomes Overview and changes nothing.** Storage, board health, and
   that is all. The metrics token, the fan and a REBOOT button moved to
   Settings; a destructive reboot at the foot of an information page is the
   wrong neighbourhood.
 - **The upload form parks the image instead of installing it** (SQU-134). It
-  used to *be* the install, which made it a second path that bypassed the
+  used to _be_ the install, which made it a second path that bypassed the
   version list — someone could upload one image and install another with the
   page never showing which. It now writes to the SD card and the image appears
   in the list like every other candidate.
@@ -1846,10 +1893,11 @@ the daemon changed.
   re-polls behind itself (bmcd 2.11.0), the page polls every two seconds while
   `refreshing` is set and stops when it clears. The spinner is on the button;
   the list underneath stays readable and scrollable.
+
 - **A failing `type=about` blanked the entire application.** `BasicInfo` is a
-  `useSuspenseQuery` mounted in the header of *every* route, wrapped in a bare
-  `<Suspense>`. Suspense handles a promise that is *pending*; one that is
-  *rejected* is thrown during render and passes straight through — so a single
+  `useSuspenseQuery` mounted in the header of _every_ route, wrapped in a bare
+  `<Suspense>`. Suspense handles a promise that is _pending_; one that is
+  _rejected_ is thrown during render and passes straight through — so a single
   failed request unwound past the header, past the route, and past the root,
   none of which had a boundary. A daemon that is briefly busy should cost the
   header, not the page someone is working on.

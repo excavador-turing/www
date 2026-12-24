@@ -519,3 +519,24 @@ v2.62.1:
     ([@logic](https://github.com/logic)), for finding and fixing the chain
     ([bmcd#106](https://github.com/excavador-turing/bmcd/pull/106)). BMC-UI,
     tpi, Buildroot and the kernel are unchanged.
+
+v2.63.0:
+  title: "Safer logins, and fewer reads of the board's own flash"
+  summary: >-
+    Most of this release is the work of one person: Daniel Steinhauf
+    ([@danste22](https://github.com/danste22)) reported and fixed more than
+    twenty points in the daemon, the interface, tpi and the firmware. Wrong
+    passwords now share one limit across addresses, settings files survive a
+    power cut while they are written, and tpi can take a password from a file. A
+    metrics scrape no longer reads the flash each time, and the kernel no longer
+    uses the fast read mode that is suspected in
+    [#244](https://github.com/excavador-turing/BMC-Firmware/issues/244),
+    where one v2.5.1 board stopped reading its own flash. The cause is not
+    proven, so please tell us if you still see it. Large flash reads are about
+    four times slower without that mode; on our v2.5.1 board the boot took 0.3 s
+    longer. Thank you, Mike Nason
+    ([@nason](https://github.com/nason)), for the report and the measurements
+    behind both. Before you update: tpi 3.0.0 exits 1 when the board refuses a
+    command, on the board too; `force=0` and `allow_downgrade=0` in the API now
+    mean no; and changing the password signs out every session. bmcd is 2.53.0
+    and BMC-UI 4.10.1. Buildroot and the kernel version are unchanged.
