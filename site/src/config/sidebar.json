@@ -172,6 +172,10 @@
             "link": "/reference/factory-firmware/"
           },
           {
+            "label": "Board I/O",
+            "link": "/reference/board-io/"
+          },
+          {
             "label": "Command line",
             "link": "/reference/cli/"
           },

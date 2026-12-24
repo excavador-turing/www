@@ -36,6 +36,7 @@ your board is; the references are there when a guide sends you to one.
 - **[The API](/reference/api/)** — OpenAPI 3.1, served by the board; [every operation](/reference/api/operations/) on one page
 - **[Command line](/reference/cli/)** — `tpi`, which reaches every endpoint above
 - **[Metrics](/reference/metrics/)** — every family the board exposes
+- **[Board I/O](/reference/board-io/)** — what each connector and BMC pin reaches, and where v2.4 and v2.5 differ
 - **[Upstream vs this fork](/reference/comparison/)** — row by row, with evidence, including where upstream is ahead
 - **[The factory firmware](/reference/factory-firmware/)** — what a board ships with, captured
 - **[What is and isn't fixed](/reference/known-faults/)** — the honest list, with tickets

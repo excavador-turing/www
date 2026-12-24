@@ -113,13 +113,15 @@ module's high-speed enumeration failing again and again with `error -71`, then
 CH340) on the same lines enumerated without trouble. A VID:PID that is not
 Rockchip's, next to `error -71`, is the signature.
 
-The cause, as far as I can tell: the mini-PCIe slots of nodes 1 and 2 carry
+The cause: the mini-PCIe slots of nodes 1 and 2 carry
 USB 2.0, and a device there shares the USB pair the BMC uses to flash the
 module. Two devices on one pair and the module cannot enumerate. This is
 electrical. The BMC has no control over the slot's power, reset or USB lines on
 v2.4 or v2.5; v2.5 has a per-node USB hub on the BMC side, but the clash is on
-the node side of its port. **This rests on the one report and on the firmware
-source and factory tests. I have not seen a schematic that confirms it.**
+the node side of its port. **The v2.4 schematic shows it:** mini-PCIe pins 36
+and 38 join the node's one USB pair through resistors, with no switch
+([adberger read it on 2026-12-24](https://github.com/excavador-turing/BMC-Firmware/issues/172)).
+For a v2.5 it still rests on the firmware source and the factory tests.
 
 Two ways round it:
 
