@@ -586,3 +586,17 @@ v2.66.0:
     was cancelled. Tested on two v2.5.2 boards, not on a v2.4 board: there, shut
     the nodes down cleanly first. bmcd, BMC-UI, tpi, Buildroot and the kernel
     version are unchanged.
+
+v2.67.0:
+  title: "Your switch knows the board, and a hung board restarts itself"
+  summary: >-
+    The board speaks LLDP on every switch port: a managed switch or a UniFi
+    controller shows which port it is on, and `lldpcli show neighbors` on the
+    board shows the other end of each cable. This is the work of David Flemström
+    ([@dflemstr](https://github.com/dflemstr)). Thank you. A v2.5 board that
+    hangs now restarts by itself after 16 seconds, and its nodes keep running;
+    on a v2.4 board this is off, because there the restart cuts the power of the
+    nodes. Before you update: a node that runs an LLDP daemon now sees the board
+    as its neighbour, not the switch behind it. Tested on two v2.5.2 boards, not
+    on a v2.4 board: there, shut the nodes down cleanly first if you can. bmcd,
+    BMC-UI, Buildroot and the kernel version are unchanged.

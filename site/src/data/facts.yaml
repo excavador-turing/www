@@ -14,8 +14,8 @@ gate:
 releases:
   source: "changelog/*.md, written by `just refresh-changelog` from each repository's CHANGELOG.md"
   firmware:
-    newest: v2.66.0
-    count: 65
+    newest: v2.67.0
+    count: 66
   bmcd:
     newest: 2.55.0
     count: 69
@@ -25,7 +25,7 @@ releases:
   tpi:
     newest: v3.1.1
     count: 23
-  total: 211
+  total: 212
 features:
   source: features/*.mdx -- a feature is a page
   count: 11
@@ -58,7 +58,7 @@ faults:
     - Flashing a module in slot 1 or 2 fails when a mini-PCIe card uses USB
     - Nothing shuts the board down if it overheats
     - The board can stop reading its own flash until you cut the power
-    - There is no watchdog
+    - The watchdog does not see everything, and is off on a v2.4
 roadmap:
   source: data/roadmap.json, written by `just refresh-roadmap` from the Ideas discussions
   as_of: 2026-12-25
