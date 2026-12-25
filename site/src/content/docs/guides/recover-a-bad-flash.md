@@ -89,11 +89,15 @@ really in this state.
 ## If an update is staged and you have changed your mind
 
 ```console
-$ fw_setenv nextboot
+$ tpi firmware unstage
 ```
 
-That clears the one-shot boot variable. The next boot is a normal one on the
-current image, and the staged image is simply never taken.
+The next boot is a normal one on the current image, and the staged image is
+never taken. The command clears the one-shot boot variable and removes the
+notes of the staged update. With nothing staged it says so. The board refuses
+it while an install is still writing, and while a new image is being checked on
+its first boot; try again later. The **Cancel staged update** button on the
+Firmware page does the same. Both need firmware v2.58.0 or newer.
 
 ## If the board answers but the interface is wrong
 
