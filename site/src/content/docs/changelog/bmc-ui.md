@@ -1,15 +1,38 @@
 ---
 title: BMC-UI
-description: 'Every BMC-UI release and what changed in it: 55 entries, newest v4.12.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-UI release and what changed in it: 56 entries, newest v4.13.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmc-ui
 tableOfContents: false
 ---
 
 The web interface the board serves.
 
-Newest release **v4.12.0**, 25 December 2026. 55 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v4.13.0**, 25 December 2026. 56 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>Unreleased — merged, not yet on a board</summary>
+
+**Added**
+
+- Local firmware uploads calculate and fill in the SHA-256 checksum in the
+  browser. You can paste an expected checksum to verify the file before
+  uploading it. By BolverBlitz ([@BolverBlitz](https://github.com/BolverBlitz),
+  [#95](https://github.com/excavador-turing/BMC-UI/pull/95)). Thank you.
+
+</details>
+
+<details class="note">
+<summary>v4.13.0 — 25 December 2026</summary>
+
+**Added**
+
+- An "SSH keys" card on the Security page. It lists the keys that may log in as
+  `root` over SSH, and adds and removes them. It needs bmcd v2.56.0 or newer.
+  On an older one the card says that the firmware is too old.
+
+</details>
+
+<details class="note">
 <summary>v4.12.0 — 25 December 2026</summary>
 
 **Added**

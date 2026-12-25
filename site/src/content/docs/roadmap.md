@@ -18,13 +18,13 @@ tp:
 
 <div class="tp-proof">
 <div><b>11</b><span>planned, ordered by votes</span></div>
-<div><b>38</b><span>votes cast, read hourly</span></div>
+<div><b>39</b><span>votes cast, read hourly</span></div>
 <div><b>3</b><span>shipped from this list</span></div>
 </div>
 
 <div class="tp-ideas">
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/27"><b class="tp-idea__votes">6<small>votes</small></b><span class="tp-idea__title">Remote syslog, and an audit line for every mutating API call</span><span class="tp-idea__what">Ship the board&#x27;s logs somewhere that survives it, and write one line per call that changes state — who, what, from where.</span><span class="tp-idea__status">Open</span></a>
-<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/29"><b class="tp-idea__votes">4<small>votes</small></b><span class="tp-idea__title">Manage the BMC&#x27;s SSH keys and change its password from the interface and the fleet</span><span class="tp-idea__what">The only way to put an SSH key on the BMC, or take one off, is to log in over SSH and edit <code>/root/.ssh/authorized_keys</code> by hand.</span><span class="tp-idea__status">Open</span></a>
+<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/29"><b class="tp-idea__votes">5<small>votes</small></b><span class="tp-idea__title">Manage the BMC&#x27;s SSH keys and change its password from the interface and the fleet</span><span class="tp-idea__what">The only way to put an SSH key on the BMC, or take one off, is to log in over SSH and edit <code>/root/.ssh/authorized_keys</code> by hand.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/46"><b class="tp-idea__votes">4<small>votes</small></b><span class="tp-idea__title">ACME against a private CA, so the certificate renews itself</span><span class="tp-idea__what">ACME is a protocol, not a company.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/26"><b class="tp-idea__votes">2<small>votes</small></b><span class="tp-idea__title">Choose the self-signed certificate&#x27;s key type and validity</span><span class="tp-idea__what">When no operator certificate is installed the board issues its own: EC P-384, real names, 825 days, renewed 30 days out.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/174"><b class="tp-idea__votes">2<small>votes</small></b><span class="tp-idea__title">Version update notification</span><span class="tp-idea__what">- **BMC-Firmware:** report fix releases of the two bases the image is built on, and nothing else.</span><span class="tp-idea__status">Open</span></a>

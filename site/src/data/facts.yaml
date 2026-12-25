@@ -17,15 +17,15 @@ releases:
     newest: v2.67.1
     count: 67
   bmcd:
-    newest: 2.55.1
-    count: 70
+    newest: 2.56.0
+    count: 71
   ui:
-    newest: v4.12.0
-    count: 55
+    newest: v4.13.0
+    count: 56
   tpi:
-    newest: v3.2.0
-    count: 24
-  total: 216
+    newest: v3.3.0
+    count: 25
+  total: 219
 features:
   source: features/*.mdx -- a feature is a page
   count: 11
@@ -63,7 +63,7 @@ roadmap:
   as_of: 2026-12-25
   count: 11
   shipped: 3
-  votes: 38
+  votes: 39
   top: Remote syslog, and an audit line for every mutating API call
 platform:
   source: reference/comparison.md, measured on a running board

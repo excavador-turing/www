@@ -1,15 +1,31 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 70 entries, newest 2.55.1, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 71 entries, newest 2.56.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.55.1**, 25 December 2026. 70 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.56.0**, 25 December 2026. 71 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>2.56.0 — 25 December 2026</summary>
+
+**Added**
+
+- **You can list, add and remove the BMC's SSH keys through the API**, at
+  `/api/bmc/access/ssh-keys`: `GET` lists them, `POST` adds one
+  (`{"key": "ssh-ed25519 AAAA... me@laptop"}`), `DELETE` removes one
+  (`{"fingerprint": "SHA256:..."}`, as `ssh-keygen -lf` prints it). These keys
+  log in as `root`. Ed25519, RSA, ECDSA 256 and the two security key types are
+  accepted. What you wrote in the file by hand stays as it is. Change the
+  factory password first. There is no web page and no `tpi` command for this
+  yet.
+
+</details>
+
+<details class="note">
 <summary>2.55.1 — 25 December 2026</summary>
 
 **Fixed**
