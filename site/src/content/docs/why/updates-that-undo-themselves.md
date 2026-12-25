@@ -13,12 +13,15 @@ Once promoted, recovering from either needs physical access.
 
 ## What happens instead
 
-A new image boots *tentatively*. Before anything is renamed, three questions
-are asked:
+A new image boots *tentatively*. Before anything is renamed, questions
+are asked. It began with these three:
 
 1. Does the daemon answer on `https://127.0.0.1/`?
 2. Does every compute module's switch port exist?
 3. Is this the image that was staged, and does it serve metrics?
+
+Later releases added more, such as the uplink ports and the gateway; see
+[the whole list](/guides/development/#the-ab-update-and-what-actually-protects-you).
 
 If any answer is no, the board reboots. That is the entire rollback: nothing
 has been renamed yet, so the reboot boots the volume still called `rootfs` — the
