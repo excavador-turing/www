@@ -8,6 +8,61 @@
   <updated>2026-12-25T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
   <entry>
+    <title>Firmware v2.67.1: A v2.4 clock that keeps time, and updates that check the memory first</title>
+    <link href="https://turingpi.xyz/news/v2.67.1/"/>
+    <id>tag:turingpi.xyz,2026-12-25:firmware/2.67.1</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <content type="text">**A v2.4 board keeps its clock across a restart, and an update that does not fit in
+memory is refused.** Adrian Berger ([@adberger](https://github.com/adberger)) found
+why the clock of a v2.4 board runs slow, and wrote the fix
+([#267](https://github.com/excavador-turing/BMC-Firmware/pull/267)). Thank you.
+
+The update file is 31.9 MB, the same as v2.67.0. BMC-UI 4.11.0, tpi 3.1.1, Linux
+6.18.67 and Buildroot 2025.02.20 are unchanged.
+
+Tested by us on two v2.5.2 boards, both updated from v2.67.0: the image passed every
+check of the promotion gate, all eight nodes kept their power, and the clock ran
+from the crystal and kept time. We did not see an update being refused on a board:
+ours had enough memory. **We did not test this firmware on a v2.4 board.** The author
+of the clock fix measured it on a v2.4 with v2.66.0, not with this image.
+
+### Before you update
+
+- **On a v2.4 board, shut the nodes down cleanly first if you can.** If the restart
+  into the new kernel fails, the board restarts through U-Boot, and a v2.4 then cuts
+  the power of its nodes.
+- **The new memory check starts with the update after this one**, because the old
+  version does this update. On a v2.4 board without an SD card, look at `free -m` first:
+  about 50 MB in the column `available` is enough.
+
+### Fixed
+
+- **An update is refused when there is not enough memory to hold the image.** It
+  matters on a v2.4 board without an SD card, which has no other place than RAM
+  for the download. If memory was already short, the update could use up the rest:
+  every service stopped while the board still answered ping. Now `tpi-selfupdate`
+  stops before the download and says how much memory it needs and how much is
+  available. Restart the BMC, or insert an SD card. The daemon now does the same
+  for an image that you upload or give as a URL.
+- **LLDP announces the short host name of the board, whatever the DNS says.** A
+  board that the DNS knew announced its full name (`bmc-1.example.lan`), and one
+  that it did not know logged &quot;unable to get system name&quot; again and again. A
+  changed host name is still announced without a restart. To announce another
+  name, put `configure system hostname &lt;name&gt;` in a file in `/etc/lldpd.d/`.
+- **The BMC closes its storage cleanly at a restart, power off and halt.** Before,
+  every next boot had to recover it (`UBIFS (ubi0:2): recovery needed` in
+  `dmesg`). No data was lost, because everything was written out first. The first
+  boot into this release still shows the line: the old firmware does that shutdown.
+- **The clock of a v2.4 board keeps time across a restart.** It ran 22 % slow on the
+  board we measured, because the chip took it from its internal oscillator, so each
+  restart left the board seconds behind until NTP corrected it. It now comes from
+  the 24 MHz crystal. After a power loss a v2.4 board still waits for NTP.
+
+### Components
+
+- **bmcd 2.55.1**, from 2.55.0 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.55.1/CHANGELOG.md)).</content>
+  </entry>
+  <entry>
     <title>Firmware v2.67.0: Your switch knows the board, and a hung board restarts itself</title>
     <link href="https://turingpi.xyz/news/v2.67.0/"/>
     <id>tag:turingpi.xyz,2026-12-25:firmware/2.67.0</id>
@@ -2476,57 +2531,5 @@ this image adds on top of them.
   with nothing new writes nothing; one after a gap writes exactly the gap.
 
   Redraw is unchanged and still clears first. It answers a different question.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.30.0: The metrics say which module is armed for USB boot</title>
-    <link href="https://turingpi.xyz/news/v2.30.0/"/>
-    <id>tag:turingpi.xyz,2026-09-12:firmware/2.30.0</id>
-    <updated>2026-09-12T00:00:00Z</updated>
-    <content type="text">Pins bmcd 2.36.3. BMC-UI stays at 3.27.0 and tpi is unchanged.
-
-### Fixed
-
-- **The board refused every attempt to resume a TLS session, fatally, and that
-  was the intermittent console failure.** A serial console or an API call
-  through the fleet gateway would occasionally fail outright, on both boards,
-  with nothing in the daemon's log and the board healthy either side of it.
-
-  Envoy keeps one TLS session per upstream cluster and offers it on the next
-  connection it opens. On the gateway, a third of all new connections to the
-  two boards died that way — 8 of 28 to one, 19 of 45 to the other — while
-  every connection taken from the pool was fine, which is what made it look
-  random from a browser. Reproduced from a pod on the gateway's own node: 30
-  fresh connections all succeeded, and 30 offering back a saved session all
-  failed with `tlsv1 alert internal error`.
-
-  OpenSSL will not resume a session on a server that asks for client
-  certificates unless the context carries a session id context, and the
-  refusal is not a quiet cache miss — it is `internal_error`, fatal, sent
-  before a byte of HTTP. The error is raised on the server, which never logged
-  it. So the fault arrived with client certificates in 2.30.0 and was
-  invisible for six releases, and it was never specific to the gateway: any
-  client that resumes hit the same wall.
-
-### Added
-
-- **`/metrics` says which module is armed for USB boot.** Two families:
-  `bmcd_node_usb_boot_armed`, one sample per module, and `bmcd_usb_config`,
-  which names the node, mode, route and bus type of the *persisted*
-  configuration.
-
-  `tpi flash` and `tpi advanced msd` leave that configuration at
-  `Flashing(NodeN, …)`, and the daemon re-applies it on every start, which
-  asserts the module's USB-boot pin and stops it booting from its own eMMC.
-  The module keeps running, because it is already booted — so the fault
-  appears at its **next** reboot, possibly weeks later.
-
-  Until now nothing exported that. A module in flash mode is indistinguishable
-  from dead hardware from every remote angle: nothing at all on the serial
-  console, not even a bootloader banner, because the loader does not use the
-  console; nothing on the network; and the BMC reporting the rail on. `tpi usb
-  status` cannot separate the two either — it prints the same route for `UsbA`
-  and `Flashing`. Measured on hive-6 on 2026-09-12: twenty minutes spent on a
-  module that looked dead, with the answer sitting unexported in the daemon's
-  own database.</content>
   </entry>
 </feed>

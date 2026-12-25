@@ -14,18 +14,18 @@ gate:
 releases:
   source: "changelog/*.md, written by `just refresh-changelog` from each repository's CHANGELOG.md"
   firmware:
-    newest: v2.67.0
-    count: 66
+    newest: v2.67.1
+    count: 67
   bmcd:
-    newest: 2.55.0
-    count: 69
+    newest: 2.55.1
+    count: 70
   ui:
     newest: v4.11.0
     count: 54
   tpi:
     newest: v3.1.1
     count: 23
-  total: 212
+  total: 214
 features:
   source: features/*.mdx -- a feature is a page
   count: 11
@@ -63,7 +63,7 @@ roadmap:
   as_of: 2026-12-25
   count: 11
   shipped: 3
-  votes: 36
+  votes: 38
   top: Remote syslog, and an audit line for every mutating API call
 platform:
   source: reference/comparison.md, measured on a running board

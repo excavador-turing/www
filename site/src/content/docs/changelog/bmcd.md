@@ -1,15 +1,31 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 69 entries, newest 2.55.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 70 entries, newest 2.55.1, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.55.0**, 24 December 2026. 69 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.55.1**, 25 December 2026. 70 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>2.55.1 — 25 December 2026</summary>
+
+**Fixed**
+
+- **A firmware upload no longer fills the memory until the daemon is killed.**
+  This mattered on a board with no SD card and too little room on the overlay,
+  such as a v2.4 board: the image was staged in the RAM disk even when the
+  memory for it was not there, and nothing restarted the daemon. The RAM disk
+  is now used only if the image and 16 MiB more are available. When no place
+  can take the image, the request is refused with 507 before the image is
+  sent, and says to restart the BMC or insert an SD card. This covers
+  installing an upload, a URL or a file, not `tpi install` by version.
+
+</details>
+
+<details class="note">
 <summary>2.55.0 — 24 December 2026</summary>
 
 Thank you, Ayuei ([@Ayuei](https://github.com/Ayuei)), for the
