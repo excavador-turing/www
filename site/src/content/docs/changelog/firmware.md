@@ -21,6 +21,28 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
+<summary>Unreleased — merged, not yet on a board</summary>
+
+**Added**
+
+- **`tpi` on the board has three new commands that only read**: `tpi firmware slots`
+  (what runs, and what a rollback goes back to), `tpi nodes` (names, and how long
+  each node has been powered on) and `tpi eth status` (link and speed of every
+  switch port).
+
+**Fixed**
+
+- **The fleet page says when a board still has its factory password**, and leads to
+  the form that changes it. Before, it said that the board did not answer.
+
+##### Components
+
+- **tpi 3.2.0**, from 3.1.1 ([what changed](https://github.com/excavador-turing/tpi/blob/v3.2.0/CHANGELOG.md)).
+- **BMC-UI 4.12.0**, from 4.11.0 ([what changed](https://github.com/excavador-turing/BMC-UI/blob/v4.12.0/CHANGELOG.md)).
+
+</details>
+
+<details class="note">
 <summary>v2.67.1 — 25 December 2026</summary>
 
 **A v2.4 board keeps its clock across a restart, and an update that does not fit in

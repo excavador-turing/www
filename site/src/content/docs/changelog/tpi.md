@@ -1,16 +1,38 @@
 ---
 title: tpi
-description: 'Every tpi release and what changed in it: 23 entries, newest v3.1.1, taken from the repository''s own CHANGELOG.md.'
+description: 'Every tpi release and what changed in it: 24 entries, newest v3.2.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/tpi
 tableOfContents: false
 ---
 
 The command-line client.
 
-Newest release **v3.1.1**, 24 December 2026. 23 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v3.2.0**, 25 December 2026. 24 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
-<summary>Unreleased — merged, not yet on a board</summary>
+<summary>v3.2.0 — 25 December 2026</summary>
+
+**Added**
+
+- **`tpi firmware slots`** shows both firmware slots: what runs, what a
+  rollback lands on, what is staged for the next boot, and what the last
+  update check said. `--json` prints the board's answer. It needs bmcd 2.4.0
+  or newer.
+- **`tpi nodes`** shows each node's name, module name and how long it has been
+  powered on. `--json` prints the board's answer. It needs bmcd 2.3.5 or newer.
+- **`tpi eth status`** shows link, speed and duplex of every switch port.
+  `--json` adds the byte and error counters. It needs bmcd 2.4.0 or newer.
+- **`tpi firmware install --allow-downgrade`** lets the board install a version
+  that is not newer than the running one. It still asks before it installs.
+
+**Fixed**
+
+- **`tpi reboot --help` is up to date for a v2.4 board.** It said a reboot
+  always power-cycles the compute modules there. With firmware v2.65.0 or
+  newer they keep their power when the reboot is a kexec, which is the normal
+  case. A reboot through U-Boot still power-cycles them.
+- **`tpi firmware list` no longer says "reboot to take it" for an update that
+  will not boot**, when only a note about it is left on the board.
 
 **Changed**
 

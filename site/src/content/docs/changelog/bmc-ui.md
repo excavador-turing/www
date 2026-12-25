@@ -1,15 +1,35 @@
 ---
 title: BMC-UI
-description: 'Every BMC-UI release and what changed in it: 54 entries, newest v4.11.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-UI release and what changed in it: 55 entries, newest v4.12.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmc-ui
 tableOfContents: false
 ---
 
 The web interface the board serves.
 
-Newest release **v4.11.0**, 24 December 2026. 54 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v4.12.0**, 25 December 2026. 55 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v4.12.0 — 25 December 2026</summary>
+
+**Added**
+
+- The certificate card on the Security page links to the guide on using your
+  own certificate authority.
+
+**Fixed**
+
+- The fleet page now says when a board still has its factory password, and
+  leads to the form that changes it. Before, it said the board did not answer
+  or a tab could not be shown.
+
+**Removed**
+
+- An unused data hook for node power, with a wrong type.
+
+</details>
+
+<details class="note">
 <summary>v4.11.0 — 24 December 2026</summary>
 
 **Changed**
