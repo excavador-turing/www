@@ -245,8 +245,8 @@ which endpoint may throw into a suspense boundary is a decision, not a detail.
 
 `tpi` ships both inside the firmware and as a workstation binary, from one
 source with different feature sets. The on-board build carries `localhost`,
-which points it at `127.0.0.1` and skips authentication; the workstation build
-authenticates.
+which points it at `127.0.0.1`, where it sends the board's local token and asks
+for no password; the workstation build logs in.
 
 Because a workstation `tpi` updates on its own schedule and a board's does not,
 being a release behind is normal. Commands that need a newer daemon say so:

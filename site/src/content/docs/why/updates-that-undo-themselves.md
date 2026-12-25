@@ -84,9 +84,10 @@ It runs under the board's own shell, and four of its twelve cases assert a
 
 ## What it does not cover
 
-The gate only helps an image that boots far enough to run it. One that hangs
-earlier still needs power cut, which hard-cuts the compute modules. A hardware
-watchdog is the fix and is not built yet.
+The gate only helps an image that boots far enough to run it. Since v2.67.0 a
+v2.5 board also has a hardware watchdog: an image that hangs after it starts is
+reset, and the previous image comes back. One that hangs earlier, or on a v2.4
+board, still needs power cut, which hard-cuts the compute modules.
 
 And it is a question about the first ninety seconds, not a warranty. A board
 that passed cleanly on 2026-09-09 went on to run out of memory four hours

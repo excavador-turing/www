@@ -15,9 +15,9 @@ The form asks for the two commands that say which board and which firmware —
 run them on the BMC and paste the output — and how you reached the board,
 because a browser bug and a daemon bug look alike from outside and are not.
 
-Read [what is and isn't fixed](/reference/known-faults/) first. Every open
-fault is there with the ticket that tracks it, and a comment on that entry
-beats a new issue.
+Read [what is and isn't fixed](/reference/known-faults/) first. If your
+fault is on that list, tell us what you see on your board: it helps to know
+how many people it affects.
 
 ## Something is missing
 

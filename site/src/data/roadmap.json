@@ -6,8 +6,8 @@
    "title": "A hardware watchdog, so a hung daemon does not mean a trip to the rack",
    "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/24",
    "votes": 6,
-   "status": "Open",
-   "status_from": "default",
+   "status": "Shipped in v2.67.0",
+   "status_from": "fallback",
    "summary": "The SoC has a watchdog and this firmware does not arm it."
   },
   {

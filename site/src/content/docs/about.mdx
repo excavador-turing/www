@@ -21,7 +21,7 @@ import { ComparisonTable, Fact } from '~/components/macros';
 <div class="tp-proof">
 <div><b><Fact of="platform.rows" /></b><span>rows where this fork differs, each one measured</span></div>
 <div><b><Fact of="releases.total" /></b><span>releases across four components</span></div>
-<div><b><Fact of="faults.count" /></b><span>faults still open, each with a ticket</span></div>
+<div><b><Fact of="faults.count" /></b><span>faults still open, all listed here</span></div>
 </div>
 
 <details class="note">
@@ -61,20 +61,17 @@ measurement behind it.
 <summary>What is still not fixed</summary>
 
 
-A fork that lists only its improvements is advertising. These are open, and
-each one has a ticket:
+A fork that lists only its improvements is advertising. These are open:
 
-- **Anything running locally on the BMC is trusted without a credential.**
-  Since v2.14.0 it at least leaves an audit line saying so. The fix is a real
-  local credential path, not a mitigation.
+- **The serial console needs a certificate your browser trusts.** A warning
+  you clicked through does not cover it.
 - **Nothing shuts the board down if it overheats.** There is no `critical`
   trip. A held fan is taken back by the daemon above the hottest active trip,
   which is a weaker guarantee than a kernel doing it.
-- **Flashing a module on a v2.5 board refuses rather than guessing** when it
-  cannot tell which module it is about to write — but the port mapping behind
-  that has not been proven against two modules in maskrom at once.
+- **Flashing a module on a v2.5 board picks it by its USB port.** That has
+  been tried with two modules in maskrom on one pair of slots only.
 
-The [full list](/reference/known-faults/) carries the tickets, and the
+The [full list](/reference/known-faults/) has the rest, and the
 mDNS responder that killed this board twice in one day before v2.13.0 fixed
 it.
 

@@ -128,9 +128,8 @@ So it is possible, and for a home service it is often the right thing. For a
 board management controller it is not, for three reasons:
 
 **The board would hold a credential that can edit your DNS zone.** On a device
-that can reflash four computers, whose local processes are
-[still trusted without a credential](/reference/known-faults/). A DNS
-credential is not a small secret; it is the one that can be used to obtain
+that can reflash four computers, where anything that gets root can read it. A
+DNS credential is not a small secret; it is the one that can be used to obtain
 certificates for everything else you own.
 
 **Your board's hostname becomes public.** Every publicly trusted certificate
@@ -168,5 +167,5 @@ CA, are the two things that were kept.
 <a href="/features/a-certificate-that-does-not-rot/"><b>What the board issues itself →</b><span>The certificate that does not rot, with its measurements.</span></a>
 <a href="/features/who-may-reach-this-board/"><b>Who may reach this board →</b><span>The password, and the proxy a certificate can name.</span></a>
 <a href="/reference/known-faults/"><b>Why the console refuses →</b><span>The fault this page fixes as a side effect.</span></a>
-<a href="/roadmap/"><b>Vote on the two that are missing →</b><span>Installing your own, and renewing it over ACME.</span></a>
+<a href="/roadmap/"><b>Vote on what is missing →</b><span>Renewing your certificate over ACME, on the board.</span></a>
 </div>

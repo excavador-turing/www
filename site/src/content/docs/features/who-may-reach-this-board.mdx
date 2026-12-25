@@ -37,7 +37,7 @@ feature:
     evidence:
       href: ../../reference/known-faults/
       text: The evidence
-      note: Including that anything local is still trusted without a credential.
+      note: Including how local trust was closed in v2.54.0.
     related:
       href: ../a-certificate-that-does-not-rot/
       text: A certificate that does not rot
@@ -57,6 +57,8 @@ import { FeatureScreen } from '~/components/macros';
 ## The argument
 
 These take a JSON body on their own path rather than joining the legacy interface, because every mutating call there is recorded with its whole query string -- which would put a password in a log file, in clear, for ever. What is logged is the action and the actor, never the secret. The current password is required even from an operator a proxy vouched for.
+
+Neither is a reason to put a board on the public internet: [should the board face the internet?](/guides/facing-the-internet/) To stop the browser warnings on your own network, [install your own certificate](/guides/your-own-certificate/).
 
 [The full argument, with every measurement →](/why/who-may-reach-this-board/)
 

@@ -134,7 +134,7 @@ the one on the board never asks for a password.
 | arrives via | a firmware upgrade | a release binary or the AUR |
 | features | `localhost,native-tls` | default |
 | talks to | `127.0.0.1` | whatever you point it at |
-| authentication | **skipped** — it is already root-local | prompts, then caches a token |
+| authentication | the board's local token, no prompt | prompts, then caches a token |
 | version vs bmcd | always matched; they ship together | floats independently |
 
 ## Being a release behind is normal

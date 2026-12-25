@@ -90,7 +90,7 @@ page cannot ask for a field the daemon does not have.
 
 ## What it does not cover
 
-The page holds no credential, which is the point, and also the limit: it can only be as safe as the gateway in front of it. Nothing here authenticates anybody — that is [the proxy's job](/features/who-may-reach-this-board/), and a board reached some other way is still trusted locally without one, which is [an open fault](/reference/known-faults/).
+The page holds no credential, which is the point, and also the limit: it can only be as safe as the gateway in front of it. Nothing here authenticates anybody — that is [the proxy's job](/features/who-may-reach-this-board/), and a board reached some other way asks for its own login.
 
 It also shows one estate. There is no multi-tenancy, no per-board permission, and no audit of who pressed what beyond each board's own log.
 

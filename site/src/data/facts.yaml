@@ -50,11 +50,10 @@ boards:
     - v2.5.2
 faults:
   source: "reference/known-faults.md, the headings under `## Open`"
-  count: 7
+  count: 6
   names:
     - The serial console needs a certificate your browser trusts
-    - Anything local is trusted
-    - Flashing a module may not target the module you chose
+    - Flashing the chosen module is tested on one pair of slots only
     - Flashing a module in slot 1 or 2 fails when a mini-PCIe card uses USB
     - Nothing shuts the board down if it overheats
     - The board can stop reading its own flash until you cut the power
@@ -62,10 +61,10 @@ faults:
 roadmap:
   source: data/roadmap.json, written by `just refresh-roadmap` from the Ideas discussions
   as_of: 2026-12-25
-  count: 12
-  shipped: 2
+  count: 11
+  shipped: 3
   votes: 36
-  top: A hardware watchdog, so a hung daemon does not mean a trip to the rack
+  top: Remote syslog, and an audit line for every mutating API call
 platform:
   source: reference/comparison.md, measured on a running board
   rows: 13
