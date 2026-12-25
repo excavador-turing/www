@@ -123,10 +123,8 @@ in full **without any credential**. Anything that can run code on the
 board — or reach that socket — holds the whole API, including node power
 and flashing.
 
-This fork inherits the bypass. Since v2.14.0 it at least *records* one —
-an unauthenticated call writes an audit line saying so — which makes it
-findable afterwards, not prevented. [What is and isn't
-fixed](/reference/known-faults/) carries the detail and the plan to remove it.
+This fork removed the bypass in v2.54.0: a request from the board itself
+needs [a local token](/reference/known-faults/#anything-local-is-trusted).
 :::
 
 ## Flash layout

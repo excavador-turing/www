@@ -216,7 +216,7 @@ def render(items: list[dict], as_of: str) -> str:
         "",
         "Something broken rather than missing? [Report it](/feedback/), "
         "and read [what is and isn't fixed](/reference/known-faults/) first, "
-        "because it may already be there with a ticket.",
+        "because it may already be there.",
     ]
     if done:
         lines += [
@@ -254,9 +254,9 @@ def render(items: list[dict], as_of: str) -> str:
         '<a href="/news/"><b>What shipped →</b><span>One post per firmware '
         "release, newest first.</span></a>",
         '<a href="/feedback/"><b>Propose or report →</b><span>Ideas carry '
-        "votes; faults carry tickets.</span></a>",
+        "votes; faults go on the list.</span></a>",
         '<a href="/reference/known-faults/"><b>What is not fixed →</b>'
-        "<span>The honest list, each with a ticket.</span></a>",
+        "<span>The honest list of open faults.</span></a>",
         '<a href="/features/"><b>What it does today →</b><span>Every feature, '
         "with the measurement behind it.</span></a>",
         "</div>",

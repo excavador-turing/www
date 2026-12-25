@@ -179,17 +179,20 @@ the previous configuration back by itself and records why, and the next time
 you load the page it tells you: *your change at 12:03 was put back because it
 was not confirmed in time*. That is the design working.
 
-### Try it
+<a id="try-it"></a>
 
-Beside Apply there is **Try it**, which does the same thing with no intention
-of confirming. Apply the layout, watch what you reach the board by, and let
-the window run out.
+### To try a layout, do not confirm it
 
-For a hand-made layout this is the honest dry run, and it is the only one
-there is. A configuration can be correct, pass every refusal, and still cut
-the particular path *you* arrive by — and the way you find that out is by
-losing the page. Try it means losing the page for thirty seconds on purpose
-rather than indefinitely by accident.
+**Apply** asks first, and says how long you have. After it, the page shows the
+countdown with two buttons: **Keep it** and **Put the old one back now**. If you
+press neither, the board puts the old configuration back by itself.
+
+So Apply is also the dry run for a layout made by hand. A configuration can be
+correct, pass every refusal, and still cut the path *you* arrive by. Apply it,
+watch what you reach the board by, and keep it only if that still works.
+
+The switch card had a separate **Try it** button until firmware v2.40.0. The
+board's address card still has one.
 
 ### Confirm from the network you just changed
 

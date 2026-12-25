@@ -109,14 +109,9 @@ Honest gaps, not roadmap:
   goes back by itself. A hang earlier in the boot still needs physical access,
   and on a v2.4 board the watchdog is off, because its reset cuts the power of
   the modules.
-- **A usable TLS certificate.** The daemon mints a self-signed one only when
-  the files are *missing*; if it finds an expired one it uses it. The
-  certificate on the reference board was issued June 2025 and **expired in
-  July 2025** — RSA, no subject-alternative name, and on the overlay, so it
-  has survived every upgrade this fork has shipped. There is no path to
-  install a real one but `scp`.
-- **A flash that targets the module you chose.** On v2.5 boards the daemon
-  writes to whichever module is in maskrom *first* and reports success,
-  whatever was selected. With one module in maskrom this is correct; with two
-  it is a coin toss, and the interface now says so in red.
-- **VLAN filtering and STP** on the switch: `br0` bridges all six ports flat.
+- **Proof that a flash hits the chosen module in every slot.** On v2.5 boards
+  the daemon picks the module by its USB port. That has been tried with two
+  modules in maskrom on [one pair of slots
+  only](/reference/known-faults/#flashing-a-module-may-not-target-the-module-you-chose).
+- **A kernel shutdown on overheating.** The device tree declares [no
+  `critical` trip](/reference/known-faults/).

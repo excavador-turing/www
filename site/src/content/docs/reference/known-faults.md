@@ -5,8 +5,7 @@ slug: reference/known-faults
 ---
 
 A fork that lists only what it improved is advertising. This page is the other
-half: what is wrong with this firmware today, measured, with the ticket that
-tracks it. Nothing here is theoretical — each line is something observed on a
+half: what is wrong with this firmware today, measured. Nothing here is theoretical — each line is something observed on a
 running board.
 
 ## Open
@@ -39,66 +38,35 @@ Two ways round it, both of which work today:
   browser already trusts.** That is what [one page over every
   board](/features/one-page-over-every-board/) does.
 
-*The interface says this now, in the panel under the console. It cannot detect
-the case — a browser reports no reason for a failed handshake — so it names
-the cause that is usually right rather than guessing.*
+The board can serve a certificate from your own authority: [your own
+certificate](/guides/your-own-certificate/) has the steps.
 
-### Anything local is trusted
+*Since **v2.33.0** the panel under the console says this when it is the cause.
+A browser gives no reason for a failed handshake, so the page asks the board
+for the console's history over plain HTTPS. If that answers, it concludes the
+certificate is the problem. If not, it says what else is wrong: a refused
+session, a daemon that is too old, or a board that does not answer.*
 
-`/api/bmc` skips authentication entirely for requests from `127.0.0.1`. That
-is how the on-board `tpi` works without credentials. It also means **any
-process on the board can power off a node or stage firmware**, with no
-credential and no audit line.
+<a id="flashing-a-module-may-not-target-the-module-you-chose"></a>
 
-Since **v2.15.0** the on-board `tpi` is the *only* thing that relies on it.
-The promotion gate used to need the bypass as well, to mint itself a metrics
-token; `/metrics` moved to its own listener and takes no credential, so the
-gate now makes one plain request and needs nothing.
+### Flashing the chosen module is tested on one pair of slots only
 
-Since **v2.14.0** the bypass at least leaves a trace: every mutating call
-writes an audit line, and one that skipped authentication says so in plain
-words rather than being folded in with a real credential.
+On a **v2.5** board all four modules sit behind one USB hub, so several can be
+in maskrom at once. Before **v2.14.0** `tpi flash` and the flash page wrote to
+whichever answered first and reported success.
 
-```
-Sep  9 15:12:41 hive-bmc authpriv.info bmcd[812]: power by loopback (unauthenticated) from 127.0.0.1: ok
-```
+The daemon now reads from the board's device tree which hub port each node is
+wired to. It accepts a module only on that port. A module on another port is
+an error that names both ports, and nothing is written to it.
 
-That is a smaller thing than removing the bypass, and it is not a substitute
-for it. It means an unauthenticated power-off can be found afterwards, not
-that it can be prevented.
+What has been tried: on 2026-09-10, with two modules in maskrom, we flashed
+node 2, and node 4 was not touched. The interface's red warning was removed
+after that test (v2.20.0). What has **not** been tried: every other slot, and
+the same test since **v2.24.0** changed how ports are compared. That change
+mattered: from v2.14.0 to v2.23.0 the check could refuse a healthy module that
+was in the right slot.
 
-The forced password change shipping in the next release does **not** fix this
-and does not try to: loopback is exempt from it, for the same reason the bypass
-is hard to remove — a process on the board is already root on the board. The
-two faults look alike and are not the same one.
-
-*Tracked as SQU-165 (a Unix socket authenticated by peer credentials, so the
-bypass can be removed rather than merely narrowed) and SQU-113.*
-
-### Flashing a module may not target the module you chose
-
-On **v2.5** boards, `tpi flash` and the interface's flash page write to
-whichever module is in maskrom *first* and report success — whatever was
-selected. With one module in maskrom this is correct; with two it is a
-coin toss, and the cost is a module that no longer boots.
-
-**v2.14.0 changes the mechanism and has not yet been proven on hardware.** The
-daemon now accepts a module only on the hub port the board's own device tree
-says that node is wired to, and refuses anything on another port instead of
-writing to it:
-
-```
-node 3 requested on 1-1.3; found Rockusb on 1-1.1 instead
-```
-
-What is proven is that the device tree says node N is port N — it is read at
-runtime, and a unit test builds a tree wired the other way round and requires
-the other answer. What is **not** proven is that the device tree agrees with
-the physical wiring, which needs two modules in maskrom at once to test. Until
-that is done, the interface keeps its red warning: put only the target module
-into maskrom before installing.
-
-*Tracked as SQU-105.*
+If a mistake would cost you a lot, put only the target module into maskrom.
 
 ### Flashing a module in slot 1 or 2 fails when a mini-PCIe card uses USB
 
@@ -137,20 +105,22 @@ restores the USB route, instead of leaving the node in flashing mode.
 
 ### Nothing shuts the board down if it overheats
 
-The thermal zone declares four `active` trips — 20, 45, 60 and 70 °C, each
-driving the fan a step harder — and `hot` at 95 °C. There is no `critical`
-trip, and `hot` notifies without acting. So if the fan fails, or is held low,
-the board climbs with nothing to stop it.
+The thermal zone declares four `active` trips, at 20, 45, 60 and 70 °C, and
+one `hot` trip at 95 °C. There is no `critical` trip, and `hot` only notifies.
+On a v2.5 board the four `active` trips each drive the fan a step harder. A
+v2.4 board has no fan that the BMC controls. So if the fan fails, or is held
+low, nothing shuts the board down.
 
-This is not a regression and not something this fork introduced; it is what the
-device tree has always declared. It is written down here because the fan can
-now be **held** at a step from the interface, and a person doing that should
-know what is and is not underneath them. The daemon takes a held fan back above
-70 °C for exactly this reason — but that is a daemon that has to be running,
-which is a weaker guarantee than a kernel trip.
+The temperature is that of the BMC's own chip, not of the compute modules.
+This fork added the sensor and its trips. It left out `critical` on purpose:
+the sensor is not calibrated, and a wrong reading would power the board off.
 
-*No ticket yet. A `critical` trip is a device-tree change and wants a decision
-about what it should do at what temperature, not a number picked here.*
+It matters most because the fan can be **held** at a step from the interface.
+The daemon takes a held fan back above 70 °C, but the daemon has to be running.
+That is a weaker guarantee than a kernel trip.
+
+A `critical` trip needs a checked sensor first, and a decision about the
+temperature.
 
 ### The board can stop reading its own flash until you cut the power
 
@@ -209,6 +179,26 @@ What it does not cover:
 In those cases the last resort is still a person walking to the rack.
 
 ## Fixed, and worth knowing about
+
+<a id="anything-local-is-trusted"></a>
+
+### Anything on the board was trusted without a login
+
+**Affected every release before v2.54.0; fixed in v2.54.0 (bmcd 2.48.0).** A
+request from `127.0.0.1` needed no credential. So any program on the board,
+or anything that could make the board call itself, could power off a module or
+stage firmware.
+
+That exemption is gone. Such a request now gets `401`, like any other. At every
+start the daemon writes a new token to `/run/bmcd/local-token`, which only root
+can read, and accepts it only from the board itself. The `tpi` on the board
+uses it, so you type no password. A program that runs as root can still read
+it. A script on the board has to send it:
+
+```console
+# curl -sk -H "Authorization: Bearer $(cat /run/bmcd/local-token)" \
+    'https://127.0.0.1/api/bmc?opt=get&type=about'
+```
 
 ### The Firmware page did not list new releases
 
@@ -629,7 +619,7 @@ answers for a board.
 
 ### Every board shipped with the same password, and kept it
 
-**Fixed in the next release (SQU-275).** A board leaves the factory as `root` /
+**Fixed in v2.33.0.** A board leaves the factory as `root` /
 `turing`. It is printed in the quick-start guide, it is identical on every
 board anyone has bought, and nothing ever asked for it to be changed — on a
 project whose own front page says [a board should not face the
@@ -648,17 +638,15 @@ changed over SSH before anyone opened the interface is never asked, and a board
 reset to factory defaults is asked again — which a flag saying "somebody has
 been through the wizard" would get wrong in both directions.
 
-**What it deliberately does not cover:** requests from the board's own loopback
-interface, which are exempt. Refusing them would protect nothing — anyone with
-a shell on the board is already root on it and can change the password
-directly — while breaking the on-board `tpi`. The threat this is for is a
-stranger who can reach port 443 on the management LAN, and that stranger is not
-on loopback. `tpi` pointed at a factory board *from another machine* is over
-the network, is refused, and says why.
+**What it deliberately does not cover:** the on-board `tpi`. Refusing it would
+protect nothing: anyone with a root shell on the board can change the password
+directly. Since v2.54.0 it is exempt only with [the local
+token](#anything-local-is-trusted). The threat this is for is a stranger who
+can reach port 443 on the management LAN. `tpi` pointed at a factory board
+*from another machine* is over the network, is refused, and says why.
 
 It is also not the rest of the hardening: SSH still accepts that password until
-key-only SSH lands, and the loopback bypass above is its own fault, tracked
-separately.
+key-only SSH lands.
 
 ### Reconnect wrote a second copy of the scrollback
 

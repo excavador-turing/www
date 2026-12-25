@@ -36,11 +36,11 @@ authorization layer under the login — no read-only operator, no "may look, may
 not flash". A credential is all-or-nothing, and the *all* includes reflashing
 your cluster.
 
-**And a board that ships as `root` / `turing`** — which upstream's does, and
-this fork's still does today — will be found by the first scan that reaches it.
-Forcing that password to change is
-[on the roadmap](/roadmap/) and is not a substitute for the paragraph
-above.
+**And a board ships as `root` / `turing`.** A board still on that password will
+be found by the first scan that reaches it. Since v2.33.0 this fork makes you
+change it: until you do, the web API answers little but the login and the
+change. SSH still accepts `turing` until then. A changed password is not a
+substitute for the paragraph above.
 
 ## Why the login cannot be delegated
 
@@ -97,8 +97,7 @@ You own the hardware. If you expose a board despite the above, at least:
   are not training yourself to click through warnings on the one device where
   that matters most;
 - and know that [<code><Fact of="faults.count" /></code> faults are open](/reference/known-faults/)
-  on this firmware, one of which is that anything running locally on the board
-  is trusted without a credential at all.
+  on this firmware.
 
 <div class="tp-next">
 <a href="/features/one-page-over-every-board/"><b>One page over every board →</b><span>The exposure surface, and what it holds.</span></a>
