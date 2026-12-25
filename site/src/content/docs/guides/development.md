@@ -191,24 +191,30 @@ published and checked on download.
 a **one-shot** `nextboot`. On the next boot `S99postupdate` decides whether to
 keep it.
 
-The gate is four questions:
+The gate asks:
 
+- are the notes that staging writes all there?
 - does bmcd answer `https://127.0.0.1/`?
 - do all four node switch ports exist?
+- do the two uplink ports, `ge0` and `ge1`, exist?
+- can the board EEPROM be read?
+- does the real-time clock have its driver?
 - is the running version the one the staged note recorded?
 - does `/metrics` answer on `127.0.0.1:9110`?
+- does the gateway that answered before the update still answer?
 
 All pass, and the volumes are renamed — the new image becomes permanent. Any
-fails, and the board reverts.
+fails, and the board reverts. A check that has nothing to compare with is
+skipped, and the log says why: a board with no gateway is not blocked.
 
 **Rollback is a plain reboot.** There is no recovery menu and nothing to press:
 the one-shot flag is already spent, so booting again lands on the old image.
 
 :::caution[The gate cannot see a regression]
-It checks that the daemon is *alive*, that the image is the one that was
-staged and that its metrics answer — not that any of it is *correct*. A
-build whose fan control is wrong or whose page is mangled passes all four
-and gets promoted. Health gating protects against a brick, not against a
+It checks that the daemon is *alive*, that the hardware it lists is there
+and that the image is the one that was staged — not that any of it is
+*correct*. A build whose fan control is wrong or whose page is mangled passes
+every check and gets promoted. Health gating protects against a brick, not against a
 bug.
 :::
 

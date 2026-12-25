@@ -88,9 +88,9 @@ setting still points at a file that is gone.
 
 ## What it does not cover
 
-It does not manage SSH keys — `authorized_keys` on the board's overlay outlives
-every firmware flash, and nothing here shows it or takes it back. That is
-[the next item on the roadmap](/roadmap/), and it is filed as one piece with
-this: the same page should answer for every way in, not two of the three.
+SSH keys are the third way in. `authorized_keys` on the board's overlay
+outlives every firmware flash. Before v2.68.0 nothing here showed it or took a
+key back. From v2.68.0 the Security page and `tpi ssh-key` do both; see
+[SSH keys](/guides/install/#ssh-keys).
 
 <div class="tp-next tp-next--argument"><a href="/features/who-may-reach-this-board/"><b>Back to the feature →</b><span>The short version: the claim, its numbers and the picture.</span></a><a href="/#demo/fork"><b>See it in the demo →</b><span>The Security page, from captured data.</span></a><a href="/guides/install/"><b>Do it on your board →</b><span>Install the firmware that carries these controls.</span></a><a href="/reference/known-faults/"><b>The evidence →</b><span>Including how local trust was closed in v2.54.0.</span></a><a href="/why/a-certificate-that-does-not-rot/"><b>A certificate that does not rot →</b><span>The certificate the board serves on that connection.</span></a></div>

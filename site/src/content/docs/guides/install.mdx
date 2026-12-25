@@ -63,9 +63,10 @@ one-shot boot flag. **Nothing has changed yet.** Reboot when you choose:
 $ ssh root@BMC reboot
 ```
 
-The board then boots the new image *tentatively*. It is kept only if the daemon
-answers and every module's switch port is present; otherwise the board reboots
-and lands back on what you had.
+The board then boots the new image *tentatively*. It is kept only if it passes
+[the promotion gate](/guides/development/#the-ab-update-and-what-actually-protects-you):
+among other things, the daemon answers and every module's switch port is
+present. Otherwise the board reboots and lands back on what you had.
 
 :::tip[The first install is the awkward one]
 A stock board has no `tpi-selfupdate` — it ships with this fork. For the
@@ -169,6 +170,40 @@ If you had already changed it over SSH, you are never asked.
 The interface gains a **Firmware Upgrade** page that lists what every
 configured source offers, and installs a chosen version. Four sources ship by
 default: this fork, the SD card, and both of Turing Pi's own channels.
+
+### SSH keys
+
+From firmware v2.68.0 you can manage SSH keys without editing a file on the
+board. A key in the list logs in as `root`.
+
+1. **Change the factory password first.** While it is still set, the board
+   takes no key over the network.
+2. On the **Security** page, use the **SSH keys** card to add your public key.
+   The same card lists the keys and removes them.
+
+Or use `tpi` 3.3.0 or newer from your computer. Without `--host` it connects to
+`turingpi.local`.
+
+```console
+$ tpi ssh-key add ~/.ssh/id_ed25519.pub
+$ tpi ssh-key list
+$ tpi ssh-key remove SHA256:...
+```
+
+`add` takes a file with one public key, or `-` to read it from standard input.
+`remove` takes the fingerprint that `list` shows, and asks first.
+
+The board accepts these key types:
+
+- Ed25519 (`ssh-ed25519`)
+- RSA (`ssh-rsa`)
+- ECDSA 256 (`ecdsa-sha2-nistp256`)
+- the two security key types (`sk-ssh-ed25519@openssh.com` and
+  `sk-ecdsa-sha2-nistp256@openssh.com`)
+
+A type that the board's SSH server would refuse is refused at once, with the
+reason. Lines that you wrote by hand into `/root/.ssh/authorized_keys` stay as
+they are.
 
 ## Going back
 

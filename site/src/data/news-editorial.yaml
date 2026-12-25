@@ -601,6 +601,15 @@ v2.67.0:
     on a v2.4 board: there, shut the nodes down cleanly first if you can. bmcd,
     BMC-UI, Buildroot and the kernel version are unchanged.
 
+v2.68.0:
+  title: "SSH keys without editing a file on the board"
+  summary: >-
+    The Security page and `tpi` now list, add and remove the SSH keys that log
+    in to the board as root. Change the factory password first: until then the
+    board takes no key over the network. `tpi` on the board can also show the
+    firmware slots, the nodes and the switch ports. The fleet page now says
+    when a board still has its factory password.
+
 v2.67.1:
   title: "A v2.4 clock that keeps time, and updates that check the memory first"
   summary: >-
