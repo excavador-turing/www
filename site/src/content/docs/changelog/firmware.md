@@ -21,6 +21,23 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
+<summary>Unreleased — merged, not yet on a board</summary>
+
+**Fixed**
+
+- **LLDP announces the short host name of the board, whatever the DNS says.** A
+  board that the DNS knew announced its full name (`bmc-1.example.lan`), and one
+  that it did not know logged "unable to get system name" again and again. A
+  changed host name is still announced without a restart. To announce another
+  name, put `configure system hostname <name>` in a file in `/etc/lldpd.d/`.
+- **The BMC closes its storage cleanly at a restart, power off and halt.** Before,
+  every next boot had to recover it (`UBIFS (ubi0:2): recovery needed` in
+  `dmesg`). No data was lost, because everything was written out first. The first
+  boot into this release still shows the line: the old firmware does that shutdown.
+
+</details>
+
+<details class="note">
 <summary>v2.67.0 — 25 December 2026</summary>
 
 **The board tells your switch what it is, and a v2.5 board that hangs restarts by
