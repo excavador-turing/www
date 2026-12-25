@@ -7,8 +7,8 @@
    "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/24",
    "votes": 6,
    "status": "Shipped in v2.67.0",
-   "status_from": "fallback",
-   "summary": "The SoC has a watchdog and this firmware does not arm it."
+   "status_from": "discussion",
+   "summary": "The hardware watchdog restarts a hung v2.5 board."
   },
   {
    "number": 27,
@@ -41,7 +41,7 @@
    "number": 46,
    "title": "ACME against a private CA, so the certificate renews itself",
    "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/46",
-   "votes": 3,
+   "votes": 4,
    "status": "Open",
    "status_from": "discussion",
    "summary": "ACME is a protocol, not a company."
@@ -72,6 +72,15 @@
    "status": "Open",
    "status_from": "default",
    "summary": "- **BMC-Firmware:** report fix releases of the two bases the image is built on, and nothing else."
+  },
+  {
+   "number": 198,
+   "title": "OIDC login",
+   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/198",
+   "votes": 2,
+   "status": "Open",
+   "status_from": "default",
+   "summary": "would be nice to be able to login to the webui through oidc authority (zitadel, authentic etc)"
   },
   {
    "number": 22,
@@ -117,15 +126,6 @@
    "status": "Open",
    "status_from": "default",
    "summary": "Currently the ge0 and ge1 port bonding only supports 802.3ad."
-  },
-  {
-   "number": 198,
-   "title": "OIDC login",
-   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/198",
-   "votes": 1,
-   "status": "Open",
-   "status_from": "default",
-   "summary": "would be nice to be able to login to the webui through oidc authority (zitadel, authentic etc)"
   }
  ]
 }

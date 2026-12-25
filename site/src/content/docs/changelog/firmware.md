@@ -1,13 +1,13 @@
 ---
 title: BMC-Firmware
-description: 'Every BMC-Firmware release and what changed in it: 66 entries, newest v2.67.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-Firmware release and what changed in it: 67 entries, newest v2.67.1, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/firmware
 tableOfContents: false
 ---
 
 The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.
 
-Newest release **v2.67.0**, 25 December 2026. 66 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v2.67.1**, 25 December 2026. 67 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 [Every release on GitHub](https://github.com/excavador-turing/BMC-Firmware/releases) carries a `.tpu` OTA package, an `.img` recovery image and a `SHA256SUMS` to check them against. New ones come through [the feed](/feed.xml).
 
@@ -21,10 +21,40 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
-<summary>Unreleased — merged, not yet on a board</summary>
+<summary>v2.67.1 — 25 December 2026</summary>
+
+**A v2.4 board keeps its clock across a restart, and an update that does not fit in
+memory is refused.** Adrian Berger ([@adberger](https://github.com/adberger)) found
+why the clock of a v2.4 board runs slow, and wrote the fix
+([#267](https://github.com/excavador-turing/BMC-Firmware/pull/267)). Thank you.
+
+The update file is 31.9 MB, the same as v2.67.0. BMC-UI 4.11.0, tpi 3.1.1, Linux
+6.18.67 and Buildroot 2025.02.20 are unchanged.
+
+Tested by us on two v2.5.2 boards, both updated from v2.67.0: the image passed every
+check of the promotion gate, all eight nodes kept their power, and the clock ran
+from the crystal and kept time. We did not see an update being refused on a board:
+ours had enough memory. **We did not test this firmware on a v2.4 board.** The author
+of the clock fix measured it on a v2.4 with v2.66.0, not with this image.
+
+##### Before you update
+
+- **On a v2.4 board, shut the nodes down cleanly first if you can.** If the restart
+  into the new kernel fails, the board restarts through U-Boot, and a v2.4 then cuts
+  the power of its nodes.
+- **The new memory check starts with the update after this one**, because the old
+  version does this update. On a v2.4 board without an SD card, look at `free -m` first:
+  about 50 MB in the column `available` is enough.
 
 **Fixed**
 
+- **An update is refused when there is not enough memory to hold the image.** It
+  matters on a v2.4 board without an SD card, which has no other place than RAM
+  for the download. If memory was already short, the update could use up the rest:
+  every service stopped while the board still answered ping. Now `tpi-selfupdate`
+  stops before the download and says how much memory it needs and how much is
+  available. Restart the BMC, or insert an SD card. The daemon now does the same
+  for an image that you upload or give as a URL.
 - **LLDP announces the short host name of the board, whatever the DNS says.** A
   board that the DNS knew announced its full name (`bmc-1.example.lan`), and one
   that it did not know logged "unable to get system name" again and again. A
@@ -34,6 +64,14 @@ $ sha256sum -c SHA256SUMS
   every next boot had to recover it (`UBIFS (ubi0:2): recovery needed` in
   `dmesg`). No data was lost, because everything was written out first. The first
   boot into this release still shows the line: the old firmware does that shutdown.
+- **The clock of a v2.4 board keeps time across a restart.** It ran 22 % slow on the
+  board we measured, because the chip took it from its internal oscillator, so each
+  restart left the board seconds behind until NTP corrected it. It now comes from
+  the 24 MHz crystal. After a power loss a v2.4 board still waits for NTP.
+
+##### Components
+
+- **bmcd 2.55.1**, from 2.55.0 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.55.1/CHANGELOG.md)).
 
 </details>
 
