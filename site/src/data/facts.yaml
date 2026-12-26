@@ -14,7 +14,7 @@ gate:
 releases:
   source: "changelog/*.md, written by `just refresh-changelog` from each repository's CHANGELOG.md"
   firmware:
-    newest: v2.67.1
+    newest: v2.68.0
     count: 68
   bmcd:
     newest: 2.56.0
