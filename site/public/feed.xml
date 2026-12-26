@@ -5,10 +5,10 @@
   <link href="https://turingpi.xyz/feed.xml" rel="self"/>
   <link href="https://turingpi.xyz/news/"/>
   <id>https://turingpi.xyz/feed.xml</id>
-  <updated>2026-12-25T00:00:00Z</updated>
+  <updated>2026-12-26T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
   <entry>
-    <title>Firmware v2.68.0</title>
+    <title>Firmware v2.68.0: SSH keys without editing a file on the board</title>
     <link href="https://turingpi.xyz/news/v2.68.0/"/>
     <id>tag:turingpi.xyz,2026-12-26:firmware/2.68.0</id>
     <updated>2026-12-26T00:00:00Z</updated>
