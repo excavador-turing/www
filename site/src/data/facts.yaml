@@ -18,14 +18,14 @@ releases:
     count: 68
   bmcd:
     newest: 2.56.0
-    count: 71
+    count: 72
   ui:
     newest: v4.13.0
     count: 56
   tpi:
     newest: v3.3.0
     count: 25
-  total: 220
+  total: 221
 features:
   source: features/*.mdx -- a feature is a page
   count: 11
