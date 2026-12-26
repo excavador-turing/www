@@ -1,15 +1,71 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 71 entries, newest 2.56.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 72 entries, newest 2.56.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.56.0**, 25 December 2026. 71 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.56.0**, 25 December 2026. 72 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>2.57.0 — 26 December 2026 (no release of its own)</summary>
+
+**Added**
+
+- **The BMC can get its HTTPS certificate from your own certificate authority
+  and renew it by itself**, using ACME (step-ca and OpenBao speak it, for
+  example). It is off until you turn it on:
+  `PUT /api/bmc/tls/acme` with the CA's directory address (`directory_url`),
+  its root certificate in PEM (`ca_bundle`), the names to ask for (`names`,
+  DNS names or IP addresses; leave it empty for the board's host name) and,
+  if your CA wants it, `eab` (`key_id` and `hmac_key`). `GET` shows the
+  settings and how the last attempt went, `DELETE` turns it off and keeps the
+  certificate that is in use, and `POST /api/bmc/tls/acme/renew` asks for a
+  new one now.
+  - The CA checks the names over port 80, so it must be able to reach the BMC
+    there and `redirect_http` must be on.
+  - The private key stays the same across renewals, so a tool that pinned the
+    public key keeps working. A renewal does not restart the daemon or close
+    open connections.
+  - A certificate you installed yourself is not replaced unless you send
+    `replace_installed: true`. While ACME is on, `PUT` and `DELETE` on
+    `/api/bmc/tls/certificate` answer 409: turn ACME off first.
+  - Only the CA certificates you give are trusted when talking to the CA. The
+    BMC waits until its clock is set before it asks.
+  - The EAB key and the account key are not shown by the API and are not part
+    of a backup.
+  - Change the factory password first. The metrics `bmcd_acme_enabled`,
+    `bmcd_acme_last_success_timestamp_seconds` and `bmcd_acme_failures_total`
+    show how it is going. There is no web page and no `tpi` command for this
+    yet.
+
+**Fixed**
+
+- **A certificate that the daemon cannot serve is now refused.** One with a
+  signature or a key that OpenSSL finds too weak (SHA-1, for example), in the
+  certificate or in its chain, was stored by
+  `PUT /api/bmc/tls/certificate`. After that every HTTPS connection failed and
+  the daemon did not start again.
+- **A compressed image you save to the SD card now shows up in the card's
+  list.** Saving `X.tpu.xz` wrote the unpacked image but kept the `.xz` name,
+  so the list did not show it. It is now saved as `X.tpu`, and replaces a file
+  of that name. `.XZ` in capitals is now unpacked too, also when a compute
+  module is flashed.
+- **The room for a compressed firmware image is no longer underestimated.**
+  The check used the size of the `.xz` file, not of what is unpacked from it,
+  so the disk or the memory could run out halfway. An `.xz` image is now
+  assumed to need twice its size. If it is refused for lack of room, use the
+  unpacked `.tpu`.
+
+##### Dependencies
+
+- `instant-acme` 0.9.0, new
+
+</details>
+
+<details class="note">
 <summary>2.56.0 — 25 December 2026</summary>
 
 **Added**
