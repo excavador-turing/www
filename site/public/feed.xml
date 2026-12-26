@@ -8,6 +8,55 @@
   <updated>2026-12-25T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
   <entry>
+    <title>Firmware v2.68.0</title>
+    <link href="https://turingpi.xyz/news/v2.68.0/"/>
+    <id>tag:turingpi.xyz,2026-12-26:firmware/2.68.0</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <content type="text">**You can manage the board's SSH keys on the Security page and with `tpi`, without
+editing a file on the board.**
+
+The update file is 32.0 MB; v2.67.1 was 31.9 MB. Linux 6.18.67 and Buildroot
+2025.02.20 are unchanged.
+
+Tested by us on two v2.5.2 boards, both updated from the test version of v2.67.1: the
+image passed every check of the promotion gate, and all eight nodes kept their power.
+On both boards we added an Ed25519 and an RSA key with `tpi` and logged in with each.
+A removed key was refused, and so was an ECDSA 384 key. The other key still worked
+after a restart, and the keys that were there before did not change. The card on the
+Security page was tested in a browser against the same daemon with simulated board
+hardware, not on a board. **We did not test this firmware on a v2.4 board.**
+
+### Before you update
+
+- **If the board still has its factory password, change it first.** Until then the
+  board takes no SSH key over the network.
+
+### Added
+
+- **SSH keys can be managed without editing a file on the board.** The Security page
+  has an &quot;SSH keys&quot; card, and `tpi` has `tpi ssh-key list`, `add` and `remove`. A
+  key in the list logs in as `root`. Lines that you wrote by hand into
+  `/root/.ssh/authorized_keys` stay as they are. A key type that the board's SSH
+  server would refuse is refused at once, with the reason. While the factory
+  password is still set, the board takes no key over the network: change the
+  password first.
+- **`tpi` on the board has three new commands that only read**: `tpi firmware slots`
+  (what runs, and what a rollback goes back to), `tpi nodes` (names, and how long
+  each node has been powered on) and `tpi eth status` (link and speed of every
+  switch port).
+
+### Fixed
+
+- **The fleet page says when a board still has its factory password**, and leads to
+  the form that changes it. Before, it said that the board did not answer.
+
+### Components
+
+- **tpi 3.3.0**, from 3.1.1 ([what changed](https://github.com/excavador-turing/tpi/blob/v3.3.0/CHANGELOG.md)).
+- **BMC-UI 4.13.0**, from 4.11.0 ([what changed](https://github.com/excavador-turing/BMC-UI/blob/v4.13.0/CHANGELOG.md)).
+- **bmcd 2.56.0**, from 2.55.1 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.56.0/CHANGELOG.md)).</content>
+  </entry>
+  <entry>
     <title>Firmware v2.67.1: A v2.4 clock that keeps time, and updates that check the memory first</title>
     <link href="https://turingpi.xyz/news/v2.67.1/"/>
     <id>tag:turingpi.xyz,2026-12-25:firmware/2.67.1</id>
@@ -2503,33 +2552,5 @@ this image adds on top of them.
   notification from one board was indistinguishable from the same
   notification from another. Toasts raised inside a board's scope now carry
   that board's name.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.31.0: The console stops replaying its scrollback twice</title>
-    <link href="https://turingpi.xyz/news/v2.31.0/"/>
-    <id>tag:turingpi.xyz,2026-09-12:firmware/2.31.0</id>
-    <updated>2026-09-12T00:00:00Z</updated>
-    <content type="text">Pins BMC-UI 3.28.0. bmcd stays at 2.36.3 and tpi is unchanged.
-
-### Fixed
-
-- **The console wrote a second copy of its scrollback on every reconnect.**
-  Pressing Reconnect keeps the terminal, as it is meant to, and then replayed
-  the daemon's whole 16 KiB ring buffer underneath what was already on screen
-  — the same lines carrying the same kernel timestamps, twice.
-
-  The replay exists because the daemon forwards only what arrives after a
-  subscriber joins; without it a console opened on a module that has been up
-  for hours shows nothing at all. It just never asked whether the terminal
-  already had that output.
-
-  Clearing first would have fixed the duplication and cost the thing the
-  scrollback is for: the daemon keeps only the last 16 KiB and one module boot
-  is about 82 KB, so the terminal is the only place a full boot survives.
-  Instead the replay works out where what it has already shown ends inside the
-  buffer it has just been handed, and writes only what follows. A reconnect
-  with nothing new writes nothing; one after a gap writes exactly the gap.
-
-  Redraw is unchanged and still clears first. It answers a different question.</content>
   </entry>
 </feed>
