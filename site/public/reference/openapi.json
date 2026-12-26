@@ -1380,6 +1380,63 @@
         ],
         "type": "object"
       },
+      "SshKey": {
+        "properties": {
+          "bits": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "cert_authority": {
+            "description": "One option is `cert-authority`: what this key signed logs in.",
+            "type": "boolean"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "fingerprint": {
+            "description": "As `ssh-keygen -lf` prints it.",
+            "type": "string"
+          },
+          "options": {
+            "description": "The line starts with options such as `from=`.",
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fingerprint",
+          "type",
+          "comment",
+          "bits",
+          "options",
+          "cert_authority"
+        ],
+        "type": "object"
+      },
+      "SshKeyAdded": {
+        "properties": {
+          "added": {
+            "type": "boolean"
+          },
+          "key": {
+            "$ref": "#/components/schemas/SshKey"
+          },
+          "keys": {
+            "description": "Key lines in the file now.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "added",
+          "key",
+          "keys"
+        ],
+        "type": "object"
+      },
       "StagedImage": {
         "description": "What is waiting in the staging volume, according to whatever put it there.\n\nEvery field is optional because this file is written by something else --\n`tpi-selfupdate`, or the daemon's own upgrade worker -- and a marker from\nan older writer should degrade to \"less is known\", never to no answer.",
         "properties": {
@@ -1964,13 +2021,13 @@
       "name": "Apache-2.0"
     },
     "title": "Turing Pi 2 BMC",
-    "version": "2.55.0"
+    "version": "2.56.0"
   },
   "openapi": "3.1.0",
   "paths": {
     "/api/bmc": {
       "post": {
-        "description": "Starts writing an image to a compute module and answers `{\"handle\": N}`; progress is `GET /api/bmc?opt=get&type=flash`. The image comes from one of: `sdcard` (a file on the microSD card), `local` (an absolute path on the BMC), an `http…` `file` (the BMC downloads it), or an upload to `/api/bmc/upload/{handle}` with `length`. `type=firmware` takes the same image parameters, plus `park` and `force` (see those parameters: `0` and `false` are false). A refusal is `{\"response\":[{\"result\":\"…\"}]}` with status 400 (bad or conflicting parameter) or 411 (an upload without `length`).",
+        "description": "Starts writing an image to a compute module and answers `{\"handle\": N}`; progress is `GET /api/bmc?opt=get&type=flash`. The image comes from one of: `sdcard` (a file on the microSD card), `local` (an absolute path on the BMC), an `http…` `file` (the BMC downloads it), or an upload to `/api/bmc/upload/{handle}` with `length`. `type=firmware` takes the same image parameters, plus `park` and `force` (see those parameters: `0` and `false` are false). A refusal is `{\"response\":[{\"result\":\"…\"}]}` with status 400 (bad or conflicting parameter), 411 (an upload without `length`) or 507 (`type=firmware` without `park`: no room to stage the image).",
         "operationId": "legacyFlashNode",
         "parameters": [
           {
@@ -2090,6 +2147,9 @@
           },
           "411": {
             "description": "An upload without `length`."
+          },
+          "507": {
+            "description": "A firmware image to install has nowhere to be staged: not enough space, or not enough memory to hold it in the RAM disk. Nothing was received and a staged update is kept. Restart the BMC or insert an SD card."
           },
           "default": {
             "content": {
@@ -2371,6 +2431,209 @@
           }
         },
         "summary": "Change a local account's password"
+      }
+    },
+    "/api/bmc/access/ssh-keys": {
+      "delete": {
+        "description": "Takes away every line holding that key and nothing else. The last key may be removed. 404 when no line has the fingerprint. 507 when the storage is full and nothing changed; 500 when it could not be made sure that the removal survives a power cut.",
+        "operationId": "removeSshKey",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "fingerprint": {
+                    "pattern": "^SHA256:[A-Za-z0-9+/]{43}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "fingerprint"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "keys": {
+                      "description": "Key lines left.",
+                      "type": "integer"
+                    },
+                    "removed": {
+                      "description": "Lines taken away.",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "removed",
+                    "keys"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Removed."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Remove an SSH key by its fingerprint"
+      },
+      "get": {
+        "description": "What is in `/root/.ssh/authorized_keys`, one entry per key line. Lines that are neither blank, a comment nor a readable key are given by number, and are never changed. Refused while the board is on its factory password, as are the two writes. 409 when the file or its directory is a symbolic link.",
+        "operationId": "getSshKeys",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "keys": {
+                      "items": {
+                        "$ref": "#/components/schemas/SshKey"
+                      },
+                      "type": "array"
+                    },
+                    "unreadable_lines": {
+                      "description": "Line numbers; the first line is 1.",
+                      "items": {
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "keys",
+                    "unreadable_lines"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The keys."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "The SSH keys root trusts"
+      },
+      "post": {
+        "description": "One public key line, without options: ssh-ed25519, ssh-rsa (2048 to 16384 bits), ecdsa-sha2-nistp256, sk-ssh-ed25519@openssh.com or sk-ecdsa-sha2-nistp256@openssh.com. A private key, a certificate, DSA and a second line are refused with 400. The comment is at most 256 bytes, the request at most 16 KiB, the file at most 64 keys (409). Adding a key that is there already changes nothing and answers 200. If it is there only in a line with options (`cert-authority` included), the answer is 409 and nothing changes. 507 when the storage is full.",
+        "operationId": "addSshKey",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "key": {
+                    "description": "As in a .pub file.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SshKeyAdded"
+                }
+              }
+            },
+            "description": "The key was there already."
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SshKeyAdded"
+                }
+              }
+            },
+            "description": "Added."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Add an SSH public key for root"
       }
     },
     "/api/bmc/backup": {
