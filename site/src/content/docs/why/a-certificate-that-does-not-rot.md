@@ -115,7 +115,8 @@ does not match, has expired or does not name it, having written nothing.
 
 **It does not renew a certificate somebody else issued.** A private authority
 that hands out 24-hour certificates — which is what step-ca does by default —
-needs an ACME client on the board. Also on the roadmap.
+needs an ACME client on the board. From firmware v2.69.0 the board has one, and
+[you turn it on](/guides/your-own-certificate/#let-it-renew-itself).
 
 **And it will not enrol itself into your authority.** The board generating its
 own key and emitting a signing request was designed and dropped: a

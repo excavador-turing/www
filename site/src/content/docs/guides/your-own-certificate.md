@@ -103,18 +103,70 @@ installing yours is safe from it.
 
 ## Let it renew itself
 
-A private CA can issue short-lived certificates, and most people who run one
+*From firmware v2.69.0.*
+
+A private CA can issue short-lived certificates, and many people who run one
 do: [step-ca][step] defaults to **24 hours**. Renewing that by hand is not a
 plan.
 
-ACME is a protocol, not a company. A private CA speaks it on your own network,
-answers the challenge over your own LAN, and issues from your own root. An
-ACME client on the board, pointed at your directory URL, would renew without
-anyone watching. That is [on the roadmap](/roadmap/) too.
+ACME is a protocol, not a company. A private CA speaks it on your own network
+and issues from your own root. Give the board the address of your CA's ACME
+directory, and it gets its certificate there and renews it by itself. It is
+off until you turn it on.
 
-Until it exists, the working answer is the one a reader of this project
-already runs: `acme.sh` in a cron job on the board itself, pointed at a local
-directory. The board has room for it.
+**What you need**
+
+* A CA with ACME, for example step-ca or OpenBao, and the **https** address of
+  its directory.
+* The CA's **root certificate**, as PEM. The board trusts nothing else when it
+  talks to the CA.
+* The CA must reach the board **on port 80**. It fetches a small file there to
+  check that the name belongs to the board (the HTTP-01 check).
+* Names that the CA can resolve, IP addresses, or both. Your CA must allow
+  them.
+
+**Turn it on** in the certificate card of the Security page, or with `tpi`:
+
+```console
+$ tpi --host bmc-1.lan tls acme set \
+    --directory https://ca.lan/acme/acme/directory \
+    --ca root.pem \
+    --name bmc-1.lan --name 192.168.1.20 \
+    --wait
+```
+
+`--wait` stays until the CA has answered, and prints the end date of the new
+certificate or the reason why there is none.
+
+| Your case | Add |
+|---|---|
+| your CA asks for an account key (External Account Binding) | `--eab-key-id ID --eab-key-file FILE`; the file must be private to you (`chmod 600`) |
+| you installed a certificate yourself before | `--replace-installed`; without it the board keeps yours |
+
+**After that**
+
+* The board renews when about two thirds of the lifetime are over: after 16 to
+  17 hours for a 24-hour certificate, after 60 to 65 days for a 90-day one.
+* It keeps its key, does not restart, and does not drop open sessions.
+* If the CA is away, the old certificate stays, the page shows the error, and
+  the board tries again: after a minute, then less often, but at least once an
+  hour unless the CA asks for more time.
+* `tpi tls acme show` prints the settings, the last error and the time of the
+  next attempt. `tpi tls acme renew --wait` asks for a new certificate now.
+* `tpi tls acme off` turns it off. The certificate in use stays.
+
+:::note[OpenBao]
+
+ACME on a `pki` mount needs three things: `config/acme` with `enabled=true`,
+`config/cluster` with the address of the mount in `path`, and the response
+headers `Last-Modified`, `Location`, `Replay-Nonce` and `Link` allowed on the
+mount. The directory is then `https://…:8200/v1/<mount>/acme/directory`.
+:::
+
+[Kellen Renshaw](https://github.com/KellenRenshaw) described the OpenBao setup
+that shaped this, in
+[discussion 46](https://github.com/excavador-turing/BMC-Firmware/discussions/46).
+Thank you.
 
 ## Why not Let's Encrypt
 
@@ -167,5 +219,5 @@ CA, are the two things that were kept.
 <a href="/features/a-certificate-that-does-not-rot/"><b>What the board issues itself →</b><span>The certificate that does not rot, with its measurements.</span></a>
 <a href="/features/who-may-reach-this-board/"><b>Who may reach this board →</b><span>The password, and the proxy a certificate can name.</span></a>
 <a href="/reference/known-faults/"><b>Why the console refuses →</b><span>The fault this page fixes as a side effect.</span></a>
-<a href="/roadmap/"><b>Vote on what is missing →</b><span>Renewing your certificate over ACME, on the board.</span></a>
+<a href="/roadmap/"><b>Vote on what is missing →</b><span>The ideas that are open, and their votes.</span></a>
 </div>
