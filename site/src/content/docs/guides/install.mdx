@@ -205,6 +205,45 @@ A type that the board's SSH server would refuse is refused at once, with the
 reason. Lines that you wrote by hand into `/root/.ssh/authorized_keys` stay as
 they are.
 
+### Change the password
+
+On the **Security** page, use the **Password** card. It is the password of the
+web page and of login over SSH with a password. The board signs out everybody
+after the change, so you log in again with the new one.
+
+Or use `tpi` 3.5.0 or newer. It asks for the current password and, twice, for
+the new one:
+
+```console
+$ tpi password
+```
+
+The new password has at least 12 characters and no colon.
+
+### Several boards at once
+
+If you run [the page for all boards](/features/one-page-over-every-board/), open
+**Keys and password** there. Choose the boards, then add a key, remove a key or
+change the password on all of them.
+
+Without that page, use a loop. The password files must be private to you
+(`chmod 600`):
+
+```console
+$ for host in board-a board-b; do
+    tpi --host "$host" ssh-key add ~/.ssh/id_ed25519.pub
+  done
+$ for host in board-a board-b; do
+    echo "$host"
+    tpi --host "$host" --password-file ~/.config/tpi-password password \
+      --new-password-file ~/.config/tpi-password.new
+  done
+```
+
+Read the result of every board. A failure on one board says nothing about the
+others. If a board gives no clear answer, the password may have been changed:
+try the new one first, then the old one.
+
 ## Going back
 
 The rollback slot still holds your previous image until the next upgrade
