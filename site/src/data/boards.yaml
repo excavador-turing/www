@@ -20,7 +20,7 @@
   firmware: every release since v2.7.0
   date: 2026-09-21
   how: over the network, `.tpu` on the SD card, both boards on every release
-  source: the two boards this fork is developed against (bmc-1, bmc-2)
+  source: the two boards this fork is developed against (board A, board B)
   outcome: every update the gate has recorded, on the gate-history page
 
 - revision: v2.4

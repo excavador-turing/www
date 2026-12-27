@@ -193,7 +193,7 @@ Nothing here ships alert rules. Two conditions are worth writing yourself:
 # The BMC stopped answering, but its modules did not.
 up{job="turingpi-bmc"} == 0
 
-# Memory heading for the floor: SQU-172's signature.
+# Memory heading for the floor: the signature of the mDNS leak.
 predict_linear(bmcd_memory_available_bytes[1h], 4*3600) < 40e6
 ```
 

@@ -25,7 +25,7 @@ size, whether it can be written to a module, and — when it cannot — why not.
 
 | | |
 |---|---|
-| Entries on bmc-1 | 16 |
+| Entries on one of our boards | 16 |
 | Flashable | 2 |
 | Refused, with a reason | 14 |
 
@@ -76,7 +76,6 @@ The checksum is not computed on the board. Doing it means reading a
 multi-gigabyte file on a machine with about 87 MB of usable memory, so it
 has to be on demand, reported as progress, and cached against size and
 modification time — none of which the daemon offers yet. Uploading,
-renaming and moving files on the card are not here either. Both are
-tracked in SQU-198.
+renaming and moving files on the card are not here either.
 
 <div class="tp-next tp-next--argument"><a href="/features/flash-from-the-card/"><b>Back to the feature →</b><span>The short version: the claim, its numbers and the picture.</span></a><a href="/#demo/fork"><b>See it in the demo →</b><span>The flash picker, listing a real card's contents.</span></a><a href="/reference/cli/"><b>Do it on your board →</b><span>The same operation from a shell, through tpi.</span></a><a href="/reference/api/storage/"><b>The evidence →</b><span>The endpoints the picker calls, as the board describes them.</span></a><a href="/why/pick-a-version/"><b>Pick a version, from anywhere →</b><span>The card is one of three places firmware can come from.</span></a></div>

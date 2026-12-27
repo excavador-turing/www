@@ -186,7 +186,7 @@ has no such route and must never be the thing that notices.
   marked one stands in for a moved anchor). `scripts/served-urls.py
   --self-test` checks that; a new generated list gets the mark and a line
   in `paginated`, nothing else.
-- **`turing.excavador.xyz` is dead** and has been since the docs moved here.
+- **The site's old address is dead** and has been since the docs moved here.
   Never link it.
 - **This site is not Turing Machines.** The footer says so on every page, and
   it should keep saying so.

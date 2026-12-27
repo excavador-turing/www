@@ -31,7 +31,7 @@ is the right behaviour, and the reason the audit line exists at all — into
 password in a query string is a password in that file, in clear, forever.
 
 So these take a JSON body on their own path, and what is logged is the action
-and the actor: *password changed for root by oleg@tsarev.id*. Never the secret.
+and the actor: *password changed for root by you@example.com*. Never the secret.
 
 ## The rules, and what each one is for
 
