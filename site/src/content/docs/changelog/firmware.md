@@ -21,6 +21,51 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
+<summary>Unreleased — merged, not yet on a board</summary>
+
+**The on-board switch gets limits, priority and failover, and shows its traffic.**
+BolverBlitz ([@BolverBlitz](https://github.com/BolverBlitz)) built all of it: the
+driver ([#270](https://github.com/excavador-turing/BMC-Firmware/pull/270)), the daemon
+([bmcd #139](https://github.com/excavador-turing/bmcd/pull/139)) and the web page
+([BMC-UI #94](https://github.com/excavador-turing/BMC-UI/pull/94)).
+j0ju ([@j0ju](https://github.com/j0ju)) tried the driver in their own image.
+danste22 ([@danste22](https://github.com/danste22)) found that the factory card did not
+start its tests. Thank you all.
+
+Tested by us on one v2.5.2 board with four running nodes, with a test version of the
+switch work: limits in both directions, priority on a full uplink, failover with each
+cable's port down in turn, trials that go back by themselves, and a restart of the BMC.
+The nodes lose their network for about seven seconds when you change the uplink mode, and
+for about 20 seconds when the BMC restarts; they keep running.
+**We did not test this firmware on a v2.4 board.**
+
+**Added**
+
+- **Limits and priority for each port of the switch**, on the page Network > Switch, tab
+  "QoS & limits". You set how much goes into and out of the switch, and which port goes
+  first when a link is full. A new setting is on trial for two minutes and goes back by
+  itself unless you press "Keep it".
+- **Failover between the two network ports** ("Active Backup"). One cable carries the
+  traffic and the other takes over; in our test the nodes were away for 0.7 to 1.7
+  seconds. It needs two ordinary ports on your own switch, not a LACP group.
+- **Traffic, errors and learned addresses for each port**, on three more tabs of the same
+  page. You can also set the speed of a port.
+
+**Fixed**
+
+- The tests on the factory card start again. Their scripts needed `bash`, which the
+  image no longer has; they now run in the shell of the image
+  ([#285](https://github.com/excavador-turing/BMC-Firmware/issues/285)). Not yet tried
+  on a board.
+
+##### Components
+
+- **bmcd 2.58.0**, from 2.57.0 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.58.0/CHANGELOG.md)).
+- **BMC-UI 4.15.0**, from 4.14.0 ([what changed](https://github.com/excavador-turing/BMC-UI/blob/v4.15.0/CHANGELOG.md)).
+
+</details>
+
+<details class="note">
 <summary>v2.69.0 — 27 December 2026</summary>
 
 **The board can get its HTTPS certificate from your own certificate authority, and
@@ -102,6 +147,13 @@ hardware, not on a board. **We did not test this firmware on a v2.4 board.**
 
 **Added**
 
+- **Hardware active-backup for ge0 and ge1.** The RTL8370MB forwards on
+  the member selected by Linux bonding and blocks the standby port. The
+  daemon can detect this support through `tp2_active_backup`.
+- **Switch traffic counters and port QoS on the RTL8370MB.** The driver
+  exposes timestamped byte counters and a timed trial for rate limits and
+  priorities. At boot, the board restores the last confirmed six-port policy
+  from `/etc/tp2/qos.conf`.
 - **SSH keys can be managed without editing a file on the board.** The Security page
   has an "SSH keys" card, and `tpi` has `tpi ssh-key list`, `add` and `remove`. A
   key in the list logs in as `root`. Lines that you wrote by hand into

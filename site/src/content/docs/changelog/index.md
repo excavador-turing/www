@@ -12,8 +12,8 @@ What changed in each release, taken from each repository's own `CHANGELOG.md`. F
 
 <div class="tp-plates">
 <a class="tp-plate" href="/changelog/firmware/"><b>BMC-Firmware</b><span>The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.</span><span class="tp-plate__meta">v2.69.0 · 27 December 2026 · 69 releases</span></a>
-<a class="tp-plate" href="/changelog/bmcd/"><b>bmcd</b><span>The daemon: the API, the update logic, the metrics.</span><span class="tp-plate__meta">2.57.0 · 26 December 2026 · 72 releases</span></a>
-<a class="tp-plate" href="/changelog/bmc-ui/"><b>BMC-UI</b><span>The web interface the board serves.</span><span class="tp-plate__meta">v4.14.0 · 26 December 2026 · 57 releases</span></a>
+<a class="tp-plate" href="/changelog/bmcd/"><b>bmcd</b><span>The daemon: the API, the update logic, the metrics.</span><span class="tp-plate__meta">2.58.0 · 27 December 2026 · 73 releases</span></a>
+<a class="tp-plate" href="/changelog/bmc-ui/"><b>BMC-UI</b><span>The web interface the board serves.</span><span class="tp-plate__meta">v4.15.0 · 27 December 2026 · 58 releases</span></a>
 <a class="tp-plate" href="/changelog/tpi/"><b>tpi</b><span>The command-line client.</span><span class="tp-plate__meta">v3.4.0 · 26 December 2026 · 26 releases</span></a>
 </div>
 

@@ -1,15 +1,38 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 72 entries, newest 2.57.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 73 entries, newest 2.58.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.57.0**, 26 December 2026. 72 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.58.0**, 27 December 2026. 73 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>2.58.0 — 27 December 2026</summary>
+
+**Added**
+
+- **Switch diagnostics and port controls.** The API reports a minute of
+  traffic per port and learned MAC addresses by VLAN. Earlier traffic stays
+  visible across link changes and counter resets. Link speeds use
+  the existing switch confirmation window. Failed boot speed overrides are
+  removed from saved settings. LACP errors explain how to supply matching
+  uplink speeds. On supported boards, `second_uplink: active-backup` selects
+  hardware failover with ge0 preferred at startup.
+  Supported boards can also try and confirm rate limits and priorities.
+  Uplink limits below 10 Mbit/s require an explicit API acknowledgement.
+  The API reference explains how rate limiting can trigger pause frames,
+  especially with sustained UDP traffic and a large rate mismatch.
+  By BolverBlitz ([@BolverBlitz](https://github.com/BolverBlitz),
+  [#139](https://github.com/excavador-turing/bmcd/pull/139)). Thank you.
+- When the daemon restarts during a switch trial, `last_revert` now says that
+  the trial was put back. Before, the board went back without a word.
+
+</details>
+
+<details class="note">
 <summary>2.57.0 — 26 December 2026</summary>
 
 **Added**

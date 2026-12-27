@@ -1,15 +1,39 @@
 ---
 title: BMC-UI
-description: 'Every BMC-UI release and what changed in it: 57 entries, newest v4.14.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-UI release and what changed in it: 58 entries, newest v4.15.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmc-ui
 tableOfContents: false
 ---
 
 The web interface the board serves.
 
-Newest release **v4.14.0**, 26 December 2026. 57 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v4.15.0**, 27 December 2026. 58 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v4.15.0 — 27 December 2026</summary>
+
+**Added**
+
+- **The Switch tab shows a minute of traffic per port**, error counters and
+  learned MAC addresses by VLAN. It also offers port speed settings and,
+  on supported firmware, a timed trial for per-port rate limits and
+  priorities. Boards with hardware active-backup support also offer
+  failover between ge0 and ge1 and show which uplink is active. The traffic
+  graph keeps earlier readings when a port disconnects and reconnects.
+  Limits below 10 Mbit/s on GE0 or GE1 require an explicit acknowledgement.
+  The page warns about pause frames and sustained UDP traffic under large rate
+  mismatches. By BolverBlitz ([@BolverBlitz](https://github.com/BolverBlitz),
+  [#94](https://github.com/excavador-turing/BMC-UI/pull/94)). Thank you.
+- The Switch page keeps the open tab in its address, so a refresh or a bookmark
+  comes back to the same tab.
+- While a change waits to be confirmed, the other tabs of the Switch page say so
+  and lead to it.
+- The two limit columns are called "Into the switch" and "Out of the switch".
+  "Upload" and "Download" meant the opposite in the traffic view on GE0 and GE1.
+
+</details>
+
+<details class="note">
 <summary>v4.14.0 — 26 December 2026</summary>
 
 **Added**
