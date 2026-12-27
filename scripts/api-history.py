@@ -3,10 +3,10 @@
 
 Why this and not `mike`
 -----------------------
-SQU-152 asked for "`mike` for the Reference section only". mike does not do
+The request was for "`mike` for the Reference section only". mike does not do
 that: it publishes whole-site versions to gh-pages and adds a selector across
 all of them, so Features and Guides would be versioned too — which the same
-ticket explicitly refuses, and rightly ("versioning prose that argues is how a
+request explicitly refuses, and rightly ("versioning prose that argues is how a
 site ends up with five copies of the same paragraph"). It would also
 restructure a deploy that currently builds two demo panes at publish time.
 

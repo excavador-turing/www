@@ -543,7 +543,7 @@ offers "Install directly instead".
 **Fixed**
 
 - **The (i) notes still pointed at the dead docs host.** `InfoNote` built every
-  "Read more" link from `https://turing.excavador.xyz`, which answers a
+  "Read more" link from the site's old address, which answers a
   Cloudflare 502 and will not be redirected, so each (i) on the Firmware, Fan,
   Console and Nodes pages led to an error. 3.31.0 says it fixed this host and
   missed `InfoNote`. It now uses `https://turingpi.xyz`.
@@ -1038,7 +1038,7 @@ the daemon changed.
   the two things this repository ships. The footer is now a shared component
   used by both.
 
-- **The docs link pointed at a dead host.** `turing.excavador.xyz` has not
+- **The docs link pointed at a dead host.** The site's old address has not
   answered for some time; the documentation is at `turingpi.xyz`.
 
 </details>
@@ -1066,8 +1066,9 @@ the daemon changed.
 **Changed**
 
 - **Network, Security and Settings each fit a laptop window now.** Measured on
-  bmc-2 at 1280×800, where a tab has 744 px of usable height: Network was
-  1149 px, Access 1670, Settings 942. **All three are 800 px** — no scroll.
+  one of our boards at 1280×800, where a tab has 744 px of usable height:
+  Network was 1149 px, Access 1670, Settings 942. **All three are 800 px** — no
+  scroll.
 
   The cause was shared: every tab stacked full-width cards down a 1280 px
   screen, so pages made of three or four short cards scrolled while half the
@@ -1198,9 +1199,10 @@ the daemon changed.
   whole board.
 
 - **One header bar, with the tabs inside it: 126 px back on every page.**
-  Measured on bmc-2 at 1280×800, the logo block was 128 px and the tab strip
-  beneath it another 54 px, so every tab began 182 px down and a laptop showed
-  618 px of content out of 800. It is now 56 px, and the tabs are in it.
+  Measured on one of our boards at 1280×800, the logo block was 128 px and the
+  tab strip beneath it another 54 px, so every tab began 182 px down and a
+  laptop showed 618 px of content out of 800. It is now 56 px, and the tabs are
+  in it.
 
   The board's name and firmware version stay — they are how you know which
   window you are typing into — on one line beside the logo rather than under
@@ -1586,10 +1588,9 @@ the daemon changed.
 
 **Removed**
 
-- **The red maskrom warning on the flash page** (SQU-157, closing with
-  SQU-105). It said the daemon writes to whichever module is in maskrom first
-  and reports success, whatever the picker says. That was true and is not any
-  more.
+- **The red maskrom warning on the flash page**. It said the daemon writes to
+  whichever module is in maskrom first and reports success, whatever the picker
+  says. That was true and is not any more.
 
   Proven on the board on 2026-09-10 before removing it: with **two** modules in
   maskrom at once, flashing node 2 left node 4 answering `talosctl` with the
@@ -1597,7 +1598,7 @@ the daemon changed.
   that was overwritten cannot present the cluster CA, and one that was not
   cannot fail to. The write landed where it was aimed.
 
-  SQU-157 said to remove it in the change that closes SQU-105, and a warning
+  It was meant to be removed in the change that fixes this, and a warning
   that is no longer true is worse than no warning: it teaches people to ignore
   the red ones.
 
@@ -1610,7 +1611,7 @@ the daemon changed.
 
 **Changed**
 
-- **The API types are generated from the daemon's own document** (SQU-179).
+- **The API types are generated from the daemon's own document**.
   Twenty-three hand-written interfaces became aliases onto
   `src/lib/api/schema.d.ts`, produced by `openapi-typescript` from the
   `openapi.json` that bmcd 2.28.0 publishes. `npm run api:refresh` regenerates
@@ -1656,7 +1657,7 @@ the daemon changed.
 **Removed**
 
 - **The Metrics token card** from Settings, with its query, its rotate
-  mutation and its strings in all six languages (SQU-178). `/metrics` moved
+  mutation and its strings in all six languages. `/metrics` moved
   to its own listener on port 9110 and takes no credential, so there is no
   token to show, reveal, copy or rotate.
 
@@ -1670,7 +1671,7 @@ the daemon changed.
 
 **Changed**
 
-- **The standing explanations move behind an (i)** (SQU-161). Every page
+- **The standing explanations move behind an (i)**. Every page
   carried paragraph-length notes between its controls — what an eraseblock is,
   why the fan's duty table is not linear, why the console's reader state is
   about the BMC rather than the module, why the REST writer cannot send a
@@ -1706,7 +1707,7 @@ the daemon changed.
 
 **Changed**
 
-- **The fan slider now sits behind an explicit Override switch** (SQU-170).
+- **The fan slider now sits behind an explicit Override switch**.
   The step, the duty and the governing trip are the read-only default. Turning
   Override on pauses the kernel's governor, and the card says so in plain
   words, including that the daemon will hand the fan back on its own above the
@@ -1714,7 +1715,7 @@ the daemon changed.
 
   The slider was a control that lied. The governor is `step_wise` and took the
   fan back within a poll of any change, so a person dragged it to 6, watched it
-  return to 4, and filed the report that opened SQU-135. Turning the switch on
+  return to 4, and filed the report about it. Turning the switch on
   does not move the fan: the step it is on becomes the step it is held at, so
   the only thing that changes is who decides it.
 
@@ -1734,7 +1735,7 @@ the daemon changed.
 
 **Changed**
 
-- **Install OS is red** (SQU-161's colour rule). Writing an OS image overwrites
+- **Install OS is red** (the colour rule). Writing an OS image overwrites
   whatever the module was booting from and is the most destructive action in
   this interface. It was lime, which here is the colour of Save.
 
@@ -1747,7 +1748,7 @@ the daemon changed.
 
 **Fixed**
 
-- **The firmware sources editor no longer breaks at 390 px** (SQU-161). The
+- **The firmware sources editor no longer breaks at 390 px**. The
   location field's 16 rem minimum forced it onto its own line and left the
   delete button orphaned below. Small screens now stack one field per row with
   delete as a trailing icon on the label's row, and `sm:contents` dissolves
@@ -1762,7 +1763,7 @@ the daemon changed.
 **Fixed**
 
 - **After an upload the interface offered a reboot that would have done
-  nothing** (SQU-134). The browser's upload was changed to _park_ the image on
+  nothing**. The browser's upload was changed to _park_ the image on
   the SD card rather than install it, but the completion path still spoke the
   language of the old upload-and-stage flow: it opened a modal saying "to
   finalize the upgrade, a system reboot is necessary" and offered to do it.
@@ -1784,7 +1785,7 @@ the daemon changed.
 **Fixed**
 
 - **The interface told you the compute modules would lose power, and they do
-  not** (SQU-133). Two live places said it, in all six languages: the reboot
+  not**. Two live places said it, in all six languages: the reboot
   confirmation on Settings, and the modal shown after a firmware upload
   finishes. It is upstream's text, from a board where a BMC reboot did cut the
   node rails; this fork's does not, which is one of the things it exists for.
@@ -1800,7 +1801,7 @@ the daemon changed.
 
 **Added**
 
-- **The Settings reboot says when a firmware is staged** (SQU-133). Rebooting
+- **The Settings reboot says when a firmware is staged**. Rebooting
   from there applies a staged image exactly as the Firmware tab's button does,
   and nothing on the page said so — you could reboot for an unrelated reason
   and silently take an update you had forgotten was waiting. Now the button
@@ -1817,7 +1818,7 @@ the daemon changed.
 
 **Added**
 
-- **The console replays the module's scrollback when you open it** (SQU-156).
+- **The console replays the module's scrollback when you open it**.
   It used to open blank however long the module had been running: the daemon
   forwards only bytes that arrive _after_ a subscriber joins, and the panel
   asked for nothing on connect. Meanwhile bmcd held the last 16 KiB the whole
@@ -1848,7 +1849,7 @@ the daemon changed.
 
 **Changed**
 
-- **Reset network is red and confirms first** (SQU-161's colour rule). It was
+- **Reset network is red and confirms first** (the colour rule). It was
   lime, which in this interface means _safe to press_ — and on a headless
   board reached over that same network it is the control most able to end the
   session using it. The confirmation says exactly that, rather than asking
@@ -1863,17 +1864,17 @@ the daemon changed.
 
 **Added**
 
-- **A red warning on the flash page for v2.5 boards** (SQU-157). The page
+- **A red warning on the flash page for v2.5 boards**. The page
   offers a node picker and an Install button; on v2.5 the daemon **ignores the
   picker** when more than one module is in maskrom — it writes to whichever
-  enumerates first and reports success (SQU-105). The board this fork is
+  enumerates first and reports success. The board this fork is
   developed on is a v2.5.2.
 
   This is the one operation on the whole backlog that destroys data, so the
   warning **fails open**: if the query that reads the board revision fails, a
   general caution is shown rather than nothing. It appears only on v2.5, since
   a warning that is always on is one nobody reads, and it goes in the same
-  change that closes SQU-105.
+  change that fixes the daemon.
 
 - The rollback slot shows the version a reboot would land on, when bmcd 2.19.0
   reports one. Older daemons still say "not readable", which is what the board
@@ -1890,8 +1891,8 @@ the daemon changed.
   `refreshing`, the page re-reads the catalogue every two seconds — and if that
   flag ever stuck, the page polled a 116 MB board for as long as the tab stayed
   open. A tab left on this page overnight became a load generator, which is
-  one of the plausible contributors to the board wedging on 2026-09-09
-  (SQU-172). Sixty polls now, two minutes, comfortably longer than the slowest
+  one of the plausible contributors to the board wedging on 2026-09-09.
+  Sixty polls now, two minutes, comfortably longer than the slowest
   refresh measured (16 s); after that the page stops asking and shows what it
   has. bmcd 2.18.0 fixes the sticking flag itself; this is the other half.
 
@@ -1940,7 +1941,7 @@ the daemon changed.
 
 **Changed**
 
-- **Seven tabs, ordered by what a person is doing** (SQU-139): Overview, Nodes,
+- **Seven tabs, ordered by what a person is doing**: Overview, Nodes,
   Console, Network, Firmware, Settings, About. The old eight mixed what you
   _look at_ with what you _do_, and four of them — Nodes, Console, USB, Flash
   Node — were about the same four objects with no path between them.
@@ -1948,7 +1949,7 @@ the daemon changed.
   that is all. The metrics token, the fan and a REBOOT button moved to
   Settings; a destructive reboot at the foot of an information page is the
   wrong neighbourhood.
-- **The upload form parks the image instead of installing it** (SQU-134). It
+- **The upload form parks the image instead of installing it**. It
   used to _be_ the install, which made it a second path that bypassed the
   version list — someone could upload one image and install another with the
   page never showing which. It now writes to the SD card and the image appears
@@ -1960,29 +1961,29 @@ the daemon changed.
 
 **Added**
 
-- **A Settings tab** (SQU-159), in the order identity, behaviour, credentials
+- **A Settings tab**, in the order identity, behaviour, credentials
   and sources, then the two things that touch the whole board.
-- **Hostname** as a control (SQU-138), behind a confirmation that says what it
+- **Hostname** as a control, behind a confirmation that says what it
   costs: the name is the metrics `instance` label, so a Prometheus history does
   not follow the board across a rename, and renaming back does not undo it.
-- **Time** (SQU-167): the server list with the clock's state live underneath,
+- **Time**: the server list with the clock's state live underneath,
   polling, so a server that does not answer shows up in seconds rather than at
   the next page load. It says outright when the firmware is too old to accept a
   list — a setting saved and never read is the one failure showing the servers
   cannot reveal.
-- **Configuration backup** (SQU-142). Including the metrics token is an
+- **Configuration backup**. Including the metrics token is an
   explicit choice with the consequence beside it, because it makes the file a
   credential. An import reports per field, never as one verdict: it is not
   transactional, and a single "done" would hide a hostname that took and
   sources that did not.
-- **Console, Flash and USB route on every node card** (SQU-160). The first two
+- **Console, Flash and USB route on every node card**. The first two
   carry `?node=N`, validated in a non-lazy route file because a lazy route
   holds only its component. The USB selector sits on a node's card but is not
   per-node — the board has one bus — so every card that does not hold it says
   which one does, instead of showing a control that looks broken.
-- **Reboot to apply, on the staged notice** (SQU-133). The notice named the one
+- **Reboot to apply, on the staged notice**. The notice named the one
   action it implied and made you go to another page to take it.
-- **Why the fan is on the step it is on** (SQU-135). The governor is
+- **Why the fan is on the step it is on**. The governor is
   `step_wise`, so the step follows the highest `active` trip the board is
   above, and the display now says which. Shown only when the daemon reports the
   trips; nothing here is a table of assumed temperatures.
@@ -1999,7 +2000,7 @@ the daemon changed.
 
 **Fixed**
 
-- **"Check now" never checked** (SQU-132). `useFirmwareAvailableQuery` sent no
+- **"Check now" never checked**. `useFirmwareAvailableQuery` sent no
   `refresh`, and the button called `refetch()` — which replays the same request
   and gets the daemon's half-hour cache back. The one control whose entire
   purpose is to bypass that cache was the one control that did not. Its own doc
@@ -2021,8 +2022,8 @@ the daemon changed.
 - The `about`, `nodes` and `usb` routes had a `pendingComponent` but no
   `errorComponent`, so they had the same hole. `info`, `network` and `console`
   already had one.
-- **The header and the About page named the firmware version "daemon"**
-  (SQU-155). Read from the board: `about` reports `version` = `v2.8.1-rc1`, the
+- **The header and the About page named the firmware version "daemon"**.
+  Read from the board: `about` reports `version` = `v2.8.1-rc1`, the
   **firmware**, and `bmcd_version` = `2.12.0`, the daemon. The firmware release
   was shown under the daemon's name on every page, and the daemon's own version
   was not shown anywhere. About now names both, and `Build version` appears only

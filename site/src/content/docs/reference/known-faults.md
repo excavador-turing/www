@@ -287,7 +287,7 @@ ours: our boards have cards.*
 **Affected v2.15.0 through v2.46.1; fixed in v2.47.0.** The **(i)** beside a
 setting on the Firmware, Fan, Console and Nodes pages opens a short
 explanation, with a *Read more* link to the longer one on this site. Those
-links went to `turing.excavador.xyz`, the site's old address, which answers a
+links went to the site's old address, which answers a
 Cloudflare 502 and will not be redirected. The two Console links also named
 the wrong page, so even on a working host they landed at the top instead of at
 the note.
@@ -717,8 +717,6 @@ The acceptor now sets a session id context, derived from the client CA so that
 replacing a board's trust anchor will not resume a session authenticated under
 the old one.
 
-*Tracked as SQU-212.*
-
 ### A module in flash mode looked exactly like dead hardware
 
 **Fixed in bmcd 2.36.3 (firmware v2.30.0), by making it visible rather than by
@@ -744,8 +742,6 @@ it while they still remember doing so; the
 [metrics reference](/reference/metrics/#compute-modules) has the rule. Finish a flash
 with `tpi usb device -n N` and it never arms at all.
 
-*Tracked as SQU-213.*
-
 ### The board could stop checking for firmware, for ever
 
 **Affected every release up to bmcd 2.34.0; fixed in 2.35.0.** The Firmware
@@ -754,9 +750,9 @@ disabled beside it, and the board could not have found a new release if one
 had appeared. Only restarting the daemon cleared it.
 
 Opening the Firmware tab on a board whose cached listing had aged out was
-enough to trigger it. bmc-2 sat in that state for **three and a half hours**
-on 2026-09-11 — `refreshing: true`, the timestamp frozen, and **no fan-out
-process running at all**:
+enough to trigger it. One of our boards sat in that state for **three and a
+half hours** on 2026-09-11 — `refreshing: true`, the timestamp frozen, and
+**no fan-out process running at all**:
 
 ```
 {'age_seconds': 13004, 'checked_at': '2026-09-11T19:12:35Z', 'refreshing': True}
@@ -776,11 +772,9 @@ Worth knowing even now it is fixed, because the normal case is slower than it
 looks. A refresh asks four sources and takes between **75 and 230 seconds** on
 this hardware, and the control is disabled for all of it.
 
-*Tracked as SQU-201.*
-
 ### The TLS certificate was an expired fossil
 
-**Fixed in v2.24.0 (SQU-115).** `/etc/ssl/certs/bmcd_cert.pem` on the reference
+**Fixed in v2.24.0.** `/etc/ssl/certs/bmcd_cert.pem` on the reference
 board was issued **June 2025** and **expired July 2025**. It was RSA 4096, had
 no subject-alternative name — which no browser has accepted since 2017 — and
 lives on the overlay, so it survived every firmware upgrade this fork had
@@ -797,7 +791,7 @@ Measured on both boards on **2026-09-11**, after the fork's own certificates
 were replaced with ones from the estate's internal authority:
 
 ```
-subject=CN=bmc-1.haarlem.lan   issuer=CN=hive-internal-ca-p384
+subject=CN=bmc-1.example.lan   issuer=CN=my-internal-ca
 notBefore=Sep 11 10:55:09 2026 GMT   notAfter=Dec 10 10:55:09 2026 GMT
 ```
 
@@ -869,8 +863,6 @@ daemon's own resident set sat at 18.7 MB and never moved. One flat line
 ended the search, and the process table then took about a minute to
 read.
 :::
-
-*Tracked as SQU-175, with the outage itself as SQU-172.*
 
 ### `turingpi.local` stopped resolving
 

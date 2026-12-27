@@ -5,8 +5,8 @@
 # have already pulled. This file is cheap insurance against that, and it is
 # only insurance if it precedes the media.
 #
-# The site's media is screenshots of the interface and a console recording
-# (SQU-148), and the demo's assets (SQU-183). Text stays in git: Markdown,
+# The site's media is screenshots of the interface and a console recording,
+# and the demo's assets. Text stays in git: Markdown,
 # JSON fixtures, the OpenAPI document and SVG, which is text and diffs.
 *.png  filter=lfs diff=lfs merge=lfs -text
 *.jpg  filter=lfs diff=lfs merge=lfs -text

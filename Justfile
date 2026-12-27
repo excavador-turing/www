@@ -1,4 +1,4 @@
-# One site: turingpi.xyz (moved from turing.excavador.xyz, SQU-189), built
+# One site: turingpi.xyz (moved from the site's old address), built
 # with Astro Starlight in site/. It was Material for MkDocs until
 # 2026-10-26, when Material went into maintenance mode.
 #
@@ -45,7 +45,7 @@ _describe-api:
         doc["openapi"], doc["info"]["version"],
         len(doc["paths"]), len(doc["components"]["schemas"])))
 
-# Rewrite the gate's record from a board. `just refresh-gate-history 192.168.77.20`
+# Rewrite the gate's record from a board. `just refresh-gate-history 192.0.2.20`
 #
 # The page says every count on this site comes from the board. It did not:
 # the numbers were typed in, and had drifted from 14 to 17 within a day of
@@ -191,9 +191,9 @@ clean:
 
 # Which bmcd release gained which API operation.
 #
-# NOT `mike`. SQU-152 asked for versioning "the Reference section only", and
+# NOT `mike`. The request was for versioning "the Reference section only", and
 # mike cannot do that -- it publishes whole-site versions and would version
-# Features and Guides too, which the same ticket refuses. The reader's real
+# Features and Guides too, which the same request refuses. The reader's real
 # question is narrower and one table answers it.
 refresh-api-history *ARGS:
     ./scripts/api-history.py {{ARGS}}

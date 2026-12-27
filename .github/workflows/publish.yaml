@@ -317,8 +317,8 @@ jobs:
           cat > site/public/demo/fleet/config.json <<'JSON'
           {
             "boards": [
-              { "id": "bmc-1", "name": "bmc-1 (board A)", "note": "hive-1 … hive-4" },
-              { "id": "bmc-2", "name": "bmc-2 (board B)", "note": "hive-5 … hive-8" }
+              { "id": "bmc-1", "name": "bmc-1 (board A)", "note": "node-1 … node-4" },
+              { "id": "bmc-2", "name": "bmc-2 (board B)", "note": "node-5 … node-8" }
             ],
             "supportedBmcd": { "min": "2.20.0", "max": "2.38.3" }
           }

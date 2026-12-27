@@ -51,7 +51,7 @@
    "title": "Choose the self-signed certificate's key type and validity",
    "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/26",
    "votes": 2,
-   "status": "Open",
+   "status": "Closed",
    "status_from": "discussion",
    "summary": "When no operator certificate is installed the board issues its own: EC P-384, real names, 825 days, renewed 30 days out."
   },

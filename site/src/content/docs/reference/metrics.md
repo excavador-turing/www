@@ -68,7 +68,7 @@ that label moves all of it. Both boards here were renamed on 2026-09-11
 and not one series moved.
 
 This page said the opposite until then, as did `tpi hostname` and the
-API's own description of the endpoint (SQU-191). The claim was written
+API's own description of the endpoint. The claim was written
 from a worry rather than from the exposition, and a confident wrong
 warning is worse than none: it makes a safe rename look dangerous, and
 implies that leaving the name alone protects a history that the scrape
