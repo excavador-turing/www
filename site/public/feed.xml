@@ -2044,7 +2044,7 @@ power-cycles the nodes; on a v2.5 they keep running.
 
 - **The Grafana dashboard's description linked to the dead docs host.**
   `dashboards/turingpi-bmc.json` sent readers to the metrics catalogue at
-  `turing.excavador.xyz`, which answers a Cloudflare 502; it now points at
+  the site's old address, which answers a Cloudflare 502; it now points at
   `https://turingpi.xyz/reference/metrics/`. The dashboard is not part of the
   image.</content>
   </entry>

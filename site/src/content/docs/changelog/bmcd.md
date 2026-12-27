@@ -1214,8 +1214,8 @@ Answers <https://github.com/excavador-turing/BMC-Firmware/issues/76>.
   10 minutes, so a source that hung (a stuck `curl` under
   `tpi-selfupdate --list`) cost the fast sources their results too: nothing
   was cached or persisted and the page kept the old listing. Each source now
-  has its own 360 s deadline (the slowest fan-out on record is bmc-2 on
-  2026-09-12, about 230 s). A source that overruns reports
+  has its own 360 s deadline (the slowest fan-out on record is on one
+  of our boards, 2026-09-12, about 230 s). A source that overruns reports
   `timed out after 360 s` as its own error, and the others are cached and
   persisted as usual. The updater runs in its own process group; on the
   deadline the whole group (the script and its `curl`) is killed while the
@@ -1707,8 +1707,8 @@ for the IP.
   from a console, by somebody being careful.
 
   Found on hardware, not by reading. On 2026-09-20 a document reasoned to be
-  equivalent to Flat was applied to bmc-2 and confirmed from the board's own
-  ssh session; the board's owner lost the interface, and the window that
+  equivalent to Flat was applied to one of our boards and confirmed from the
+  board's own ssh session; the board's owner lost the interface, and the window that
   exists for exactly that case never ran, because the confirmation had
   already arrived.
 
@@ -1829,12 +1829,12 @@ for the IP.
   idea of what it is called, which on a real board is not what its certificate
   says.
 
-  Found on bmc-2 while running the install gate. The board knows itself as
-  `bmc-2`. Its DHCP search domain is `haarlem.internal`. The certificate its
-  own authority issued names `bmc-2.haarlem.lan`. Three different answers to
-  "what is this board called", none of them wrong, and only one of them
-  written anywhere the board can read. That certificate was accepted only
-  because it happens to carry an IP address as well.
+  Found on one of our boards while running the install gate. The board knows
+  itself as `bmc-2`. Its DHCP search domain is `example.internal`. The
+  certificate its own authority issued names `bmc-2.example.lan`. Three
+  different answers to "what is this board called", none of them wrong, and
+  only one of them written anywhere the board can read. That certificate was
+  accepted only because it happens to carry an IP address as well.
 
   A certificate naming just an FQDN — which is what `step ca certificate
   bmc.lan` produces, and what the people who asked for this feature will have
@@ -1937,9 +1937,9 @@ for the IP.
   because it prints the same route for `UsbA` and `Flashing`. The only readout
   that named the mode was a line in the daemon's own log.
 
-  Measured on hive-6, 2026-09-12: twenty minutes spent on a module that looked
-  dead, with the fact that explained it sitting unexported in the daemon's
-  database. `bmcd_node_usb_boot_armed{node="node2"} 1` would have answered it
+  Measured on one of our nodes, 2026-09-12: twenty minutes spent on a module
+  that looked dead, with the fact that explained it sitting unexported in the
+  daemon's database. `bmcd_node_usb_boot_armed{node="node2"} 1` would have answered it
   in one query, and a rule on fifteen minutes of it pages the operator who
   armed it while they still remember doing so.
 
@@ -2000,8 +2000,8 @@ for the IP.
 **Fixed**
 
 - **Every refusal from the new access endpoints answered 500.** Measured on
-  bmc-2 within the hour of flashing v2.28.0: "the current password is wrong"
-  and "the new password is too short" both came back `500 Internal Server
+  one of our boards within the hour of flashing v2.28.0: "the current password
+  is wrong" and "the new password is too short" both came back `500 Internal Server
   Error`, which tells a client the board is broken rather than that the
   request was — and 500 is the canonical retryable status, so a client is
   being invited to retry an answer that will never change.
@@ -2025,8 +2025,8 @@ for the IP.
 
 **Added**
 
-- **Who may reach this board, from the interface that asks for the password**
-  (SQU-209). Both halves of this board's access control used to live only on
+- **Who may reach this board, from the interface that asks for the password**.
+  Both halves of this board's access control used to live only on
   its filesystem and arrive over SSH: the local password through `passwd` on a
   console, the client CA through a script in another repository. Nothing in
   the web interface could answer "who can get in", and the one interface that
@@ -2037,7 +2037,7 @@ for the IP.
   SHA-256 fingerprint to compare against the proxy's — the header an identity
   is read from and which of config/override/default chose it, and **how the
   asking request was itself authenticated**. A page can now say "you are here
-  as oleg@tsarev.id, vouched for by the gateway" rather than guess.
+  as you@example.com, vouched for by the gateway" rather than guess.
 
   `POST /api/bmc/access/password` changes a local password, and
   `PUT`/`DELETE /api/bmc/access/client-ca` set and remove the trust anchor.
@@ -2045,7 +2045,7 @@ for the IP.
   **Not through the legacy dispatcher, and that is the point.** Every
   `opt=set` call is written to the audit log with its whole query string, so a
   password routed that way would be recorded in clear in `bmcd.<date>.log` and
-  in remote syslog when SQU-108 lands. These take a JSON body and log the
+  in remote syslog once that lands. These take a JSON body and log the
   action and the actor, never the secret.
 
   The rules each exist because of a specific way this could go wrong:
@@ -2088,12 +2088,12 @@ for the IP.
 
 **Fixed**
 
-- **The board could stop checking for firmware, for ever** (SQU-201). The
+- **The board could stop checking for firmware, for ever**. The
   Firmware page said *checking the sources now* and never stopped, with
   **Check now** disabled beside it, and no later refresh could start. Only
   restarting the daemon cleared it. Opening the Firmware tab on a board whose
-  cached listing had aged out was enough to trigger it; bmc-2 sat that way for
-  three and a half hours on 2026-09-11 with `refreshing: true`, the timestamp
+  cached listing had aged out was enough to trigger it; one of our boards sat that way
+  for three and a half hours on 2026-09-11 with `refreshing: true`, the timestamp
   frozen, and no fan-out process running at all.
 
   The claim that says "a refresh is running" was an `AtomicBool`, taken before
@@ -2109,8 +2109,8 @@ for the IP.
   turning four sources into twelve requests is kept as a compare-exchange.
 
   The bound is ten minutes. Not a guess at the work: the fan-out was 74–78 s
-  when first measured, and on 2026-09-12 took 75–100 s on bmc-1 and about
-  230 s on bmc-2. It is how long a *lost* refresh may block every future one.
+  when first measured, and on 2026-09-12 took 75–100 s on board A and about
+  230 s on board B. It is how long a *lost* refresh may block every future one.
 
 **Added**
 
@@ -2146,7 +2146,7 @@ for the IP.
 **Added**
 
 - **`opt=get&type=sdcard_files`, also `GET /api/bmc/sdcard/files`: what is on
-  the microSD card** (SQU-198). Name, size, modified time, and whether each
+  the microSD card**. Name, size, modified time, and whether each
   entry could be written to a compute module.
 
   `tpi flash --local` already reads an image off this card, and it is the only
@@ -2201,8 +2201,8 @@ for the IP.
   node 2 requested on 1-1.2; found Rockusb on 2-1.2 instead
   ```
 
-  about a module that was entirely healthy. Found on bmc-2 on 2026-09-11 while
-  trying to recover a node that would not boot.
+  about a module that was entirely healthy. Found on one of our boards on 2026-09-11
+  while trying to recover a node that would not boot.
 
   The comparison is now on the port chain alone, which is the part that says
   which module this is. Anything downstream that has to match a sysfs path —
@@ -2224,7 +2224,7 @@ for the IP.
   as `bmcd_tls_certificate_expiry_timestamp_seconds`, alongside
   `bmcd_tls_certificate_info{key="ecdsa-p384"}` naming the key it is built on.
 
-  This exists because of SQU-115: a board served a certificate that had
+  This exists because a board served a certificate that had
   expired more than a year earlier and nothing anywhere said so. A number a
   scrape can alert on is the difference between that and a calendar reminder
   somebody stops reading. The key label is the first thing anyone reaches for
@@ -2294,7 +2294,7 @@ for the IP.
 - **A proxy holding a certificate from a trusted CA can name the human it
   authenticated.** `tls.client_ca` turns it on; absent, which is what a board
   ships with, nothing changes and the header below is never read. This is the
-  daemon half of SQU-136 and the reason a fleet interface can be exposed while
+  daemon's half and the reason a fleet interface can be exposed while
   a board cannot.
 - `tls.identity_header`, default `x-forwarded-email`: which header names that
   human. Believed **only** on a connection that presented a certificate this
@@ -2321,7 +2321,7 @@ for the IP.
 
 **Added**
 
-- **`bmcd_firmware_last_promotion_timestamp_seconds`** (SQU-141). The counter
+- **`bmcd_firmware_last_promotion_timestamp_seconds`**. The counter
   beside it says how often the health gate reached a verdict; this says when
   the last one was, which is what an alert on "no promotion since" and a
   Grafana annotation beside a memory graph both need. The ticket asked for
@@ -2354,7 +2354,7 @@ for the IP.
 
 **Added**
 
-- **Every read operation now describes what it answers with** (SQU-177). Ten
+- **Every read operation now describes what it answers with**. Ten
   handlers built their response with `json!` from several sources, so there
   was no type to derive a schema from and the document said only "not
   described here". `UNTYPED` is now empty.
@@ -2379,7 +2379,7 @@ for the IP.
 
 **Fixed**
 
-- **A caller's mistake answers 400, not 500** (was SQU-176). Naming a cooling
+- **A caller's mistake answers 400, not 500**. Naming a cooling
   device that does not exist, or a step above the fan's maximum, is a client
   error, and the board answered as though it had failed.
 
@@ -2408,7 +2408,7 @@ for the IP.
 **Changed**
 
 - **`/metrics` moved to its own listener: port 9110, plain HTTP, no
-  credential** (SQU-178). It used to sit on `:443` beside the API and the web
+  credential**. It used to sit on `:443` beside the API and the web
   interface, behind TLS and a token of its own.
 
   The token existed for one reason — so that a credential in a scrape config
@@ -2450,8 +2450,7 @@ for the IP.
 
 The promotion gate no longer depends on the `/api/bmc` loopback bypass. It
 used to reach through it to mint itself a token; it now makes one plain
-request to 9110. The on-board `tpi` is the only remaining user of the bypass
-(SQU-165).
+request to 9110. The on-board `tpi` is the only remaining user of the bypass.
 
 </details>
 
@@ -2460,7 +2459,7 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass
 
 **Added**
 
-- **`bmcd --openapi` prints the API document and exits** (SQU-149, towards
+- **`bmcd --openapi` prints the API document and exits** (towards
   step 4). It needs neither a config file nor a board, which is the point:
   the docs site has to render this spec, and until now the only place it
   existed was a running BMC. That is a chicken-and-egg problem for anybody
@@ -2485,7 +2484,7 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass
 **Added**
 
 - **The published schemas are now checked against what the daemon actually
-  sends** (SQU-149, step 3). A schema is derived from a type and a response is
+  sends** (step 3). A schema is derived from a type and a response is
   serialised from the same type, so the two agree only as far as `schemars`
   and `serde` agree — and they part company over exactly the attributes this
   daemon uses: `skip_serializing_if`, `rename_all`, and serde `default`s.
@@ -2520,7 +2519,7 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass
 **Added**
 
 - **The OpenAPI document now describes what seven operations answer with**
-  (SQU-149, step 2). `/thermal`, `/health`, `/cooling`, `/network`,
+  (step 2). `/thermal`, `/health`, `/cooling`, `/network`,
   `/firmware/slots`, `/firmware/sources` and `/firmware/check` carry real
   response schemas instead of `{}`.
 
@@ -2560,7 +2559,7 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass
 
 **Added**
 
-- **One audit line per mutating API call** (SQU-108). Until now a `power off`
+- **One audit line per mutating API call**. Until now a `power off`
   from the web interface, from `tpi` on the board and from a token over the
   network all looked the same in the log, because none of them was recorded
   with an identity. Each now writes a line on an `audit` target naming the
@@ -2601,7 +2600,7 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass
 
 **Fixed**
 
-- **A flash now targets the module that was asked for** (SQU-105). On a v2.5
+- **A flash now targets the module that was asked for**. On a v2.5
   board all four modules sit behind one GL850 hub, so every module in maskrom
   enumerates at once — and `find_first` returned whichever answered first,
   ignoring the requested node. Its comment still said "only one node can be
@@ -2640,7 +2639,7 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass
 
 **Added**
 
-- **A fan can now be held at a step** (SQU-170). `opt=set&type=cooling` takes a
+- **A fan can now be held at a step**. `opt=set&type=cooling` takes a
   new optional `mode`: `manual` pauses the zone's governor and then writes the
   step, `auto` hands the fan back. Omitted, the request means exactly what it
   always did — write the step and leave the governor running — so a client
@@ -2695,7 +2694,7 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass
 
 **Added**
 
-- **`bmcd_process_threads`** (SQU-172). The companion to
+- **`bmcd_process_threads`**. The companion to
   `bmcd_process_resident_bytes`, and the number that says *which kind* of
   growth is happening: a heap leak grows the resident set with the thread count
   flat, while a leaked task or an unreaped blocking thread grows both, because
@@ -2713,7 +2712,7 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass
 
 **Changed**
 
-- **The hardware-less build starts** (SQU-117). `run_event_listener` opens
+- **The hardware-less build starts**. `run_event_listener` opens
   `/dev/input/event0`, which exists only on the board, and returned an error
   `main` propagated -- so `--features stubbed`, the build whose entire purpose
   is running without a board, could not start on one. It now warns and carries
@@ -2722,12 +2721,12 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass
 
   This does not make the daemon properly hardware-less. `/sys/class/thermal`
   is not stubbed at all: on a workstation it enumerates the host's cooling
-  devices and reports them as the board's. See SQU-117 for the rest.
+  devices and reports them as the board's.
 
 
 **Added**
 
-- **CI compiles for the board** (SQU-171). 2.15.0 multiplied two `statvfs`
+- **CI compiles for the board**. 2.15.0 multiplied two `statvfs`
   counts, which are `u64` on x86-64 and `u32` on this board's 32-bit ARM. Every
   CI job was green and the Buildroot cross-compile failed two hours later,
   because that build was the only thing in the estate that compiled this daemon
@@ -2775,7 +2774,7 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass
 
 **Added**
 
-- **A rollback can be named** (SQU-158). The interface said *"Rollback: version
+- **A rollback can be named**. The interface said *"Rollback: version
   not readable"* — honest, because that volume is never mounted, and useless to
   somebody deciding whether to press Reboot.
 
@@ -2795,7 +2794,7 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass
 <summary>2.18.0 — 9 September 2026</summary>
 
 The board wedged at 02:11 UTC after losing roughly a megabyte a minute under
-continuous polling (SQU-172). Its kernel still answered ICMP; nothing
+continuous polling. Its kernel still answered ICMP; nothing
 listened. The four compute modules were untouched. Recovering it needs a
 person at the rack, and the metrics could only show the *board's* memory
 falling — not what was consuming it. These three changes are so the next
@@ -2831,7 +2830,7 @@ occurrence is diagnosable, and so one of the plausible causes cannot happen.
 
 **Added**
 
-- **`bmcd_firmware_promotion_total{result}`** (SQU-141), counted from the
+- **`bmcd_firmware_promotion_total{result}`**, counted from the
   gate's own log. Its history lived only in `/mnt/overlay/postupdate.log`, so
   "nineteen consecutive clean promotions" was a number counted by hand and
   written on a website, where it went stale.
@@ -2857,7 +2856,7 @@ occurrence is diagnosable, and so one of the plausible causes cannot happen.
 
 **Added**
 
-- **One path per operation** (SQU-149, step 1). `GET /api/bmc/thermal`,
+- **One path per operation** (step 1). `GET /api/bmc/thermal`,
   `POST /api/bmc/hostname`, and thirty-three more, each reaching **the same
   arm of the same dispatcher** as its `?opt=&type=` form — there is no second
   implementation to drift. The legacy form stays exactly as it is; it is what
@@ -2919,7 +2918,7 @@ occurrence is diagnosable, and so one of the plausible causes cannot happen.
 
 **Added**
 
-- **`type=thermal` reports each zone's trip points** (SQU-135). The governor is
+- **`type=thermal` reports each zone's trip points**. The governor is
   `step_wise`, so the fan's step is a *consequence* of which trips the board
   has crossed — and "the fan is on step 4" with no reason attached is the
   question this fork was asked to investigate. Measured on the board:
@@ -2939,7 +2938,7 @@ occurrence is diagnosable, and so one of the plausible causes cannot happen.
 
 **Added**
 
-- **Config export and import** (SQU-142). `opt=get&type=config` returns
+- **Config export and import**. `opt=get&type=config` returns
   everything a person has configured as one JSON document — hostname, time
   servers, firmware sources, node names — and `opt=set&type=config` applies
   one. Board B is a named milestone, and the first thing anyone will want is
@@ -2982,7 +2981,7 @@ occurrence is diagnosable, and so one of the plausible causes cannot happen.
 
 **Added**
 
-- **The time sources are a setting** (SQU-167). `opt=get&type=ntp` returns the
+- **The time sources are a setting**. `opt=get&type=ntp` returns the
   configured servers, whether the running image can accept any, and the clock's
   state; `opt=set&type=ntp&servers=a,b` replaces them and reloads chrony live.
 
@@ -3006,7 +3005,7 @@ occurrence is diagnosable, and so one of the plausible causes cannot happen.
   predates the `sourcedir` line, because a setting that is saved and silently
   never read is worse than one that is absent.
 
-- **The hostname is a control** (SQU-138). `opt=get&type=hostname` returns the
+- **The hostname is a control**. `opt=get&type=hostname` returns the
   live name and the one that takes effect at the next boot — they differ when
   someone has run `hostname` by hand — and `opt=set&type=hostname&name=…`
   changes both and restarts `mdnsd` so the board stops advertising the name it
@@ -3029,7 +3028,7 @@ occurrence is diagnosable, and so one of the plausible causes cannot happen.
 
 **Added**
 
-- **Park an uploaded image instead of installing it** (SQU-134).
+- **Park an uploaded image instead of installing it**.
   `opt=set&type=firmware&park=1` writes the image to `/mnt/sdcard/firmware/`
   and stops: nothing is staged, nothing is armed, and the catalogue's `local`
   source lists it on the next read like any other candidate.
@@ -3059,8 +3058,8 @@ occurrence is diagnosable, and so one of the plausible causes cannot happen.
 
 **Fixed**
 
-- **The catalogue no longer blocks the page, or every other request with it**
-  (SQU-143, the cause behind SQU-132). Measured on the board first, because the
+- **The catalogue no longer blocks the page, or every other request with it**.
+  Measured on the board first, because the
   ticket held a hypothesis and not a diagnosis:
 
   | request | before |
@@ -3102,7 +3101,7 @@ occurrence is diagnosable, and so one of the plausible causes cannot happen.
 
 **Fixed**
 
-- **A parked image is ordered against what is running** (SQU-169). A local
+- **A parked image is ordered against what is running**. A local
   candidate was reported with an `unknown` relation whatever its name, so a
   `v2.8.1-rc1` on the SD card while the board ran v2.8.0 showed as `?`, sorted
   under "older or unrelated", and `tpi firmware check` never mentioned it.
@@ -3205,8 +3204,8 @@ occurrence is diagnosable, and so one of the plausible causes cannot happen.
 
 **Fixed**
 
-- `/info` is no longer served unauthenticated over plain HTTP (SQU-125).
+- `/info` is no longer served unauthenticated over plain HTTP.
 - A ban answers with 429 and a `Retry-After` rather than "wrong password".
-- Only `http/1.1` is offered over ALPN, so h2 framing is unreachable (SQU-126).
+- Only `http/1.1` is offered over ALPN, so h2 framing is unreachable.
 
 </details>
