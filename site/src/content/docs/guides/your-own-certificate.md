@@ -124,6 +124,9 @@ off until you turn it on.
   check that the name belongs to the board (the HTTP-01 check).
 * Names that the CA can resolve, IP addresses, or both. Your CA must allow
   them.
+* A CA that accepts the board's key. The board asks for a certificate for the
+  key it already uses, and the key it makes itself is **ECDSA P-384**. A CA
+  that allows only RSA refuses it.
 
 **Turn it on** in the certificate card of the Security page, or with `tpi`:
 
@@ -166,7 +169,8 @@ mount. The directory is then `https://…:8200/v1/<mount>/acme/directory`.
 [Kellen Renshaw](https://github.com/KellenRenshaw) described the OpenBao setup
 that shaped this, in
 [discussion 46](https://github.com/excavador-turing/BMC-Firmware/discussions/46),
-and machinchose asked for it on Discord. Thank you both.
+and suggested saying which key the board uses. machinchose asked for
+automatic certificates on Discord. Thank you both.
 
 ## Why not Let's Encrypt
 
