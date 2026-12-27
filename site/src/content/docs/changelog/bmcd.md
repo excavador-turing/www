@@ -1,16 +1,16 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 72 entries, newest 2.56.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 72 entries, newest 2.57.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.56.0**, 25 December 2026. 72 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.57.0**, 26 December 2026. 72 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
-<summary>2.57.0 — 26 December 2026 (no release of its own)</summary>
+<summary>2.57.0 — 26 December 2026</summary>
 
 **Added**
 

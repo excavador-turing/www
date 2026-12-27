@@ -3,7 +3,7 @@
 # Every number this site quotes about itself, with where it came
 # from. Pages read it through <Fact of="gate.promoted" />,
 # never 26. scripts/facts-lint.py fails a build that types one.
-generated: 2026-12-26
+generated: 2026-12-27
 gate:
   source: "reference/gate-history.md, written by `just refresh-gate-history <board>` from the board's own bmcd_firmware_promotion_total counter"
   as_of: 2026-09-12
@@ -14,18 +14,18 @@ gate:
 releases:
   source: "changelog/*.md, written by `just refresh-changelog` from each repository's CHANGELOG.md"
   firmware:
-    newest: v2.68.0
-    count: 68
+    newest: v2.69.0
+    count: 69
   bmcd:
-    newest: 2.56.0
+    newest: 2.57.0
     count: 72
   ui:
-    newest: v4.13.0
-    count: 56
+    newest: v4.14.0
+    count: 57
   tpi:
-    newest: v3.3.0
-    count: 25
-  total: 221
+    newest: v3.4.0
+    count: 26
+  total: 224
 features:
   source: features/*.mdx -- a feature is a page
   count: 11
@@ -60,9 +60,9 @@ faults:
     - The watchdog does not see everything, and is off on a v2.4
 roadmap:
   source: data/roadmap.json, written by `just refresh-roadmap` from the Ideas discussions
-  as_of: 2026-12-26
-  count: 11
-  shipped: 3
+  as_of: 2026-12-27
+  count: 10
+  shipped: 4
   votes: 39
   top: Remote syslog, and an audit line for every mutating API call
 platform:

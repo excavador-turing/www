@@ -5,8 +5,63 @@
   <link href="https://turingpi.xyz/feed.xml" rel="self"/>
   <link href="https://turingpi.xyz/news/"/>
   <id>https://turingpi.xyz/feed.xml</id>
-  <updated>2026-12-26T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
+  <entry>
+    <title>Firmware v2.69.0: The board renews its HTTPS certificate from your own CA</title>
+    <link href="https://turingpi.xyz/news/v2.69.0/"/>
+    <id>tag:turingpi.xyz,2026-12-27:firmware/2.69.0</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <content type="text">**The board can get its HTTPS certificate from your own certificate authority, and
+renews it by itself.** Kellen Renshaw ([@KellenRenshaw](https://github.com/KellenRenshaw))
+told us how their setup with OpenBao works and offered to test
+([discussion 46](https://github.com/excavador-turing/BMC-Firmware/discussions/46)).
+machinchose asked for it on Discord, and told us about their own way: `acme.sh` in a
+cron job on the board. BolverBlitz ([@BolverBlitz](https://github.com/BolverBlitz)) wrote the checksum check
+for uploads ([BMC-UI #95](https://github.com/excavador-turing/BMC-UI/pull/95)).
+Thank you all.
+
+The update file is 32.3 MB; v2.68.0 was 32.0 MB. Linux 6.18.67 and Buildroot
+2025.02.20 are unchanged.
+
+Tested by us on two v2.5.2 boards, both updated from v2.68.0: the image passed every
+check of the promotion gate, and all eight nodes kept their power. With `tpi` we
+turned on automatic certificates on both boards, with OpenBao as the certificate
+authority. Each board got a certificate for two names and its address, then renewed it
+when we asked, kept its key and did not restart. On one board we also restarted the
+BMC: the certificate and the settings were still there. A renewal that the board
+starts by itself, an authority that is away, and step-ca were tested in containers,
+not on a board. The certificate card and the checksum check were tested in a browser,
+not on a board. **We did not test this firmware on a v2.4 board.**
+
+### Added
+
+- **Automatic certificates (ACME) from your own certificate authority**, for example
+  step-ca or OpenBao. It is off until you turn it on, in the certificate card of the
+  Security page or with `tpi tls acme set`. You give the address of the CA's
+  directory, its root certificate and the names. The board renews at two thirds of the
+  lifetime, keeps its key, and does not restart for it. If the CA is away, the old
+  certificate stays, the page shows the error and the board tries again. The CA must
+  reach the board on port 80. A certificate that you installed yourself is replaced
+  only if you say so.
+- **The Firmware page calculates the SHA-256 checksum of a file before it uploads it.**
+  Paste the checksum that you expect, and the page compares the two.
+
+### Fixed
+
+- **A certificate that the board cannot serve is refused.** One with a signature or a
+  key that is too weak was stored. After that HTTPS failed, and the daemon did not
+  start again.
+- **A compressed image that you save to the SD card now shows up in the card's list.**
+- **The check for free space no longer underestimates a compressed image.** The disk
+  or the memory could run out halfway.
+
+### Components
+
+- **bmcd 2.57.0**, from 2.56.0 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.57.0/CHANGELOG.md)).
+- **tpi 3.4.0**, from 3.3.0 ([what changed](https://github.com/excavador-turing/tpi/blob/v3.4.0/CHANGELOG.md)).
+- **BMC-UI 4.14.0**, from 4.13.0 ([what changed](https://github.com/excavador-turing/BMC-UI/blob/v4.14.0/CHANGELOG.md)).</content>
+  </entry>
   <entry>
     <title>Firmware v2.68.0: SSH keys without editing a file on the board</title>
     <link href="https://turingpi.xyz/news/v2.68.0/"/>
@@ -2519,41 +2574,5 @@ this image adds on top of them.
   name that asserts something untrue but breaks nothing and is gone at the next
   renewal; a name the board has gained is what breaks browsers, and it is
   caught.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.32.0: A module armed for USB boot says so</title>
-    <link href="https://turingpi.xyz/news/v2.32.0/"/>
-    <id>tag:turingpi.xyz,2026-09-13:firmware/2.32.0</id>
-    <updated>2026-09-13T00:00:00Z</updated>
-    <content type="text">Pins BMC-UI 3.29.0. bmcd stays at 2.36.3 and tpi is unchanged.
-
-### Added
-
-- **A node armed for USB boot says so, on its own liveness line.** A module
-  whose USB-boot pin is held will not boot from its own eMMC. The daemon
-  persists that configuration and re-applies it on every start, so a power
-  cycle does not clear it, and the reboot that reveals it can be weeks after
-  whatever armed it. What you get then is indistinguishable from dead
-  hardware: silent on the serial console, off the network, and the board
-  still reporting its rail on. Twenty minutes went into exactly that on
-  2026-09-12.
-
-  bmcd 2.36.3 already exported `bmcd_node_usb_boot_armed`, which reaches
-  whoever armed a module while they still remember doing it. This is the half
-  for the other person — the operator already staring at a node that will not
-  come up. It leads the liveness line, in red, ahead of power state and link
-  state, because both of those read perfectly normal in this failure.
-
-  The USB selector on the same card already showed `Flash` for that node. A
-  select says what you may *set*, not what is *wrong*, and says nothing about
-  the consequence or the remedy; the note beside the warning names both.
-
-### Changed
-
-- **A toast names the board it is about.** With a fleet on one screen,
-  &quot;Flashing started&quot; told you an operation began somewhere, and a
-  notification from one board was indistinguishable from the same
-  notification from another. Toasts raised inside a board's scope now carry
-  that board's name.</content>
   </entry>
 </feed>

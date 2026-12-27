@@ -1815,6 +1815,101 @@
         ],
         "type": "object"
       },
+      "TlsAcme": {
+        "description": "ACME settings without secrets, and state. See GET /api/bmc/tls/acme. To know how a PUT or a renew ended: keep `requested` of its answer, then read until `finished` is at least that number; `last_error` is then null for success, unless `enabled` is false: ACME was turned off first. If `requested` is lower than your number, the daemon was restarted. While the clock is not synchronised the request stays unfinished, with `waiting_for_clock` true.",
+        "properties": {
+          "ca_bundle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "directory_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "eab_key_id": {
+            "description": "Which EAB key is stored.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "finished": {
+            "description": "The highest `requested` whose attempt has ended, with success or failure.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "last_attempt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_success": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "names": {
+            "description": "As set. Empty: the board's host name.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "next_attempt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requested": {
+            "description": "Goes up by one with every PUT and every accepted renew since the daemon started.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "running": {
+            "description": "An attempt is under way.",
+            "type": "boolean"
+          },
+          "waiting_for_clock": {
+            "description": "Nothing is asked of the CA until the clock is synchronised.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled",
+          "directory_url",
+          "ca_bundle",
+          "names",
+          "eab_key_id",
+          "last_success",
+          "last_attempt",
+          "last_error",
+          "next_attempt",
+          "waiting_for_clock",
+          "requested",
+          "finished",
+          "running"
+        ],
+        "type": "object"
+      },
       "TlsCertificate": {
         "description": "The certificate this listener serves. See GET /api/bmc/tls/certificate.",
         "properties": {
@@ -1850,10 +1945,11 @@
             "type": "string"
           },
           "source": {
-            "description": "Whether the board issued it. The board renews only its own.",
+            "description": "Who issued it for the board. The board renews its own and ACME's.",
             "enum": [
               "self-signed",
-              "installed"
+              "installed",
+              "acme"
             ],
             "type": "string"
           },
@@ -2021,7 +2117,7 @@
       "name": "Apache-2.0"
     },
     "title": "Turing Pi 2 BMC",
-    "version": "2.56.0"
+    "version": "2.57.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -4923,9 +5019,230 @@
         "summary": "Temperature sensors with their trip points, and the fan's step"
       }
     },
+    "/api/bmc/tls/acme": {
+      "delete": {
+        "description": "Forgets the account and the secrets. The current certificate stays; remove it with `DELETE /api/bmc/tls/certificate`.",
+        "operationId": "deleteTlsAcme",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlsAcme"
+                }
+              }
+            },
+            "description": "Off."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Switch ACME off"
+      },
+      "get": {
+        "description": "The settings, without the secrets, and what happened: the last success and attempt, the last error and the next attempt.",
+        "operationId": "getTlsAcme",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlsAcme"
+                }
+              }
+            },
+            "description": "Settings and state."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Automatic renewal from a private CA (ACME)"
+      },
+      "put": {
+        "description": "The board asks the CA for a certificate for its own key, proves it holds the names over http-01 on port 80, and renews at two thirds of the lifetime. The settings are stored and the first attempt starts in the background: read the state for its result. 409 when `redirect_http` is false (port 80 is closed), or when an installed certificate is being served and `replace_installed` is not true.",
+        "operationId": "putTlsAcme",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "ca_bundle": {
+                    "description": "PEM. The only roots the CA's own HTTPS certificate is checked against.",
+                    "type": "string"
+                  },
+                  "directory_url": {
+                    "description": "The https URL of the CA's ACME directory.",
+                    "type": "string"
+                  },
+                  "eab": {
+                    "description": "External Account Binding, when the CA asks for it. Absent keeps the stored key for the same directory, null removes it.",
+                    "properties": {
+                      "hmac_key": {
+                        "description": "Base64url, as the CA prints it. Never returned or logged.",
+                        "type": "string"
+                      },
+                      "key_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "key_id",
+                      "hmac_key"
+                    ],
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "names": {
+                    "description": "DNS names or IP addresses. Empty or absent: the board's host name.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 10,
+                    "type": "array"
+                  },
+                  "replace_installed": {
+                    "description": "Let ACME replace a certificate that you installed.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "directory_url",
+                  "ca_bundle"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlsAcme"
+                }
+              }
+            },
+            "description": "Stored; the first attempt has been asked for."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Switch ACME on, or change its settings"
+      }
+    },
+    "/api/bmc/tls/acme/renew": {
+      "post": {
+        "description": "Does not wait for the result: the answer's `requested` is the number to wait for, as after PUT. 409 while ACME is off.",
+        "operationId": "renewTlsAcme",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TlsAcme"
+                }
+              }
+            },
+            "description": "Asked for."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Ask the CA for a certificate now"
+      }
+    },
     "/api/bmc/tls/certificate": {
       "delete": {
-        "description": "Removes the installed pair and has the board issue its own, so it is never left without a certificate. Refused when the board is already serving its own. Takes effect on the next connection.",
+        "description": "Removes the installed pair and has the board issue its own, so it is never left without a certificate. Refused when the board is already serving its own, and with 409 while ACME is on. Takes effect on the next connection.",
         "operationId": "deleteTlsCertificate",
         "responses": {
           "200": {
@@ -4965,7 +5282,7 @@
         "summary": "Remove an installed certificate"
       },
       "get": {
-        "description": "Subject, issuer, validity, fingerprint, key type, the names it asserts, and whether the board issued it (`self-signed`) or somebody installed it (`installed`). Nothing here is secret: all of it is sent to every client during the handshake.",
+        "description": "Subject, issuer, validity, fingerprint, key type, the names it asserts, and whether the board issued it (`self-signed`), somebody installed it (`installed`) or ACME did (`acme`). Nothing here is secret: all of it is sent to every client during the handshake.",
         "operationId": "getTlsCertificate",
         "responses": {
           "200": {
@@ -5005,7 +5322,7 @@
         "summary": "The certificate this board serves"
       },
       "put": {
-        "description": "For a board that should serve a certificate from your own CA. Every check runs before anything is written: the key must belong to the certificate, the certificate must be valid now, it must permit server authentication, and it must name this board -- a certificate naming none of the board's names is one no browser would accept, so it is refused with the reason rather than installed. Takes effect on the next connection; no restart, and the session sending this survives.",
+        "description": "For a board that should serve a certificate from your own CA. Every check runs before anything is written: the key must belong to the certificate, the certificate must be valid now, it must permit server authentication, and it must name this board -- a certificate naming none of the board's names is one no browser would accept, so it is refused with the reason rather than installed. Takes effect on the next connection; no restart, and the session sending this survives. 409 while ACME is on: turn ACME off first.",
         "operationId": "putTlsCertificate",
         "requestBody": {
           "content": {

@@ -165,8 +165,8 @@ mount. The directory is then `https://…:8200/v1/<mount>/acme/directory`.
 
 [Kellen Renshaw](https://github.com/KellenRenshaw) described the OpenBao setup
 that shaped this, in
-[discussion 46](https://github.com/excavador-turing/BMC-Firmware/discussions/46).
-Thank you.
+[discussion 46](https://github.com/excavador-turing/BMC-Firmware/discussions/46),
+and machinchose asked for it on Discord. Thank you both.
 
 ## Why not Let's Encrypt
 

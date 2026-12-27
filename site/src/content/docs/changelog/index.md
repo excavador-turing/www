@@ -11,14 +11,14 @@ tp:
 What changed in each release, taken from each repository's own `CHANGELOG.md`. For the same history as one post per firmware release, newest first, read [the news](/news/).
 
 <div class="tp-plates">
-<a class="tp-plate" href="/changelog/firmware/"><b>BMC-Firmware</b><span>The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.</span><span class="tp-plate__meta">v2.68.0 · 26 December 2026 · 68 releases</span></a>
-<a class="tp-plate" href="/changelog/bmcd/"><b>bmcd</b><span>The daemon: the API, the update logic, the metrics.</span><span class="tp-plate__meta">2.56.0 · 25 December 2026 · 72 releases</span></a>
-<a class="tp-plate" href="/changelog/bmc-ui/"><b>BMC-UI</b><span>The web interface the board serves.</span><span class="tp-plate__meta">v4.13.0 · 25 December 2026 · 56 releases</span></a>
-<a class="tp-plate" href="/changelog/tpi/"><b>tpi</b><span>The command-line client.</span><span class="tp-plate__meta">v3.3.0 · 25 December 2026 · 25 releases</span></a>
+<a class="tp-plate" href="/changelog/firmware/"><b>BMC-Firmware</b><span>The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.</span><span class="tp-plate__meta">v2.69.0 · 27 December 2026 · 69 releases</span></a>
+<a class="tp-plate" href="/changelog/bmcd/"><b>bmcd</b><span>The daemon: the API, the update logic, the metrics.</span><span class="tp-plate__meta">2.57.0 · 26 December 2026 · 72 releases</span></a>
+<a class="tp-plate" href="/changelog/bmc-ui/"><b>BMC-UI</b><span>The web interface the board serves.</span><span class="tp-plate__meta">v4.14.0 · 26 December 2026 · 57 releases</span></a>
+<a class="tp-plate" href="/changelog/tpi/"><b>tpi</b><span>The command-line client.</span><span class="tp-plate__meta">v3.4.0 · 26 December 2026 · 26 releases</span></a>
 </div>
 
 These four version together. The firmware image carries a `bmcd`, a `BMC-UI` and a `tpi`, and the board's Dashboard names all four — so a firmware version is the one to quote when reporting anything.
 
 New firmware releases come through [the feed](/feed.xml). What is planned rather than done is on the [roadmap](/roadmap/), ordered by votes.
 
-Refreshed 26 December 2026 by `just refresh-changelog`.
+Refreshed 27 December 2026 by `just refresh-changelog`.

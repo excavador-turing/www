@@ -1,15 +1,30 @@
 ---
 title: tpi
-description: 'Every tpi release and what changed in it: 25 entries, newest v3.3.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every tpi release and what changed in it: 26 entries, newest v3.4.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/tpi
 tableOfContents: false
 ---
 
 The command-line client.
 
-Newest release **v3.3.0**, 25 December 2026. 25 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v3.4.0**, 26 December 2026. 26 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v3.4.0 — 26 December 2026</summary>
+
+**Added**
+
+- **`tpi tls acme show`, `set`, `renew` and `off`** let the board get its
+  certificate from your own certificate authority with ACME and renew it by
+  itself. `set` takes the CA's directory address, its root certificate from a
+  file and the names to ask for; an EAB key is read from a file or from stdin,
+  never from an argument. With `--wait`, `set` and `renew` print the new
+  certificate's end date, or the CA's error and exit 1. They need bmcd
+  v2.57.0 or newer on the board.
+
+</details>
+
+<details class="note">
 <summary>v3.3.0 — 25 December 2026</summary>
 
 **Added**
