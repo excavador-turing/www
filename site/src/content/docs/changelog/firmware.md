@@ -1,13 +1,13 @@
 ---
 title: BMC-Firmware
-description: 'Every BMC-Firmware release and what changed in it: 68 entries, newest v2.68.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-Firmware release and what changed in it: 69 entries, newest v2.69.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/firmware
 tableOfContents: false
 ---
 
 The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.
 
-Newest release **v2.68.0**, 26 December 2026. 68 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v2.69.0**, 27 December 2026. 69 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 [Every release on GitHub](https://github.com/excavador-turing/BMC-Firmware/releases) carries a `.tpu` OTA package, an `.img` recovery image and a `SHA256SUMS` to check them against. New ones come through [the feed](/feed.xml).
 
@@ -21,6 +21,61 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
+<summary>v2.69.0 — 27 December 2026</summary>
+
+**The board can get its HTTPS certificate from your own certificate authority, and
+renews it by itself.** Kellen Renshaw ([@KellenRenshaw](https://github.com/KellenRenshaw))
+told us how their setup with OpenBao works and offered to test
+([discussion 46](https://github.com/excavador-turing/BMC-Firmware/discussions/46)).
+machinchose asked for it on Discord, and told us about their own way: `acme.sh` in a
+cron job on the board. BolverBlitz ([@BolverBlitz](https://github.com/BolverBlitz)) wrote the checksum check
+for uploads ([BMC-UI #95](https://github.com/excavador-turing/BMC-UI/pull/95)).
+Thank you all.
+
+The update file is 32.3 MB; v2.68.0 was 32.0 MB. Linux 6.18.67 and Buildroot
+2025.02.20 are unchanged.
+
+Tested by us on two v2.5.2 boards, both updated from v2.68.0: the image passed every
+check of the promotion gate, and all eight nodes kept their power. With `tpi` we
+turned on automatic certificates on both boards, with OpenBao as the certificate
+authority. Each board got a certificate for two names and its address, then renewed it
+when we asked, kept its key and did not restart. On one board we also restarted the
+BMC: the certificate and the settings were still there. A renewal that the board
+starts by itself, an authority that is away, and step-ca were tested in containers,
+not on a board. The certificate card and the checksum check were tested in a browser,
+not on a board. **We did not test this firmware on a v2.4 board.**
+
+**Added**
+
+- **Automatic certificates (ACME) from your own certificate authority**, for example
+  step-ca or OpenBao. It is off until you turn it on, in the certificate card of the
+  Security page or with `tpi tls acme set`. You give the address of the CA's
+  directory, its root certificate and the names. The board renews at two thirds of the
+  lifetime, keeps its key, and does not restart for it. If the CA is away, the old
+  certificate stays, the page shows the error and the board tries again. The CA must
+  reach the board on port 80. A certificate that you installed yourself is replaced
+  only if you say so.
+- **The Firmware page calculates the SHA-256 checksum of a file before it uploads it.**
+  Paste the checksum that you expect, and the page compares the two.
+
+**Fixed**
+
+- **A certificate that the board cannot serve is refused.** One with a signature or a
+  key that is too weak was stored. After that HTTPS failed, and the daemon did not
+  start again.
+- **A compressed image that you save to the SD card now shows up in the card's list.**
+- **The check for free space no longer underestimates a compressed image.** The disk
+  or the memory could run out halfway.
+
+##### Components
+
+- **bmcd 2.57.0**, from 2.56.0 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.57.0/CHANGELOG.md)).
+- **tpi 3.4.0**, from 3.3.0 ([what changed](https://github.com/excavador-turing/tpi/blob/v3.4.0/CHANGELOG.md)).
+- **BMC-UI 4.14.0**, from 4.13.0 ([what changed](https://github.com/excavador-turing/BMC-UI/blob/v4.14.0/CHANGELOG.md)).
+
+</details>
+
+<details class="note">
 <summary>v2.68.0 — 26 December 2026</summary>
 
 **You can manage the board's SSH keys on the Security page and with `tpi`, without

@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-26",
+ "as_of": "2026-12-27",
  "items": [
   {
    "number": 24,
@@ -42,7 +42,7 @@
    "title": "ACME against a private CA, so the certificate renews itself",
    "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/46",
    "votes": 4,
-   "status": "Open",
+   "status": "Shipped in v2.69.0",
    "status_from": "discussion",
    "summary": "ACME is a protocol, not a company."
   },

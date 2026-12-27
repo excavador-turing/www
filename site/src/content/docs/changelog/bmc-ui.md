@@ -1,16 +1,16 @@
 ---
 title: BMC-UI
-description: 'Every BMC-UI release and what changed in it: 56 entries, newest v4.13.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-UI release and what changed in it: 57 entries, newest v4.14.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmc-ui
 tableOfContents: false
 ---
 
 The web interface the board serves.
 
-Newest release **v4.13.0**, 25 December 2026. 56 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v4.14.0**, 26 December 2026. 57 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
-<summary>Unreleased — merged, not yet on a board</summary>
+<summary>v4.14.0 — 26 December 2026</summary>
 
 **Added**
 
@@ -18,6 +18,16 @@ Newest release **v4.13.0**, 25 December 2026. 56 in total. Each entry is this re
   browser. You can paste an expected checksum to verify the file before
   uploading it. By BolverBlitz ([@BolverBlitz](https://github.com/BolverBlitz),
   [#95](https://github.com/excavador-turing/BMC-UI/pull/95)). Thank you.
+- Automatic certificates (ACME) in the certificate card on the Security page.
+  The board gets its certificate from your own certificate authority and renews
+  it by itself. You can turn it on, change the settings, renew now and turn it
+  off, and see when it last worked and why it failed. While it is on, you
+  cannot upload or remove a certificate. It needs bmcd v2.57.0 or
+  newer; on an older one nothing of it shows.
+
+##### Dependencies
+
+- `@noble/hashes` 2.5.1, new
 
 </details>
 
