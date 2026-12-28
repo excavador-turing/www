@@ -10,8 +10,8 @@ memory of the code.
 
 The board you are holding serves its own copy at
 `GET /api/bmc/openapi.json`, which is the one to trust if it disagrees with
-this page. This page renders the document from a released version, named at
-the bottom.
+this page. This page renders the document from a released version, named on
+[every operation page](/reference/api/operations/).
 
 ## Two spellings of every operation
 
@@ -70,19 +70,20 @@ of keeping it.
 Two schemes, both described in the document. A bearer token from
 `POST /api/bmc/authenticate`, or HTTP basic with the board's root credentials.
 
-Requests from the board itself skip authentication entirely. That is a
-[known fault](/reference/known-faults/), not a feature, and since v2.14.0 it at least
-leaves an audit line saying so.
+A request from the board itself needs a credential too. It was not so
+[before firmware v2.54.0](/reference/known-faults/#anything-local-is-trusted).
+A script on the board can send the token in `/run/bmcd/local-token` as a bearer
+token. Only root can read it, and the board accepts it only from itself.
 
 `/metrics` is separate: since v2.15.0 it is served on
 [its own port with no credential at all](/reference/metrics/), and that listener
 serves nothing else — so nothing that scrapes it can reach this API.
 
 :::note[Which version this is]
-Rendered from **bmcd 2.34.0**, fetched from that release rather than
-written here. Refresh it with `just refresh-api v2.28.0` in the `www`
-repository; the diff is then the API change, which is the point of
-committing it rather than fetching at build time.
+The document is fetched from one bmcd release rather than written here; the
+[operation pages](/reference/api/operations/) name the release. Refresh it with
+`just refresh-api <bmcd tag>` in the `www` repository; the diff is then the API
+change, which is the point of committing it rather than fetching at build time.
 :::
 
 :::tip[On an older board?]

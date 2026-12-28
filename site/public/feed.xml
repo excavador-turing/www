@@ -8,6 +8,112 @@
   <updated>2026-12-28T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
   <entry>
+    <title>Firmware v2.71.1: Updates with DHCP and VLANs, SSH keys and the password on one board or on many</title>
+    <link href="https://turingpi.xyz/news/v2.71.1/"/>
+    <id>tag:turingpi.xyz,2026-12-28:firmware/2.71.1</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <content type="text">**Updates with DHCP and VLANs.**
+mdella ([@mdella](https://github.com/mdella)) reported this with the logs, the cause and a
+workaround, and Cheshire reported on Discord that updates went back with DHCP. Thank you
+both.
+
+Tested by us in a container with two DHCP servers on two VLANs: before the fix the address
+came from the wrong network, with the fix from the right one. **We have no board with two
+VLANs on its two network ports.**
+
+### Fixed
+
+- **With VLANs and DHCP, the BMC no longer takes its address from the wrong network.**
+  The lease request could go out before the VLANs of your switch layout were set, so a
+  DHCP server on another VLAN could answer. The BMC was then unreachable until the lease
+  ran out, and an update could go back to the old firmware. This also holds for the
+  first boot after the update: the network settings file is brought up to date before
+  the network starts. A file that you wrote by hand is not touched. Thank you to mdella
+  ([@mdella](https://github.com/mdella)), who reported it and found the cause
+  ([#312](https://github.com/excavador-turing/BMC-Firmware/issues/312)).
+- **With failover, a network setting that fails at boot no longer leaves the BMC without an
+  address.** The BMC then only loses the preference for GE0. We found this in the code; nobody
+  reported it.
+
+### Components
+
+- **bmcd 2.59.1**, from 2.59.0 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.59.1/CHANGELOG.md)).</content>
+  </entry>
+  <entry>
+    <title>Firmware v2.71.0</title>
+    <link href="https://turingpi.xyz/news/v2.71.1/"/>
+    <id>tag:turingpi.xyz,2026-12-28:firmware/2.71.0</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <content type="text">**SSH keys and the password, on one board or on many at once.**
+danste22 ([@danste22](https://github.com/danste22)) made this a part of the plan for
+hardening ([discussion 173](https://github.com/excavador-turing/BMC-Firmware/discussions/173)),
+wrote the new login answers, and brought Linux and Buildroot up to date.
+KellenRenshaw ([@KellenRenshaw](https://github.com/KellenRenshaw)) and logic
+([@logic](https://github.com/logic)) gave the ideas for the two new notes in the web
+page. maximede reported on Discord, from a v2.4 board, that the restart text was wrong
+and that names were missing. Cheshire found on Discord why updates went back on a board
+with slow DHCP. Thank you all.
+
+Tested by us on one v2.5.2 board with four running nodes, with the release candidates:
+three updates in a row and a full restart through U-Boot. The nodes kept running, their
+network was away for about half a minute, and the settings, the keys and the certificate
+were the same after it. The page for keys and passwords was tried on two v2.5.2 boards at
+once. The new restart text and the node names were tested in a browser. The longer wait
+for DHCP was tested with the scripts of the image, not on a board with a slow DHCP
+server. **We did not test this version on a v2.4 board.**
+
+### Added
+
+- **`tpi password`** changes the password of the board. It asks for the new password,
+  or reads it from a file or a pipe, never from an argument. The README of `tpi` shows
+  how to do it on several boards in a loop.
+- **The fleet page changes SSH keys and the password on all your boards at once**
+  ([discussion 29](https://github.com/excavador-turing/BMC-Firmware/discussions/29)).
+  Every board gives its own result, and a warning names the boards that would lose
+  their last key. The fleet page is not in this firmware: it is a container of its own,
+  [`turing-fleet`](https://github.com/excavador-turing/BMC-UI/releases/tag/v4.16.1).
+- Two notes in the web page: which key an automatic certificate is asked for, and why
+  the RX drops of GE0 and GE1 can go up slowly on a healthy board.
+
+### Changed
+
+- **A wrong password now gets the answer 401, no longer 403.** A script that looks for
+  403 after a failed login must now accept 401, and 400 for a request that the board
+  cannot read. `tpi` 3.4.0 and older prints &quot;Unexpected status code 401&quot; when the
+  password is wrong; `tpi` 3.5.0 prints the reason. By danste22
+  ([bmcd #146](https://github.com/excavador-turing/bmcd/pull/146),
+  [tpi #58](https://github.com/excavador-turing/tpi/pull/58),
+  [BMC-UI #101](https://github.com/excavador-turing/BMC-UI/pull/101)).
+- **Linux 6.18.71**, from 6.18.67: the newest point release of the 6.18 longterm
+  series. By danste22 ([#300](https://github.com/excavador-turing/BMC-Firmware/pull/300)).
+- **Buildroot 2025.02.21**, from 2025.02.20. It updates packages in the image, with
+  security fixes for glibc, OpenSSL, OpenSSH and libcurl. By danste22
+  ([#301](https://github.com/excavador-turing/BMC-Firmware/pull/301)).
+
+### Fixed
+
+- **An update no longer goes back only because DHCP is slow.** After an update the board
+  checks that your router still answers, and goes back to the old firmware if it does not.
+  The 60 seconds for this check also ran while the board still waited for its address, so
+  a board with a slow DHCP server lost every update. The board now waits up to five
+  minutes for its address first. Thank you to Cheshire, who reported it on Discord and
+  found the reason.
+- **The web page now says what a restart of the BMC does to the nodes.** On every board
+  the nodes lose their network for about half a minute, because the on-board switch
+  restarts too; the text did not say so. On a v2.4 board the page said that every restart
+  cuts the power of the nodes. With firmware v2.65.0 or newer they normally keep it, but
+  this is not certain: shut them down first if a power loss would do harm. Thank you to
+  maximede.
+- **The names of your nodes are on all tabs of the page Network &gt; Switch**, no longer on
+  the first tab only. Thank you to maximede.
+
+### Components
+
+- **bmcd 2.59.0**, from 2.58.0 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.59.0/CHANGELOG.md)).
+- **tpi 3.5.0**, from 3.4.0 ([what changed](https://github.com/excavador-turing/tpi/blob/v3.5.0/CHANGELOG.md)).
+- **BMC-UI 4.16.1**, from 4.15.0 ([what changed](https://github.com/excavador-turing/BMC-UI/blob/v4.16.1/CHANGELOG.md)).</content>
+  </entry>
+  <entry>
     <title>Firmware v2.70.0: The board's switch gets limits, priority and failover</title>
     <link href="https://turingpi.xyz/news/v2.70.0/"/>
     <id>tag:turingpi.xyz,2026-12-28:firmware/2.70.0</id>
@@ -2516,67 +2622,5 @@ had no DNS — and neither of them said so.
   to run the address flow — apply, the window, confirm, revert — so a
   reader can try it. Pinned because a release ships the latest of every
   component, the rule this image has kept since v2.26.0.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.35.0: A fixed address from the Network tab, and a clock that says why</title>
-    <link href="https://turingpi.xyz/news/v2.35.0/"/>
-    <id>tag:turingpi.xyz,2026-09-21:firmware/2.35.0</id>
-    <updated>2026-09-21T00:00:00Z</updated>
-    <content type="text">Pins **bmcd 2.38.0**, **BMC-UI 3.34.1** and **tpi 1.10.0**. All three come
-from one Discord report on 2026-09-21: a user on a 2.4 board — the second
-2.4 board confirmed on this fork — had set the Split layout up, given the
-BMC a fixed address over SSH, and then found the clock saying &quot;NOT
-synchronised&quot; with nothing to act on. Every component's own changelog has
-the detail; what follows is what this image adds on top of them.
-
-### Added
-
-- **The board's own address, from the Network tab.** DHCP or a static
-  address with its prefix, gateway, resolvers and search domain, beside the
-  hostname. The rules are the board's: it refuses what could never be reached
-  (a gateway off the subnet, the network or broadcast address) and warns
-  about what is merely unwise — a static address with no resolver, which is
-  exactly the state the reporter's board was in. **Apply** puts the address
-  on the bridge and keeps it only when a confirmation reaches the board *at
-  the new address*; otherwise the old one comes back by itself after the
-  window. The bridge is never brought down, so the modules' ports stay in it
-  throughout. `tpi network address` does the same from a shell. Only a
-  confirmed address is written to `/etc/network/interfaces` — in the same
-  stanza this image ships and migrates, so nothing about boot changed.
-
-- **The clock says why.** The Time card, `tpi ntp` and `GET ?type=ntp` carry
-  chrony's verdict on every source — selected, combined, excluded,
-  unreachable, falseticker — and, when chrony has nothing at all, the
-  configured names as *unresolved*. That last state is what &quot;no resolver&quot;
-  looks like from the outside, and it is what an empty `chronyc sources`
-  had been hiding.
-
-### Changed
-
-- **&quot;Reset network&quot; is now &quot;Reset the switch chip&quot;**, which is what it does
-  and always did; it never touched the address.
-
-### Fixed
-
-- **The Time and Hostname boxes are no longer blank on a second visit** to
-  the tab; both cards seed from the query now. Reported from the same 2.4
-  board.
-- **A countdown that could not count**: the switch card read the daemon's
-  `{secs_since_epoch, nanos_since_epoch}` as a date and showed NaN.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.34.0: The switch gets VLANs, the board asks for a password, and a module is one click</title>
-    <link href="https://turingpi.xyz/news/v2.34.0/"/>
-    <id>tag:turingpi.xyz,2026-09-21:firmware/2.34.0</id>
-    <updated>2026-09-21T00:00:00Z</updated>
-    <content type="text">Pins **BMC-UI 3.32.0**. bmcd stays at 2.37.0 and tpi at 1.9.0.
-
-### Changed
-
-- **Which module: four pills, not a drop-down.** Console, USB and Flash each
-  opened with a list that unfolded to show four fixed entries, one already
-  chosen. The three tabs now share one picker, Node 1 to 4 side by side with
-  the chosen one green — the same change the fleet shows, because it is one
-  component serving both.</content>
   </entry>
 </feed>
