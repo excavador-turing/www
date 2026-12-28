@@ -180,6 +180,21 @@ In those cases the last resort is still a person walking to the rack.
 
 ## Fixed, and worth knowing about
 
+### With VLANs and DHCP, the BMC could take its address from the wrong VLAN
+
+**Affected releases before v2.71.1; fixed in v2.71.1 (bmcd 2.59.1).** If GE0 and
+GE1 are on different VLANs and the BMC uses DHCP, the board could ask for its
+address before the VLANs of your switch layout were set. A DHCP server on
+another VLAN could then answer. The BMC was unreachable until that lease ran
+out, and a firmware update could go back to the old firmware.
+
+On an older release, give the BMC a static address. This should avoid the wrong
+lease; we have not tried it on a board. The fix was tested only in a container
+with two DHCP servers on two VLANs, and nothing was tested on a v2.4 board.
+mdella ([@mdella](https://github.com/mdella)) reported this and found the cause
+([#312](https://github.com/excavador-turing/BMC-Firmware/issues/312)). Thank
+you.
+
 <a id="anything-local-is-trusted"></a>
 
 ### Anything on the board was trusted without a login

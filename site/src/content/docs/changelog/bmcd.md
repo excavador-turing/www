@@ -1,15 +1,36 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 74 entries, newest 2.59.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 75 entries, newest 2.59.1, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.59.0**, 28 December 2026. 74 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.59.1**, 28 December 2026. 75 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>2.59.1 — 28 December 2026</summary>
+
+**Fixed**
+
+- **The BMC asks for its DHCP lease only after the VLANs are set.** With a
+  switch layout that uses VLANs, the lease request could go out while every
+  port was still in one bridge, so a DHCP server on the wrong VLAN could
+  answer. The BMC was then unreachable until the lease ran out, and a firmware
+  update could roll back. If a VLAN setting fails at boot, VLAN filtering stays
+  off and the BMC keeps an address, as before.
+  Reported, with the cause, by mdella ([@mdella](https://github.com/mdella),
+  [BMC-Firmware#312](https://github.com/excavador-turing/BMC-Firmware/issues/312)).
+  Thank you.
+  - bmcd rewrites the `/etc/network/interfaces` it wrote earlier when it
+    starts, and the new `bmcd --rewrite-interfaces` moves the VLAN lines before
+    the network starts. A firmware that runs that at boot also covers the first
+    boot after an update. A file written by hand is never touched.
+
+</details>
+
+<details class="note">
 <summary>2.59.0 — 28 December 2026</summary>
 
 **Fixed**

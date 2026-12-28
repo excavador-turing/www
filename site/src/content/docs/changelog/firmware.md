@@ -1,13 +1,13 @@
 ---
 title: BMC-Firmware
-description: 'Every BMC-Firmware release and what changed in it: 70 entries, newest v2.70.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-Firmware release and what changed in it: 72 entries, newest v2.71.1, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/firmware
 tableOfContents: false
 ---
 
 The firmware image — what you flash onto the board. It carries a `bmcd`, a `BMC-UI` and a `tpi`, so this is the version to quote when reporting anything.
 
-Newest release **v2.70.0**, 28 December 2026. 70 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v2.71.1**, 28 December 2026. 72 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-Firmware/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 [Every release on GitHub](https://github.com/excavador-turing/BMC-Firmware/releases) carries a `.tpu` OTA package, an `.img` recovery image and a `SHA256SUMS` to check them against. New ones come through [the feed](/feed.xml).
 
@@ -21,7 +21,39 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
-<summary>Unreleased — merged, not yet on a board</summary>
+<summary>v2.71.1 — 28 December 2026</summary>
+
+**Updates with DHCP and VLANs.**
+mdella ([@mdella](https://github.com/mdella)) reported this with the logs, the cause and a
+workaround, and Cheshire reported on Discord that updates went back with DHCP. Thank you
+both.
+
+Tested by us in a container with two DHCP servers on two VLANs: before the fix the address
+came from the wrong network, with the fix from the right one. **We have no board with two
+VLANs on its two network ports.**
+
+**Fixed**
+
+- **With VLANs and DHCP, the BMC no longer takes its address from the wrong network.**
+  The lease request could go out before the VLANs of your switch layout were set, so a
+  DHCP server on another VLAN could answer. The BMC was then unreachable until the lease
+  ran out, and an update could go back to the old firmware. This also holds for the
+  first boot after the update: the network settings file is brought up to date before
+  the network starts. A file that you wrote by hand is not touched. Thank you to mdella
+  ([@mdella](https://github.com/mdella)), who reported it and found the cause
+  ([#312](https://github.com/excavador-turing/BMC-Firmware/issues/312)).
+- **With failover, a network setting that fails at boot no longer leaves the BMC without an
+  address.** The BMC then only loses the preference for GE0. We found this in the code; nobody
+  reported it.
+
+##### Components
+
+- **bmcd 2.59.1**, from 2.59.0 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.59.1/CHANGELOG.md)).
+
+</details>
+
+<details class="note">
+<summary>v2.71.0 — 28 December 2026</summary>
 
 **SSH keys and the password, on one board or on many at once.**
 danste22 ([@danste22](https://github.com/danste22)) made this a part of the plan for
@@ -30,14 +62,16 @@ wrote the new login answers, and brought Linux and Buildroot up to date.
 KellenRenshaw ([@KellenRenshaw](https://github.com/KellenRenshaw)) and logic
 ([@logic](https://github.com/logic)) gave the ideas for the two new notes in the web
 page. maximede reported on Discord, from a v2.4 board, that the restart text was wrong
-and that names were missing. Thank you all.
+and that names were missing. Cheshire found on Discord why updates went back on a board
+with slow DHCP. Thank you all.
 
-Tested by us on one v2.5.2 board with four running nodes, with the first release
-candidate: the update from the v2.70.0 candidate, and then a full restart through U-Boot.
-The nodes kept running, their network was away for about half a minute, and the settings,
-the keys and the certificate were the same after it. The page for keys and passwords was
-tried on two v2.5.2 boards at once. The new restart text and the node names came after
-that and were tested in a browser. **We did not test this version on a v2.4 board.**
+Tested by us on one v2.5.2 board with four running nodes, with the release candidates:
+three updates in a row and a full restart through U-Boot. The nodes kept running, their
+network was away for about half a minute, and the settings, the keys and the certificate
+were the same after it. The page for keys and passwords was tried on two v2.5.2 boards at
+once. The new restart text and the node names were tested in a browser. The longer wait
+for DHCP was tested with the scripts of the image, not on a board with a slow DHCP
+server. **We did not test this version on a v2.4 board.**
 
 **Added**
 
@@ -69,6 +103,12 @@ that and were tested in a browser. **We did not test this version on a v2.4 boar
 
 **Fixed**
 
+- **An update no longer goes back only because DHCP is slow.** After an update the board
+  checks that your router still answers, and goes back to the old firmware if it does not.
+  The 60 seconds for this check also ran while the board still waited for its address, so
+  a board with a slow DHCP server lost every update. The board now waits up to five
+  minutes for its address first. Thank you to Cheshire, who reported it on Discord and
+  found the reason.
 - **The web page now says what a restart of the BMC does to the nodes.** On every board
   the nodes lose their network for about half a minute, because the on-board switch
   restarts too; the text did not say so. On a v2.4 board the page said that every restart

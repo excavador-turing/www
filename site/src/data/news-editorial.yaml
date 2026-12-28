@@ -601,6 +601,40 @@ v2.67.0:
     on a v2.4 board: there, shut the nodes down cleanly first if you can. bmcd,
     BMC-UI, Buildroot and the kernel version are unchanged.
 
+# One post for two releases of the same day: v2.71.1 fixes one fault, and on
+# its own it would not tell what is new since v2.70.0.
+v2.71.1:
+  covers: [v2.71.0]
+  title: "Updates with DHCP and VLANs, SSH keys and the password on one board or on many"
+  summary: >-
+    If GE0 and GE1 are on different VLANs and the BMC uses DHCP, the BMC could
+    take its address from the wrong VLAN. It was then unreachable, or an update
+    went back to the old firmware. v2.71.1 sets the VLANs first and asks for
+    the address after that. mdella ([@mdella](https://github.com/mdella)) and
+    Cheshire on Discord reported it. Thank you.
+
+
+    New since v2.70.0, from v2.71.0 of the same day: `tpi password` changes the
+    password of a board, and the fleet page changes SSH keys or the password on
+    all your boards at once. The web page now says that the nodes lose their
+    network for about half a minute when the BMC restarts, and shows the names
+    of your nodes on all tabs of Network > Switch. After an update the board
+    waits up to 5 minutes for its address before it checks the router. Linux
+    6.18.71 and Buildroot 2025.02.21 bring security fixes. After a wrong
+    password the board now answers 401, no longer 403: please check your
+    scripts.
+
+
+    Tested on two v2.5.2 boards with four running nodes each: the nodes kept
+    running. The VLAN fix was tested only in a container, because our boards
+    have no VLANs. Nothing was tested on a v2.4 board. If you have DHCP and
+    VLANs, or a v2.4 board, please tell us how it goes. Thank you also to
+    maximede (Discord), to danste22
+    ([@danste22](https://github.com/danste22)) for the new login answers, Linux
+    and Buildroot, and to Kellen Renshaw
+    ([@KellenRenshaw](https://github.com/KellenRenshaw)) and logic
+    ([@logic](https://github.com/logic)) for their ideas.
+
 v2.70.0:
   title: "The board's switch gets limits, priority and failover"
   summary: >-
