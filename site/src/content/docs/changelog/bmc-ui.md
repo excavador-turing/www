@@ -1,15 +1,83 @@
 ---
 title: BMC-UI
-description: 'Every BMC-UI release and what changed in it: 58 entries, newest v4.15.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-UI release and what changed in it: 60 entries, newest v4.16.1, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmc-ui
 tableOfContents: false
 ---
 
 The web interface the board serves.
 
-Newest release **v4.15.0**, 27 December 2026. 58 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v4.16.1**, 28 December 2026. 60 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v4.16.1 — 28 December 2026</summary>
+
+**Fixed**
+
+- The newer tabs of the Switch page now show each node's own name (set under
+  Power Control) beside its port, as the Ports tab does: traffic and its data
+  flow, errors and drops, MAC addresses and their port filter, and limits and
+  priority. Thank you to maximede, who reported it on Discord.
+- The dialogs that restart the BMC said that only the web page, the API and the
+  consoles go away. On every board the nodes also lose their network for about
+  half a minute, and the text says so now, also in the dialog that repairs the
+  settings storage. On a Turing Pi 2 v2.4 with firmware v2.65.0 or newer the
+  nodes normally keep their power, but this is not certain: shut them down first
+  if a power loss would do harm. Thank you to maximede, who reported this too.
+- A dialog could keep the text for an unknown board revision until the page was
+  loaded again, after the board gave no revision once. It asks again now.
+
+</details>
+
+<details class="note">
+<summary>v4.16.0 — 28 December 2026</summary>
+
+**Added**
+
+- **SSH keys and the password on every board at once.** The fleet page has a
+  new page, "Keys and password". Choose the boards, then add a key, remove a key
+  or change the password on all of them. Every board gives its own result, and
+  the boards that are not done stay selected for a second try. A warning names
+  the boards that would lose their last key. For the idea
+  [#29](https://github.com/excavador-turing/BMC-Firmware/discussions/29); thank
+  you to danste22 ([@danste22](https://github.com/danste22)), who made it a part
+  of the plan for hardening
+  ([#173](https://github.com/excavador-turing/BMC-Firmware/discussions/173)).
+
+**Changed**
+
+- The settings of automatic certificates (ACME) say which key the certificate is
+  asked for: the one the board already uses. The key the board makes itself is
+  ECDSA P-384, and a certificate authority that allows only RSA refuses it.
+  Idea by KellenRenshaw ([@KellenRenshaw](https://github.com/KellenRenshaw),
+  [#46](https://github.com/excavador-turing/BMC-Firmware/discussions/46)).
+  Thank you.
+- The tab "Errors & drops" of the Switch page says why the RX drops of GE0 and
+  GE1 can go up slowly: about one every 30 seconds is harmless when your own
+  switch sends LLDP packets. Measured and suggested by logic
+  ([@logic](https://github.com/logic),
+  [discussion 283](https://github.com/excavador-turing/BMC-Firmware/discussions/283)).
+  Thank you.
+
+**Fixed**
+
+- **A refused sign-in stays on the login page.** A later bmcd answers 401 or
+  400 when `POST /bmc/authenticate` refuses the credentials or cannot read
+  the body. The interface treated any 401 as a dead session, reloaded the
+  login page, and hid "Invalid username or password". A refused login now
+  stays on the form. A bmcd that still answers 403 is unchanged. Any other
+  401 still ends the session.
+  By danste22 ([@danste22](https://github.com/danste22),
+  [#101](https://github.com/excavador-turing/BMC-UI/pull/101)). Thank you.
+
+**Security**
+
+- Another website can no longer show the fleet page in a frame. The page of a
+  single board had this protection already.
+
+</details>
+
+<details class="note">
 <summary>v4.15.0 — 27 December 2026</summary>
 
 **Added**

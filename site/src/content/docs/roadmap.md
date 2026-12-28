@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: 'What is planned for the Turing Pi 2 BMC firmware and what has shipped: 10 open ideas ordered by your vote, proposed and voted on in GitHub Discussions.'
+description: 'What is planned for the Turing Pi 2 BMC firmware and what has shipped: 11 open ideas ordered by your vote, proposed and voted on in GitHub Discussions.'
 slug: roadmap
 tableOfContents: false
 tp:
@@ -10,15 +10,15 @@ tp:
 <div class="tp-hero-band">
 
 <span class="tp-eyebrow">Roadmap</span>
-# 10 things planned. Your vote orders them.
+# 11 things planned. Your vote orders them.
 
 <p>Every card is a GitHub Discussion. Upvote the ones you want and this page reorders itself: the votes are read every hour, so a vote cast now is on the page within one. Not on the list? <a href="https://github.com/excavador-turing/BMC-Firmware/discussions/new?category=ideas">Propose it</a> — a sentence about the problem is enough.</p>
 
 </div>
 
 <div class="tp-proof">
-<div><b>10</b><span>planned, ordered by votes</span></div>
-<div><b>39</b><span>votes cast, read hourly</span></div>
+<div><b>11</b><span>planned, ordered by votes</span></div>
+<div><b>40</b><span>votes cast, read hourly</span></div>
 <div><b>4</b><span>shipped from this list</span></div>
 </div>
 
@@ -30,9 +30,10 @@ tp:
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/198"><b class="tp-idea__votes">2<small>votes</small></b><span class="tp-idea__title">OIDC login</span><span class="tp-idea__what">would be nice to be able to login to the webui through oidc authority (zitadel, authentic etc)</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--started" href="https://github.com/excavador-turing/BMC-Firmware/discussions/22"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">OpenTelemetry: traces, logs and metrics over OTLP, opt-in</span><span class="tp-idea__what">The board already exposes Prometheus metrics on their own credential-free listener, which is the right thing when the cluster is down.</span><span class="tp-idea__status">Designed, not started</span></a>
 <a class="tp-idea tp-idea--started" href="https://github.com/excavador-turing/BMC-Firmware/discussions/23"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">SD card: checksums computed on the board, upload, rename and move</span><span class="tp-idea__what">The interface can now list what is on the card and say which files can be written to a module (v3.25.0).</span><span class="tp-idea__status">Listing shipped in v3.25.0; the rest is open</span></a>
-<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/173"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Firmware Hardening</span><span class="tp-idea__what">The BMC controls power, flashing and the serial consoles of every node.</span><span class="tp-idea__status">Open</span></a>
+<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/173"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Firmware Hardening</span><span class="tp-idea__what">Updated 28 Dec 2026.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/177"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">MCP Interface</span><span class="tp-idea__what">I have been away from development of the BMC for a while.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/186"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">ge0 and ge1 LAG bonding modes - add static LAG (balance-xor) option</span><span class="tp-idea__what">Currently the ge0 and ge1 port bonding only supports 802.3ad.</span><span class="tp-idea__status">Open</span></a>
+<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/310"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Node management</span><span class="tp-idea__what">Updated 28 December 2026, after the maintainer’s reply on this discussion.</span><span class="tp-idea__status">Open</span></a>
 </div>
 
 Something broken rather than missing? [Report it](/feedback/), and read [what is and isn't fixed](/reference/known-faults/) first, because it may already be there.
@@ -53,10 +54,10 @@ One post per firmware release, from the repositories' own changelogs — [all of
 
 <div class="tp-releases">
 <a href="/changelog/firmware/"><b>Unreleased</b><span>merged, not yet on a board</span></a>
+<a href="/news/v2.70.0/"><b>v2.70.0</b><span>28 December 2026</span></a>
 <a href="/news/v2.69.0/"><b>v2.69.0</b><span>27 December 2026</span></a>
 <a href="/news/v2.68.0/"><b>v2.68.0</b><span>26 December 2026</span></a>
 <a href="/news/v2.67.1/"><b>v2.67.1</b><span>25 December 2026</span></a>
-<a href="/news/v2.67.0/"><b>v2.67.0</b><span>25 December 2026</span></a>
 </div>
 
 ## How a thing gets from here to there
