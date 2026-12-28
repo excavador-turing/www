@@ -18,10 +18,13 @@ Turing Pi publishes firmware by two routes, and they do not agree:
 | route | newest | checksums |
 |---|---|---|
 | [GitHub releases](https://github.com/turing-machines/BMC-Firmware/releases) | **v2.1.0** | — |
-| `firmware.turingpi.com/turing-pi2/` | **v2.0.5** | **none published** |
+| [firmware.turingpi.com](#the-mirror-does-not-open-cleanly) | **v2.0.5** | **none published** |
 
-On 28 December 2026 the certificate of `firmware.turingpi.com` had expired, so a
-browser warns before it opens that address. That is why it is not a link here.
+<a id="the-mirror-does-not-open-cleanly"></a>
+
+On 28 December 2026 the certificate of `firmware.turingpi.com/turing-pi2/` had
+expired, so a browser warns before it opens that address. That is why it is not
+a link here.
 
 The mirror is what the stock web interface follows. On a board running anything
 newer, following it walks the board *backwards*.
