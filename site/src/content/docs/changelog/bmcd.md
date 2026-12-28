@@ -1,16 +1,16 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 73 entries, newest 2.58.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 74 entries, newest 2.59.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.58.0**, 27 December 2026. 73 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.59.0**, 28 December 2026. 74 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
-<summary>Unreleased — merged, not yet on a board</summary>
+<summary>2.59.0 — 28 December 2026</summary>
 
 **Fixed**
 
@@ -20,6 +20,14 @@ Newest release **2.58.0**, 27 December 2026. 73 in total. Each entry is this rep
   popup. A login body that cannot be read or parsed is 400 with a fixed
   text. 403 stays for the factory-password gate and for a cross-site
   refusal. A ban is still 429.
+  By danste22 ([@danste22](https://github.com/danste22),
+  [#146](https://github.com/excavador-turing/bmcd/pull/146)). Thank you.
+  - A script that looks for 403 after a failed login must now accept 401, and
+    400 for a body that the board cannot read.
+  - `tpi` 3.4.0 and older prints "Unexpected status code 401" when the password
+    is wrong. Newer versions print the reason.
+- The examples in the API reference and in the tests use neutral names and
+  addresses.
 
 </details>
 
@@ -2620,7 +2628,7 @@ request to 9110. The on-board `tpi` is the only remaining user of the bypass.
   board with no syslogd keeps the file copy and says so once on startup.
 
   Verified against the board's own BusyBox syslogd, which renders the datagram
-  as `Sep  9 14:57:06 hive-bmc authpriv.info bmcd[4242]: …`.
+  as `Sep  9 14:57:06 my-board authpriv.info bmcd[4242]: …`.
 
 **Changed**
 

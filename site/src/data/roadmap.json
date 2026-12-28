@@ -107,7 +107,7 @@
    "votes": 1,
    "status": "Open",
    "status_from": "default",
-   "summary": "The BMC controls power, flashing and the serial consoles of every node."
+   "summary": "Updated 28 Dec 2026."
   },
   {
    "number": 177,
@@ -126,6 +126,15 @@
    "status": "Open",
    "status_from": "default",
    "summary": "Currently the ge0 and ge1 port bonding only supports 802.3ad."
+  },
+  {
+   "number": 310,
+   "title": "Node management",
+   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/310",
+   "votes": 1,
+   "status": "Open",
+   "status_from": "default",
+   "summary": "Updated 28 December 2026, after the maintainer\u2019s reply on this discussion."
   }
  ]
 }

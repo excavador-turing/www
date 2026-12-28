@@ -1,24 +1,45 @@
 ---
 title: tpi
-description: 'Every tpi release and what changed in it: 26 entries, newest v3.4.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every tpi release and what changed in it: 27 entries, newest v3.5.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/tpi
 tableOfContents: false
 ---
 
 The command-line client.
 
-Newest release **v3.4.0**, 26 December 2026. 26 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v3.5.0**, 28 December 2026. 27 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
-<summary>Unreleased — merged, not yet on a board</summary>
+<summary>v3.5.0 — 28 December 2026</summary>
+
+**Added**
+
+- **`tpi password`** changes the password of the board's account. It asks for
+  the new password, or reads it from a file or a pipe, never from an argument.
+  It logs in with the current password first and sends the new one a single
+  time. If the answer is not clear, it says that the password may have been
+  changed. It needs bmcd v2.36.0 or newer on the board. The README shows how to
+  change the password, or add an SSH key, on several boards in a loop. For the
+  idea [#29](https://github.com/excavador-turing/BMC-Firmware/discussions/29);
+  thank you to danste22 ([@danste22](https://github.com/danste22)), who made it
+  a part of the plan for hardening
+  ([#173](https://github.com/excavador-turing/BMC-Firmware/discussions/173)).
+
+**Changed**
+
+- After too many failed logins, every command says when to try again.
 
 **Fixed**
 
+- In a prompt, Ctrl or Alt together with a letter no longer types that letter.
+  In a hidden password it went unseen.
 - **A failed login prints the board's reason when bmcd answers 400 or 401.**
   Until now only 403 did that. A newer bmcd answers a refused login with 401,
   so an older `tpi` talking to that board shows `Unexpected status code 401`
   instead of the reason. This `tpi` still prints the reason when a board
   answers 403.
+  By danste22 ([@danste22](https://github.com/danste22),
+  [#58](https://github.com/excavador-turing/tpi/pull/58)). Thank you.
 
 </details>
 
