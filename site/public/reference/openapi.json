@@ -731,7 +731,7 @@
             "type": "boolean"
           },
           "self_resident_bytes": {
-            "description": "This daemon's own resident set, from `/proc/self/statm`.\n\nBoard-level memory says the board is being consumed; it cannot say by\nwhat. On 2026-09-09 the board wedged after losing 1 MB a minute under\npolling and the metrics could only show the total falling, so the\ndiagnosis had to be argued from timing rather than read off\n(SQU-172). One number closes that gap.",
+            "description": "This daemon's own resident set, from `/proc/self/statm`.\n\nBoard-level memory says the board is being consumed; it cannot say by\nwhat. On 2026-09-09 the board wedged after losing 1 MB a minute under\npolling and the metrics could only show the total falling, so the\ndiagnosis had to be argued from timing rather than read off.\nOne number closes that gap.",
             "format": "uint64",
             "minimum": 0,
             "type": [
@@ -740,7 +740,7 @@
             ]
           },
           "self_threads": {
-            "description": "How many threads this daemon has, from `/proc/self/status`.\n\nThe companion to the resident set, and the one that says *which kind*\nof growth is happening. A heap leak grows the resident set with a flat\nthread count; a leaked task or an unreaped blocking thread grows both\ntogether, because every thread carries a stack.\n\nWithout it the two are indistinguishable from the outside, which is\nthe position SQU-172 left us in: memory falling about a megabyte a\nminute with no way to say whether it was allocations or threads.",
+            "description": "How many threads this daemon has, from `/proc/self/status`.\n\nThe companion to the resident set, and the one that says *which kind*\nof growth is happening. A heap leak grows the resident set with a flat\nthread count; a leaked task or an unreaped blocking thread grows both\ntogether, because every thread carries a stack.\n\nWithout it the two are indistinguishable from the outside, which is\nthe position that wedge left us in: memory falling about a megabyte a\nminute with no way to say whether it was allocations or threads.",
             "format": "uint64",
             "minimum": 0,
             "type": [
@@ -1270,6 +1270,11 @@
             "const": "lag",
             "description": "ge0 and ge1 enslaved to `bond0` (802.3ad); the bond is the uplink face.\nMutually exclusive with STP redundancy on two independent uplinks.",
             "type": "string"
+          },
+          {
+            "const": "active-backup",
+            "description": "ge0 is primary and ge1 takes over when ge0 loses carrier.",
+            "type": "string"
           }
         ]
       },
@@ -1572,6 +1577,16 @@
       "SwitchDocument": {
         "description": "The whole switch, as one object.\n\nDeserialised by hand, below, so that a missing `second_uplink` means the\nsame thing wherever the document comes from: see [`SwitchDocument`]'s\n`Deserialize`.",
         "properties": {
+          "link_speeds": {
+            "additionalProperties": {
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "description": "Advertise only this copper speed. Missing ports advertise all supported speeds.",
+            "type": "object"
+          },
           "names": {
             "additionalProperties": false,
             "default": {},
@@ -1592,7 +1607,7 @@
           "second_uplink": {
             "$ref": "#/components/schemas/SecondUplink",
             "default": "redundant",
-            "description": "How ge0/ge1 relate: STP redundancy, second cable off, or LACP bond0.\n\nOlder files and older clients omit the field. Reading a document\nwithout it infers it from the ports and STP rather than defaulting\neverything to Redundant — a Split or a Trunk with ge1 off would\notherwise disagree with its own preset. One rule for every way in: the\nfile, the `interfaces` header and an API body all read it the same."
+            "description": "How ge0/ge1 relate: STP redundancy, second cable off, or a bond0 using LACP or active-backup.\n\nOlder files and older clients omit the field. Reading a document\nwithout it infers it from the ports and STP rather than defaulting\neverything to Redundant — a Split or a Trunk with ge1 off would\notherwise disagree with its own preset. One rule for every way in: the\nfile, the `interfaces` header and an API body all read it the same."
           },
           "stp": {
             "type": "boolean"
@@ -1697,7 +1712,7 @@
         "description": "A named document.",
         "oneOf": [
           {
-            "description": "One bridge, no filtering. What a board ships as, and the reset target.\n`second_uplink: lag` is flat+LACP (`bond0`); other values keep ge0+ge1\non the bridge as today. `{\"preset\":\"flat\"}` still deserializes.",
+            "description": "One bridge, no filtering. What a board ships as, and the reset target.\n`second_uplink: lag` means LACP and `active-backup` means failover. Other values keep ge0+ge1\non the bridge as today. `{\"preset\":\"flat\"}` still deserializes.",
             "properties": {
               "preset": {
                 "const": "flat",
@@ -2117,7 +2132,7 @@
       "name": "Apache-2.0"
     },
     "title": "Turing Pi 2 BMC",
-    "version": "2.57.0"
+    "version": "2.58.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -3611,7 +3626,7 @@
                 }
               }
             },
-            "description": "There is no br0 to change, or the interfaces file was written by hand and replace_hand_written was not sent. Nothing was changed."
+            "description": "A QoS trial is pending, there is no br0 to change, or the interfaces file was written by hand and replace_hand_written was not sent. Nothing was changed."
           },
           "default": {
             "content": {
@@ -3894,7 +3909,7 @@
         "summary": "The switch configuration, running and confirmed"
       },
       "put": {
-        "description": "Takes a preset (`flat`, `split` or `trunk`; `flat` and `trunk` take an optional `second_uplink`, and `second_uplink: lag` is LACP on `bond0`) or a whole document (`SwitchDocument`, with `second_uplink` of `redundant`, `off` or `lag`, and `bond0` in its ports when LACP is on; a document without `second_uplink` has it inferred from its ports and STP), plus an optional `window_s` and `replace_hand_written`. Answers **202**, not 200: the change is on the switch but it is not yours to keep yet. Confirm within the window or the board puts the previous configuration back by itself. The window does not start counting until the uplink carrying the BMC's VLAN reports forwarding, because spanning tree holds a port for its own forwarding delay first -- counting from the apply would revert every correct change. If the uplink has not forwarded by `window_s` plus 60 seconds after the apply, the change is put back anyway: an uplink that never comes up must not leave the board stranded. `replace_hand_written` matters for LACP only: LACP needs `bond0` declared in `/etc/network/interfaces`, so a hand-written file is refused with a **409** unless it is sent as true, and a copy of the file is kept when the change is confirmed. Every other change leaves a hand-written file alone.",
+        "description": "Takes a preset (`flat`, `split` or `trunk`; `flat` and `trunk` take an optional `second_uplink`, and `second_uplink: lag` is LACP on `bond0`) or a whole document (`SwitchDocument`, with `second_uplink` of `redundant`, `off`, `lag` or `active-backup`, and `bond0` in its ports for either bond mode; a document without `second_uplink` has it inferred from its ports and STP). The optional `link_speeds` map selects 10, 100, or 1000 Mbit/s for a physical port. Omitting the map preserves running speeds, including for presets. A supplied map replaces all overrides. Use `{}` to reset every physical port to automatic negotiation. LACP requires matching ge0 and ge1 settings. Active-backup requires hardware support and allows different speeds. Also accepts `window_s` and `replace_hand_written`. Answers **202**, not 200: the change is on the switch but it is not yours to keep yet. Confirm within the window or the board puts the previous configuration back by itself. The window does not start counting until the uplink carrying the BMC's VLAN reports forwarding, because spanning tree holds a port for its own forwarding delay first -- counting from the apply would revert every correct change. If the uplink has not forwarded by `window_s` plus 60 seconds after the apply, the change is put back anyway: an uplink that never comes up must not leave the board stranded. `replace_hand_written` matters for bonding only: bonding needs `bond0` declared in `/etc/network/interfaces`, so a hand-written file is refused with a **409** unless it is sent as true, and a copy of the file is kept when the change is confirmed. Every other change leaves a hand-written file alone.",
         "operationId": "applySwitch",
         "requestBody": {
           "content": {
@@ -3914,7 +3929,7 @@
                   {
                     "properties": {
                       "replace_hand_written": {
-                        "description": "Say yes to replacing a hand-written /etc/network/interfaces. Needed for LACP only.",
+                        "description": "Say yes to replacing a hand-written /etc/network/interfaces. Needed for bonded uplinks only.",
                         "type": "boolean"
                       },
                       "window_s": {
@@ -3935,6 +3950,29 @@
         "responses": {
           "202": {
             "description": "Applied, and waiting: token, applied_at, window_s."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Invalid switch settings. If ge0 and ge1 differ, LACP requires a link_speeds map with matching uplink settings or both uplinks set to auto by omitting them from that map."
           },
           "409": {
             "content": {
@@ -3957,7 +3995,7 @@
                 }
               }
             },
-            "description": "No br0; or LACP was asked for while /etc/network/interfaces is hand-written and replace_hand_written was not set (the message names the options clients have for it); or bond0 already exists and this daemon did not create it. Nothing was changed."
+            "description": "No br0; or bonding was requested while /etc/network/interfaces is hand-written and replace_hand_written was not set (the message names the options clients have for it); or bond0 already exists and this daemon did not create it. Nothing was changed."
           },
           "default": {
             "content": {
@@ -4062,9 +4100,83 @@
         "summary": "Keep a pending change"
       }
     },
+    "/api/bmc/network/switch/macs": {
+      "get": {
+        "operationId": "getSwitchMacs",
+        "responses": {
+          "200": {
+            "description": "Up to 512 learned entries with port, MAC address and optional VLAN ID. The truncated flag indicates more entries were available."
+          },
+          "503": {
+            "description": "The bridge dump could not be read or exceeded 256 KiB."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Learned unicast MAC addresses on the switch"
+      }
+    },
+    "/api/bmc/network/switch/metrics": {
+      "get": {
+        "operationId": "getSwitchMetrics",
+        "responses": {
+          "200": {
+            "description": "Counters and per-port RX/TX history in Mbit/s, keyed by port. A [null, null] pair marks an unavailable interval, including a link change or counter reset. Earlier rates remain in the one-minute window."
+          },
+          "503": {
+            "description": "No fresh sample is available."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Switch port counters, rate history, and bond state"
+      }
+    },
     "/api/bmc/network/switch/presets": {
       "get": {
-        "description": "Each preset's full port table, so every client previews the same thing. Names are unique labels: `flat`, `flat-lag`, `split`, `trunk`, `trunk-lag`; each preset's `preset` field is what to send back to choose it. A client that expanded a preset itself would eventually disagree with the board about what it means, and that disagreement shows up as a board nobody can reach. `trunk` / `trunk-lag` are shown with example VLAN identifiers; the real ones are the operator's, because the router has to match them. Lag presets put uplink VLANs on `bond0`.",
+        "description": "Each preset's full port table, so every client previews the same thing. Names are unique labels: `flat`, `flat-lag`, `split`, `trunk`, `trunk-lag` and, with hardware failover, `flat-active-backup`; each preset's `preset` field is what to send back to choose it. A client that expanded a preset itself would eventually disagree with the board about what it means, and that disagreement shows up as a board nobody can reach. `trunk` / `trunk-lag` are shown with example VLAN identifiers; the real ones are the operator's, because the router has to match them. Lag presets put uplink VLANs on `bond0`.",
         "operationId": "getSwitchPresets",
         "responses": {
           "200": {
@@ -4095,6 +4207,234 @@
           }
         },
         "summary": "The switch presets, expanded by the board"
+      }
+    },
+    "/api/bmc/network/switch/qos": {
+      "get": {
+        "operationId": "getSwitchQos",
+        "responses": {
+          "200": {
+            "description": "Current QoS state, including whether the driver supports QoS."
+          },
+          "503": {
+            "description": "QoS is temporarily unreadable."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "QoS capability, port policy, and pending trial"
+      },
+      "post": {
+        "description": "A test requires expected_ports (the original GET ports) and ports (the new policy), both in node1–node4, ge0, ge1 order. Ingress enters the switch from the node or network. Egress leaves the switch toward the node or network. Rates are integer kbit/s (zero means unlimited), and priority is 0–7. For either direction on ge0 or ge1, a requested rate of 1–9999 kbit/s requires `allow_low_uplink_rates: true` before rounding to 8 kbit/s steps. The driver rolls back an unconfirmed trial after 120 seconds. Confirm or revert with the pending ID. Confirm from another machine to persist the policy for boot. IEEE 802.3x pause frames can stall a rate-limited node link, especially with sustained UDP traffic above the limit. TCP usually adapts to the available throughput.",
+        "operationId": "changeSwitchQos",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "else": {
+                  "required": [
+                    "id"
+                  ]
+                },
+                "if": {
+                  "properties": {
+                    "action": {
+                      "const": "test"
+                    }
+                  }
+                },
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "test",
+                      "confirm",
+                      "revert"
+                    ],
+                    "type": "string"
+                  },
+                  "allow_low_uplink_rates": {
+                    "default": false,
+                    "description": "Acknowledge the risk of losing remote access during a low-rate uplink test.",
+                    "type": "boolean"
+                  },
+                  "expected_ports": {
+                    "items": {
+                      "properties": {
+                        "egress": {
+                          "maximum": 1000000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "ingress": {
+                          "maximum": 1000000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "name": {
+                          "enum": [
+                            "node1",
+                            "node2",
+                            "node3",
+                            "node4",
+                            "ge0",
+                            "ge1"
+                          ]
+                        },
+                        "priority": {
+                          "maximum": 7,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "ingress",
+                        "egress",
+                        "priority"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 6,
+                    "minItems": 6,
+                    "type": "array"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "ports": {
+                    "items": {
+                      "properties": {
+                        "egress": {
+                          "maximum": 1000000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "ingress": {
+                          "maximum": 1000000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "name": {
+                          "enum": [
+                            "node1",
+                            "node2",
+                            "node3",
+                            "node4",
+                            "ge0",
+                            "ge1"
+                          ]
+                        },
+                        "priority": {
+                          "maximum": 7,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "ingress",
+                        "egress",
+                        "priority"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 6,
+                    "minItems": 6,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "action"
+                ],
+                "then": {
+                  "required": [
+                    "ports",
+                    "expected_ports"
+                  ]
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "QoS state after the change."
+          },
+          "400": {
+            "description": "Invalid policy or trial ID. A low-uplink refusal names allow_low_uplink_rates in the response."
+          },
+          "403": {
+            "description": "Confirmation came from the board itself."
+          },
+          "409": {
+            "description": "Another network trial is pending or the trial changed during confirmation or rollback."
+          },
+          "410": {
+            "description": "The trial expired or was replaced."
+          },
+          "412": {
+            "description": "The current policy no longer matches expected_ports."
+          },
+          "422": {
+            "description": "The switch driver rejected the policy."
+          },
+          "428": {
+            "description": "A test requires expected_ports from the original GET."
+          },
+          "501": {
+            "description": "The driver has no QoS control."
+          },
+          "503": {
+            "description": "QoS is temporarily unreadable."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Test, confirm, or revert a switch QoS policy"
       }
     },
     "/api/bmc/network/switch/revert": {
@@ -4134,7 +4474,7 @@
     },
     "/api/bmc/network/switch/validate": {
       "post": {
-        "description": "Takes a preset or a whole document and returns the document as the board reads it, a refusal if it has one, and any warnings. Changes nothing. A refusal comes back inside a 200: the caller asked a question and got an answer, and did not make a bad request.",
+        "description": "Takes a preset or a whole document and returns the document as the board reads it, a refusal if it has one, and any warnings. As for PUT, omitted `link_speeds` inherit the running settings and an empty map resets all ports to automatic. Changes nothing. A refusal comes back inside a 200: the caller asked a question and got an answer, and did not make a bad request.",
         "operationId": "validateSwitchConfiguration",
         "requestBody": {
           "content": {

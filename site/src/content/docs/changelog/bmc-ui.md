@@ -10,6 +10,20 @@ The web interface the board serves.
 Newest release **v4.15.0**, 27 December 2026. 58 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>Unreleased — merged, not yet on a board</summary>
+
+**Fixed**
+
+- **A refused sign-in stays on the login page.** A later bmcd answers 401 or
+  400 when `POST /bmc/authenticate` refuses the credentials or cannot read
+  the body. The interface treated any 401 as a dead session, reloaded the
+  login page, and hid "Invalid username or password". A refused login now
+  stays on the form. A bmcd that still answers 403 is unchanged. Any other
+  401 still ends the session.
+
+</details>
+
+<details class="note">
 <summary>v4.15.0 — 27 December 2026</summary>
 
 **Added**

@@ -10,6 +10,20 @@ The daemon: the API, the update logic, the metrics.
 Newest release **2.58.0**, 27 December 2026. 73 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>Unreleased — merged, not yet on a board</summary>
+
+**Fixed**
+
+- **A failed login answers 401, not 403.** Wrong credentials on
+  `POST /api/bmc/authenticate` are 401 with `WWW-Authenticate: Bearer`,
+  including from a browser, so the browser does not put up a password
+  popup. A login body that cannot be read or parsed is 400 with a fixed
+  text. 403 stays for the factory-password gate and for a cross-site
+  refusal. A ban is still 429.
+
+</details>
+
+<details class="note">
 <summary>2.58.0 — 27 December 2026</summary>
 
 **Added**

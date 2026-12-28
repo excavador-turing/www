@@ -601,6 +601,20 @@ v2.67.0:
     on a v2.4 board: there, shut the nodes down cleanly first if you can. bmcd,
     BMC-UI, Buildroot and the kernel version are unchanged.
 
+v2.70.0:
+  title: "The board's switch gets limits, priority and failover"
+  summary: >-
+    You can now set limits and priority for each port of the board's switch,
+    and let one network cable take over when the other fails. You also see the
+    traffic, errors and learned addresses of each port. BolverBlitz
+    ([@BolverBlitz](https://github.com/BolverBlitz)) built all of it. j0ju
+    ([@j0ju](https://github.com/j0ju)) tried the driver in their own image.
+    danste22 ([@danste22](https://github.com/danste22)) found that the factory
+    card did not start its tests. logic
+    ([@logic](https://github.com/logic)) tested the release candidate on a v2.4
+    board and on a v2.5.2 board. Thank you all. On a v2.4 board the update was
+    tested. The limits, the priority and the failover were not tested there.
+
 v2.69.0:
   title: "The board renews its HTTPS certificate from your own CA"
   summary: >-
