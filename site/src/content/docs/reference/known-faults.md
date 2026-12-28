@@ -188,9 +188,9 @@ address before the VLANs of your switch layout were set. A DHCP server on
 another VLAN could then answer. The BMC was unreachable until that lease ran
 out, and a firmware update could go back to the old firmware.
 
-On an older release, give the BMC a static address. This should avoid the wrong
-lease; we have not tried it on a board. The fix was tested only in a container
-with two DHCP servers on two VLANs, and nothing was tested on a v2.4 board.
+On an older release, give the BMC a static address before you update. The
+reporter did this on their board, and the update stayed. We tested the fix only
+in a container with two DHCP servers on two VLANs, not on a board with VLANs.
 mdella ([@mdella](https://github.com/mdella)) reported this and found the cause
 ([#312](https://github.com/excavador-turing/BMC-Firmware/issues/312)). Thank
 you.
