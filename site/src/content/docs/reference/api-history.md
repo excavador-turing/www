@@ -23,75 +23,125 @@ $ gh release download <tag> --repo excavador-turing/bmcd --pattern openapi.json
 
 | release | operations |
 | --- | --- |
+| `v2.58.0` | 72 |
+| `v2.57.0` | 68 |
+| `v2.56.0` | 64 |
+| `v2.55.1` | 61 |
+| `v2.55.0` | 61 |
+| `v2.54.0` | 61 |
+| `v2.53.0` | 61 |
+| `v2.52.1` | 60 |
+| `v2.52.0` | 60 |
+| `v2.51.3` | 60 |
+| `v2.51.2` | 60 |
+| `v2.51.1` | 60 |
+| `v2.51.0` | 60 |
+| `v2.50.2` | 59 |
+| `v2.50.1` | 59 |
+| `v2.50.0` | 59 |
+| `v2.49.0` | 59 |
+| `v2.48.0` | 62 |
+| `v2.47.0` | 56 |
+| `v2.46.0` | 56 |
+| `v2.45.0` | 56 |
+| `v2.44.0` | 56 |
+| `v2.43.0` | 56 |
+| `v2.42.2` | 56 |
+| `v2.42.1` | 56 |
+| `v2.42.0` | 56 |
+| `v2.41.0` | 54 |
+| `v2.40.0` | 54 |
+| `v2.39.0` | 54 |
+| `v2.38.4` | 53 |
+| `v2.38.3` | 53 |
+| `v2.38.2` | 53 |
+| `v2.38.1` | 53 |
+| `v2.38.0` | 53 |
+| `v2.37.0` | 47 |
+| `v2.36.3` | 38 |
+| `v2.36.1` | 38 |
+| `v2.36.0` | 38 |
+| `v2.35.0` | 34 |
 | `v2.34.0` | 34 |
-| `v2.33.0` | 33 |
-| `v2.32.0` | 33 |
-| `v2.31.0` | 33 |
-| `v2.30.0` | 33 |
-| `v2.29.0` | 33 |
-| `v2.28.0` | 33 |
-| `v2.27.0` | 33 |
-| `v2.26.0` | 35 |
-| `v2.25.0` | — no document published |
-| `v2.24.0` | — no document published |
-| `v2.23.0` | — no document published |
-| `v2.22.0` | — no document published |
-| `v2.21.0` | — no document published |
-| `v2.20.0` | — no document published |
-| `v2.19.1` | — no document published |
-| `v2.19.0` | — no document published |
-| `v2.18.0` | — no document published |
-| `v2.17.0` | — no document published |
-| `v2.16.0` | — no document published |
-| `v2.15.1` | — no document published |
-| `v2.15.0` | — no document published |
-| `v2.14.0` | — no document published |
-| `v2.13.0` | — no document published |
-| `v2.12.0` | — no document published |
-| `v2.11.0` | — no document published |
-| `v2.10.1` | — no document published |
-| `v2.10.0` | — no document published |
-| `v2.9.0` | — no document published |
 
 ## When each operation arrived
 
 | operation | since | note |
 | --- | --- | --- |
-| `GET /api/bmc/about` | `v2.26.0` |  |
-| `GET /api/bmc/config` | `v2.26.0` |  |
-| `GET /api/bmc/cooling` | `v2.26.0` |  |
-| `GET /api/bmc/firmware/available` | `v2.26.0` |  |
-| `GET /api/bmc/firmware/check` | `v2.26.0` |  |
-| `GET /api/bmc/firmware/slots` | `v2.26.0` |  |
-| `GET /api/bmc/firmware/sources` | `v2.26.0` |  |
-| `GET /api/bmc/health` | `v2.26.0` |  |
-| `GET /api/bmc/hostname` | `v2.26.0` |  |
-| `GET /api/bmc/info` | `v2.26.0` |  |
-| `GET /api/bmc/metrics-token` | `v2.26.0` | **removed after v2.26.0** |
-| `GET /api/bmc/network` | `v2.26.0` |  |
-| `GET /api/bmc/nodes` | `v2.26.0` |  |
-| `GET /api/bmc/ntp` | `v2.26.0` |  |
-| `GET /api/bmc/power` | `v2.26.0` |  |
-| `GET /api/bmc/sdcard` | `v2.26.0` |  |
+| `DELETE /api/bmc/access/client-ca` | `v2.36.0` |  |
+| `DELETE /api/bmc/access/ssh-keys` | `v2.56.0` |  |
+| `DELETE /api/bmc/tls/acme` | `v2.57.0` |  |
+| `DELETE /api/bmc/tls/certificate` | `v2.37.0` |  |
+| `GET /api/bmc` | `v2.39.0` | **removed after v2.48.0** |
+| `GET /api/bmc/about` | `v2.34.0` |  |
+| `GET /api/bmc/access` | `v2.36.0` |  |
+| `GET /api/bmc/access/ssh-keys` | `v2.56.0` |  |
+| `GET /api/bmc/backup` | `v2.48.0` | **removed after v2.48.0** |
+| `GET /api/bmc/config` | `v2.34.0` |  |
+| `GET /api/bmc/cooling` | `v2.34.0` |  |
+| `GET /api/bmc/firmware/available` | `v2.34.0` |  |
+| `GET /api/bmc/firmware/check` | `v2.34.0` |  |
+| `GET /api/bmc/firmware/slots` | `v2.34.0` |  |
+| `GET /api/bmc/firmware/sources` | `v2.34.0` |  |
+| `GET /api/bmc/health` | `v2.34.0` |  |
+| `GET /api/bmc/hostname` | `v2.34.0` |  |
+| `GET /api/bmc/info` | `v2.34.0` |  |
+| `GET /api/bmc/network` | `v2.34.0` |  |
+| `GET /api/bmc/network/address` | `v2.38.0` |  |
+| `GET /api/bmc/network/address/limits` | `v2.38.0` |  |
+| `GET /api/bmc/network/switch` | `v2.37.0` |  |
+| `GET /api/bmc/network/switch/macs` | `v2.58.0` |  |
+| `GET /api/bmc/network/switch/metrics` | `v2.58.0` |  |
+| `GET /api/bmc/network/switch/presets` | `v2.37.0` |  |
+| `GET /api/bmc/network/switch/qos` | `v2.58.0` |  |
+| `GET /api/bmc/nodes` | `v2.34.0` |  |
+| `GET /api/bmc/ntp` | `v2.34.0` |  |
+| `GET /api/bmc/power` | `v2.34.0` |  |
+| `GET /api/bmc/sdcard` | `v2.34.0` |  |
 | `GET /api/bmc/sdcard/files` | `v2.34.0` |  |
-| `GET /api/bmc/thermal` | `v2.26.0` |  |
-| `GET /api/bmc/usb` | `v2.26.0` |  |
-| `POST /api/bmc/config` | `v2.26.0` |  |
-| `POST /api/bmc/cooling` | `v2.26.0` |  |
-| `POST /api/bmc/firmware/install` | `v2.26.0` |  |
-| `POST /api/bmc/firmware/sources` | `v2.26.0` |  |
-| `POST /api/bmc/hostname` | `v2.26.0` |  |
-| `POST /api/bmc/metrics-token/rotate` | `v2.26.0` | **removed after v2.26.0** |
-| `POST /api/bmc/network/reset` | `v2.26.0` |  |
-| `POST /api/bmc/node-to-msd` | `v2.26.0` |  |
-| `POST /api/bmc/ntp` | `v2.26.0` |  |
-| `POST /api/bmc/power` | `v2.26.0` |  |
-| `POST /api/bmc/reboot` | `v2.26.0` |  |
-| `POST /api/bmc/reload` | `v2.26.0` |  |
-| `POST /api/bmc/reset` | `v2.26.0` |  |
-| `POST /api/bmc/sdcard/format` | `v2.26.0` |  |
-| `POST /api/bmc/usb` | `v2.26.0` |  |
-| `POST /api/bmc/usb-boot` | `v2.26.0` |  |
-| `POST /api/bmc/usb-boot/clear` | `v2.26.0` |  |
+| `GET /api/bmc/storage` | `v2.42.0` |  |
+| `GET /api/bmc/thermal` | `v2.34.0` |  |
+| `GET /api/bmc/tls/acme` | `v2.57.0` |  |
+| `GET /api/bmc/tls/certificate` | `v2.37.0` |  |
+| `GET /api/bmc/upload/{handle}/cancel` | `v2.48.0` | **removed after v2.48.0** |
+| `GET /api/bmc/usb` | `v2.34.0` |  |
+| `POST /api/bmc` | `v2.48.0` |  |
+| `POST /api/bmc/access/password` | `v2.36.0` |  |
+| `POST /api/bmc/access/ssh-keys` | `v2.56.0` |  |
+| `POST /api/bmc/backup` | `v2.48.0` |  |
+| `POST /api/bmc/config` | `v2.34.0` |  |
+| `POST /api/bmc/cooling` | `v2.34.0` |  |
+| `POST /api/bmc/firmware/install` | `v2.34.0` |  |
+| `POST /api/bmc/firmware/sources` | `v2.34.0` |  |
+| `POST /api/bmc/firmware/unstage` | `v2.51.0` |  |
+| `POST /api/bmc/hostname` | `v2.34.0` |  |
+| `POST /api/bmc/logout` | `v2.48.0` |  |
+| `POST /api/bmc/network/address/confirm` | `v2.38.0` |  |
+| `POST /api/bmc/network/address/revert` | `v2.38.0` |  |
+| `POST /api/bmc/network/address/validate` | `v2.38.0` |  |
+| `POST /api/bmc/network/reset` | `v2.34.0` |  |
+| `POST /api/bmc/network/switch/confirm` | `v2.37.0` |  |
+| `POST /api/bmc/network/switch/qos` | `v2.58.0` |  |
+| `POST /api/bmc/network/switch/revert` | `v2.37.0` |  |
+| `POST /api/bmc/network/switch/validate` | `v2.37.0` |  |
+| `POST /api/bmc/node-to-msd` | `v2.34.0` |  |
+| `POST /api/bmc/ntp` | `v2.34.0` |  |
+| `POST /api/bmc/power` | `v2.34.0` |  |
+| `POST /api/bmc/reboot` | `v2.34.0` |  |
+| `POST /api/bmc/reload` | `v2.34.0` |  |
+| `POST /api/bmc/reset` | `v2.34.0` |  |
+| `POST /api/bmc/sdcard/format` | `v2.34.0` |  |
+| `POST /api/bmc/storage/repair` | `v2.42.0` |  |
+| `POST /api/bmc/tls/acme/renew` | `v2.57.0` |  |
+| `POST /api/bmc/upload/{handle}/cancel` | `v2.48.0` |  |
+| `POST /api/bmc/usb` | `v2.34.0` |  |
+| `POST /api/bmc/usb-boot` | `v2.34.0` |  |
+| `POST /api/bmc/usb-boot/clear` | `v2.34.0` |  |
+| `POST /api/bmc/usb/node1` | `v2.53.0` |  |
+| `PUT /api/bmc/access/client-ca` | `v2.36.0` |  |
+| `PUT /api/bmc/network/address` | `v2.38.0` |  |
+| `PUT /api/bmc/network/switch` | `v2.37.0` |  |
+| `PUT /api/bmc/tls/acme` | `v2.57.0` |  |
+| `PUT /api/bmc/tls/certificate` | `v2.37.0` |  |
 
-As of `v2.34.0`: **34 operations**, 2 since removed.
+As of `v2.58.0`: **72 operations**, 3 since removed.

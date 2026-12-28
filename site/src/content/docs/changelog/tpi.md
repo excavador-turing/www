@@ -10,6 +10,19 @@ The command-line client.
 Newest release **v3.4.0**, 26 December 2026. 26 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>Unreleased — merged, not yet on a board</summary>
+
+**Fixed**
+
+- **A failed login prints the board's reason when bmcd answers 400 or 401.**
+  Until now only 403 did that. A newer bmcd answers a refused login with 401,
+  so an older `tpi` talking to that board shows `Unexpected status code 401`
+  instead of the reason. This `tpi` still prints the reason when a board
+  answers 403.
+
+</details>
+
+<details class="note">
 <summary>v3.4.0 — 26 December 2026</summary>
 
 **Added**
