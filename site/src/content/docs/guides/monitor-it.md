@@ -132,6 +132,19 @@ If you adapt it, keep its port filter as `port=~"node.*"`. Only
 `bmcd_switch_port_present` carries a `kind` label; filtering the link and byte
 counters by `kind` silently matches nothing.
 
+### RX drops that go up by one every 30 seconds
+
+The error counters of GE0 and GE1 can show RX drops that grow slowly, about one
+every 30 seconds, on a board with no fault. If your own switch sends LLDP
+packets, those are most likely the reason: the switch sends one every 30 seconds, and
+the kernel counts it as dropped although nothing you need was lost. It is
+harmless when the RX errors stay at zero and the drops do not grow faster with
+more traffic.
+
+Thank you, [@logic](https://github.com/logic), for the measurements on a v2.4
+and a v2.5.2 board and for the idea to write this down
+([discussion 283](https://github.com/excavador-turing/BMC-Firmware/discussions/283)).
+
 ### The thermal loop
 
 *Temperature against fan step* is the whole
