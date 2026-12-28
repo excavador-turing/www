@@ -16,8 +16,10 @@ this page. This page renders the document from a released version, named on
 ## Two spellings of every operation
 
 Upstream's API routes on query parameters: `GET /api/bmc?opt=get&type=about`.
-Everything, including mutations, is a `GET`. That convention is in people's
-scripts and in upstream's own `tpi`, so it is not going anywhere.
+There, everything is a `GET`, also what changes something. Reading still works
+this way, because it is in people's scripts. **A request that changes something
+must be a `POST`**: since bmcd 2.49.0 a `GET` gets the answer 405. So a script
+for upstream needs `curl -X POST` for its changes, and `tpi` 2.0 or newer.
 
 This fork added a second spelling of the same operations — `GET /api/bmc/about`,
 `POST /api/bmc/reboot` — as a routing table over the *same handlers*. Same
