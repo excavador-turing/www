@@ -89,6 +89,27 @@ page which blocks the rest of the interface. Nothing needs undoing
 afterwards. The full account is in
 [what is and isn't fixed](/reference/known-faults/).
 
+## SSH from my Mac says "No route to host", but the web page works. Why?
+
+**Look at the Mac first, the board is probably fine.** macOS gives every app its
+own permission for the local network. When it blocks your terminal app, `ssh`
+fails with "No route to host", while the browser and `ping` still reach the
+board.
+
+1. Open Apple's own Terminal app and try `ssh root@BMC` there. Programs that
+   you start in it [need no such permission](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy).
+   If this works, the board is fine.
+2. Open **System Settings → Privacy & Security → Local Network**. Switch your
+   terminal app, for example iTerm2, off and on again, also if it was already
+   on.
+3. Quit the terminal app completely and open it again.
+
+The firmware has no firewall, so the board does not block SSH alone. If its SSH
+server were not running, you would see "Connection refused" instead.
+
+Thank you, maximede, for the report on the Turing Pi Discord and for finding
+what fixed it in iTerm2 (December 2026).
+
 ## Why did my password and certificate reset after I upgraded?
 
 If you upgraded from an SD card, that is why. The card is an installer, and
