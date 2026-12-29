@@ -135,6 +135,15 @@
    "status": "Open",
    "status_from": "default",
    "summary": "Updated 28 December 2026, after the maintainer\u2019s reply on this discussion."
+  },
+  {
+   "number": 318,
+   "title": "Stubbed bmcd container for API consumers",
+   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/318",
+   "votes": 1,
+   "status": "Open",
+   "status_from": "default",
+   "summary": "A Linux container runs real bmcd with `--features stubbed` and a simulated board, so tpi, BMC-UI, and the Terraform provider can exercise the API without hardware."
   }
  ]
 }

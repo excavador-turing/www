@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: 'What is planned for the Turing Pi 2 BMC firmware and what has shipped: 11 open ideas ordered by your vote, proposed and voted on in GitHub Discussions.'
+description: 'What is planned for the Turing Pi 2 BMC firmware and what has shipped: 12 open ideas ordered by your vote, proposed and voted on in GitHub Discussions.'
 slug: roadmap
 tableOfContents: false
 tp:
@@ -10,15 +10,15 @@ tp:
 <div class="tp-hero-band">
 
 <span class="tp-eyebrow">Roadmap</span>
-# 11 things planned. Your vote orders them.
+# 12 things planned. Your vote orders them.
 
 <p>Every card is a GitHub Discussion. Upvote the ones you want and this page reorders itself: the votes are read every hour, so a vote cast now is on the page within one. Not on the list? <a href="https://github.com/excavador-turing/BMC-Firmware/discussions/new?category=ideas">Propose it</a> — a sentence about the problem is enough.</p>
 
 </div>
 
 <div class="tp-proof">
-<div><b>11</b><span>planned, ordered by votes</span></div>
-<div><b>40</b><span>votes cast, read hourly</span></div>
+<div><b>12</b><span>planned, ordered by votes</span></div>
+<div><b>41</b><span>votes cast, read hourly</span></div>
 <div><b>4</b><span>shipped from this list</span></div>
 </div>
 
@@ -34,6 +34,7 @@ tp:
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/177"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">MCP Interface</span><span class="tp-idea__what">I have been away from development of the BMC for a while.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/186"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">ge0 and ge1 LAG bonding modes - add static LAG (balance-xor) option</span><span class="tp-idea__what">Currently the ge0 and ge1 port bonding only supports 802.3ad.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/310"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Node management</span><span class="tp-idea__what">Updated 28 December 2026, after the maintainer’s reply on this discussion.</span><span class="tp-idea__status">Open</span></a>
+<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/318"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Stubbed bmcd container for API consumers</span><span class="tp-idea__what">A Linux container runs real bmcd with <code>--features stubbed</code> and a simulated board, so tpi, BMC-UI, and the Terraform provider can exercise the API without hardware.</span><span class="tp-idea__status">Open</span></a>
 </div>
 
 Something broken rather than missing? [Report it](/feedback/), and read [what is and isn't fixed](/reference/known-faults/) first, because it may already be there.
