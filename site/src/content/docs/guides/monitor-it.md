@@ -4,7 +4,7 @@ description: Scrape the Turing Pi 2 BMC's own metrics into Prometheus and get a 
 slug: guides/monitor-it
 ---
 
-The board publishes [32 metric families](/reference/metrics/). This page is
+The board publishes [43 metric families](/reference/metrics/). This page is
 the shortest path from that to a screen you can look at, and a description of
 what the screen is for.
 

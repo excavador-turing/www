@@ -4,7 +4,7 @@ description: Every metric the Turing Pi 2 BMC serves at /metrics in Prometheus f
 slug: reference/metrics
 ---
 
-Upstream's firmware exposes no metrics. This fork serves **40 families**
+Upstream's firmware exposes no metrics. This fork serves **43 families**
 at `/metrics`, in Prometheus text format.
 
 This page is generated from the daemon's source, so it cannot describe a metric
@@ -74,6 +74,39 @@ warning is worse than none: it makes a safe rename look dangerous, and
 implies that leaving the name alone protects a history that the scrape
 config alone decides.
 :::
+
+## With OpenTelemetry
+
+The OpenTelemetry Collector reads the board's metrics with its Prometheus
+receiver. Use the Collector of the `contrib` edition, and send the metrics on
+to the server you have:
+
+```yaml
+receivers:
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: turingpi-bmc
+          static_configs:
+            - targets: ["<board>:9110"]
+
+exporters:
+  otlphttp:
+    endpoint: http://<your server>:4318
+
+service:
+  pipelines:
+    metrics:
+      receivers: [prometheus]
+      exporters: [otlphttp]
+```
+
+We tested the reading part on 29 December 2026 with Collector 0.161.0 and a
+v2.5.2 board on v2.71.1: all 43 families arrived, each with its name, its help
+text and the right type (counter or gauge).
+
+The board does not use the official OpenTelemetry library for this.
+[Why, with our measurements](/why/see-what-the-board-sees/#our-own-metrics-and-logs-in-the-format-of-opentelemetry).
 
 ## The families
 
@@ -169,8 +202,11 @@ gauge cannot say *none*, and none is the normal answer.
 |---|---|---|
 | `bmcd_tls_certificate_expiry_timestamp_seconds` | gauge | When the certificate the listener is serving expires. |
 | `bmcd_tls_certificate_info` | gauge | The key behind that certificate, in a `key` label. Always `1`; the answer is the label. |
+| `bmcd_acme_enabled` | gauge | Whether the board renews its certificate by itself (ACME). |
+| `bmcd_acme_last_success_timestamp_seconds` | gauge | When ACME last installed a certificate. Absent when it never has. |
+| `bmcd_acme_failures_total` | counter | Failed ACME attempts since the daemon started. |
 
-Both describe the **running listener**, not whatever is on disk now. They are
+The first two describe the **running listener**, not whatever is on disk now. They are
 read once, when the certificate is read, which is at start — so replacing the
 file and not restarting is exactly the case where a fresh read would lie, and
 these keep telling you what the board is actually presenting.
