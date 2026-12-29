@@ -117,6 +117,58 @@ diagnosis had to be argued from timing. One number closes that gap. See
 [what is and isn't fixed](/reference/known-faults/).
 :::
 
+## Our own metrics and logs, in the format of OpenTelemetry
+
+OpenTelemetry is an open standard for logs, metrics and traces. We decided on
+29 December 2026 that the firmware speaks this standard, but **without the
+official library**:
+
+- **Metrics** stay as they are. The OpenTelemetry Collector
+  [reads them today](/reference/metrics/#with-opentelemetry).
+- **Logs** get a small sender of our own, which sends them as OTLP over HTTP.
+  It is written and [in review](https://github.com/excavador-turing/bmcd/pull/153),
+  and not in a release yet. It will be off until you enter the address of your server.
+- **Traces** are not planned. The daemon is one small program with short
+  requests, so they would show little.
+
+We measured both ways before we decided. Each line is the same daemon
+(2.59.1), built for the board, plus the part named there:
+
+| What is added | More in the image | Memory in use | Time to stop when the log server does not answer |
+|---|---|---|---|
+| Nothing | | 7.5 MB | 0.3 s |
+| Our sender, logs | 106 KB | 8.7 MB | 0.6 s |
+| Official library, logs | 123 KB | 8.9 MB | 0.8 s |
+| Official library, logs and metrics | 287 KB | 9.6 MB | 5.8 s |
+| Official library, logs, metrics and traces | 365 KB | 11.2 MB | 5.8 s |
+
+The image sizes are for the board, compressed in the same way as in the
+firmware. Memory and stop time were measured on a PC, so use them only to
+compare the lines. The lines with the library are the smallest case: our
+sender already has its settings, its API and the kernel's messages in it, and
+with the library these would come on top.
+
+**So size did not decide it.** The board has room for both. These points did:
+
+- **When the log server is away**, our sender keeps up to 1000 lines (at most
+  512 KB) and tries again. The library (version 0.33.1) tries for at most
+  10 seconds with its normal settings and then drops those lines. A restart of
+  the log server can take longer than that.
+- **When the queue is full**, our sender drops the oldest lines and counts
+  them, and the board can show the number. The library drops the newest lines,
+  and its count is not open to our program.
+- **Restarting the daemon** must be quick. The metrics part of the library
+  waits up to 5 seconds for a silent server, and this time is fixed in its code.
+- **New settings** must work without a restart. The library is built for
+  settings that stay the same while a program runs.
+
+The price is that we maintain our sender ourselves. It sends the standard
+format, so your server sees no difference: we tested it with the OpenTelemetry
+Collector 0.161.0 and VictoriaLogs 1.52.0, not yet on a board. If the library
+learns to keep logs while the server is away, we will look at it again.
+
+The discussion is [on GitHub](https://github.com/excavador-turing/BMC-Firmware/discussions/22).
+
 ## Where the reading lives
 
 On the Cooling page, and as a row on the Dashboard, since BMC-UI 4.0.0. Before
