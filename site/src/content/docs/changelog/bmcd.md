@@ -1,15 +1,44 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 75 entries, newest 2.59.1, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 76 entries, newest 2.60.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.59.1**, 28 December 2026. 75 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.60.0**, 29 December 2026. 76 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>2.60.0 — 29 December 2026</summary>
+
+**Added**
+
+- **The BMC can send its logs to an OpenTelemetry collector, or to
+  VictoriaLogs directly**, over OTLP/HTTP. It sends the daemon's own log lines
+  and the kernel's messages. It is off until you turn it on:
+  `PUT /api/bmc/otlp` with `"enabled": true` and the full URL (`endpoint`), for
+  example `http://collector.example.com:4318/v1/logs` or
+  `http://logs.example.com:9428/insert/opentelemetry/v1/logs`.
+  `POST /api/bmc/otlp/test` sends one test record and tells you the outcome.
+  - You can give a CA certificate and request headers, for example
+    `Authorization`. The board never shows the header values again, and a
+    settings backup leaves them out.
+  - When the server does not answer, the board tries again about once a minute.
+    Records wait in a small queue in memory. When the server is away for long,
+    the oldest are dropped and counted; audit lines are dropped last.
+  - Put secrets in the headers, not in the URL: the URL is shown and is part of
+    a settings backup.
+
+  For the idea
+  [BMC-Firmware#22](https://github.com/excavador-turing/BMC-Firmware/discussions/22).
+- **You can add an ECDSA 384 SSH key** (`ecdsa-sha2-nistp384`). Such a key logs
+  in only on a firmware whose SSH server accepts it too. ECDSA 521 keys are
+  still not accepted.
+
+</details>
+
+<details class="note">
 <summary>2.59.1 — 28 December 2026</summary>
 
 **Fixed**

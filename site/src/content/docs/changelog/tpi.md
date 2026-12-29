@@ -1,15 +1,31 @@
 ---
 title: tpi
-description: 'Every tpi release and what changed in it: 27 entries, newest v3.5.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every tpi release and what changed in it: 28 entries, newest v3.6.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/tpi
 tableOfContents: false
 ---
 
 The command-line client.
 
-Newest release **v3.5.0**, 28 December 2026. 27 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v3.6.0**, 29 December 2026. 28 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v3.6.0 — 29 December 2026</summary>
+
+**Added**
+
+- **`tpi otlp show`, `set`, `off` and `test`** let the board send its log
+  records to an OpenTelemetry collector or another OTLP/HTTP receiver. The
+  export is off until you turn it on with `set`. `set` takes the URL, a CA certificate from a file and headers. A header value is a
+  secret: `tpi` asks for it without showing it, or reads it from a file or
+  stdin, never from an argument. `off` keeps the settings. `test` sends one
+  record and exits 1 if the server did not take it. They need bmcd v2.60.0 or
+  newer on the board. For the idea
+  [#22](https://github.com/excavador-turing/BMC-Firmware/discussions/22).
+
+</details>
+
+<details class="note">
 <summary>v3.5.0 — 28 December 2026</summary>
 
 **Added**

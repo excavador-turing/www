@@ -1,15 +1,30 @@
 ---
 title: BMC-UI
-description: 'Every BMC-UI release and what changed in it: 60 entries, newest v4.16.1, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-UI release and what changed in it: 61 entries, newest v4.17.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmc-ui
 tableOfContents: false
 ---
 
 The web interface the board serves.
 
-Newest release **v4.16.1**, 28 December 2026. 60 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v4.17.0**, 29 December 2026. 61 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v4.17.0 — 29 December 2026</summary>
+
+**Added**
+
+- A "Log export (OpenTelemetry)" card on Maintenance. It sends the board's logs
+  to an OpenTelemetry collector or to VictoriaLogs over OTLP/HTTP. The export is
+  off until you turn it on. You set the address, a CA certificate and headers,
+  and can send a test line. The card shows what was sent and the last error.
+  Header values are never shown again. On a board without this feature the card
+  is hidden. For the idea
+  [#22](https://github.com/excavador-turing/BMC-Firmware/discussions/22).
+
+</details>
+
+<details class="note">
 <summary>v4.16.1 — 28 December 2026</summary>
 
 **Fixed**
