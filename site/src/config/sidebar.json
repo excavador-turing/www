@@ -154,6 +154,10 @@
             "link": "/guides/monitor-it/"
           },
           {
+            "label": "Send the logs",
+            "link": "/guides/send-the-logs/"
+          },
+          {
             "label": "Developing",
             "link": "/guides/development/"
           }

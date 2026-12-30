@@ -126,8 +126,9 @@ official library**:
 - **Metrics** stay as they are. The OpenTelemetry Collector
   [reads them today](/reference/metrics/#with-opentelemetry).
 - **Logs** get a small sender of our own, which sends them as OTLP over HTTP.
-  It is written and [in review](https://github.com/excavador-turing/bmcd/pull/153),
-  and not in a release yet. It will be off until you enter the address of your server.
+  It is in firmware **v2.72.0**. It is off until you enter the address of your
+  server and turn it on: see
+  [Send the logs to another machine](/guides/send-the-logs/).
 - **Traces** are not planned. The daemon is one small program with short
   requests, so they would show little.
 
@@ -164,8 +165,10 @@ with the library these would come on top.
 
 The price is that we maintain our sender ourselves. It sends the standard
 format, so your server sees no difference: we tested it with the OpenTelemetry
-Collector 0.161.0 and VictoriaLogs 1.52.0, not yet on a board. If the library
-learns to keep logs while the server is away, we will look at it again.
+Collector 0.161.0 and VictoriaLogs 1.52.0. We then measured it with
+v2.72.0-rc.1 on a v2.5.2 board: 1400 kernel messages waited while the server
+was away, and all arrived once and in order. If the library learns to keep logs
+while the server is away, we will look at it again.
 
 The discussion is [on GitHub](https://github.com/excavador-turing/BMC-Firmware/discussions/22).
 

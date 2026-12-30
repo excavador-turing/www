@@ -141,7 +141,8 @@ before inserting the card, and the board boots from the card instead:
 - **Your settings do not follow.** The overlay that holds the hostname, the
   NTP servers, the fan mode and the certificate lives on the board's NAND. A
   card boot creates its own overlay partition on the card on first boot and
-  starts from defaults.
+  starts from defaults. From v2.72.0, a new card also gets a
+  [log partition](/guides/send-the-logs/#where-the-logs-are-kept).
 
 This is also the path to take for anything that can strand the board. It is
 how the switch and VLAN work will be done, with the USB-OTG console attached,
@@ -198,6 +199,8 @@ The board accepts these key types:
 - Ed25519 (`ssh-ed25519`)
 - RSA (`ssh-rsa`)
 - ECDSA 256 (`ecdsa-sha2-nistp256`)
+- ECDSA 384 (`ecdsa-sha2-nistp384`), from v2.72.0. A certificate of this type
+  is not accepted
 - the two security key types (`sk-ssh-ed25519@openssh.com` and
   `sk-ecdsa-sha2-nistp256@openssh.com`)
 
