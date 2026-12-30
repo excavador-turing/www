@@ -21,6 +21,18 @@ $ sha256sum -c SHA256SUMS
 :::
 
 <details class="note" open>
+<summary>Unreleased — merged, not yet on a board</summary>
+
+**Fixed**
+
+- **The first line of the system log could reach your syslog server twice over TCP.** It
+  happened when the server could not be reached at the moment of that line. The line now
+  arrives once. Thanks to [@adberger](https://github.com/adberger), who found it on a
+  v2.4 board.
+
+</details>
+
+<details class="note">
 <summary>v2.72.0 — 30 December 2026</summary>
 
 **Added**

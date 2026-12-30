@@ -107,7 +107,7 @@
    "votes": 1,
    "status": "Open",
    "status_from": "default",
-   "summary": "Updated 28 Dec 2026."
+   "summary": "*Updated 30 Dec 2026."
   },
   {
    "number": 177,
@@ -153,6 +153,15 @@
    "status": "Open",
    "status_from": "default",
    "summary": "- **U-Boot version**: the vanilla U-Boot release this firmware builds."
+  },
+  {
+   "number": 328,
+   "title": "Linux 7.3 longterm kernel upgrade",
+   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/328",
+   "votes": 1,
+   "status": "Open",
+   "status_from": "default",
+   "summary": "Pin Linux **7.3.11** (23 Dec 2026), or the newest 7.3.y when work starts."
   }
  ]
 }
