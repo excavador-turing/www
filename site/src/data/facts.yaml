@@ -14,18 +14,18 @@ gate:
 releases:
   source: "changelog/*.md, written by `just refresh-changelog` from each repository's CHANGELOG.md"
   firmware:
-    newest: v2.71.1
-    count: 72
+    newest: v2.72.0
+    count: 73
   bmcd:
-    newest: 2.60.0
-    count: 76
+    newest: 2.61.0
+    count: 77
   ui:
-    newest: v4.17.0
-    count: 61
+    newest: v4.18.0
+    count: 62
   tpi:
-    newest: v3.6.0
-    count: 28
-  total: 237
+    newest: v3.7.0
+    count: 29
+  total: 241
 features:
   source: features/*.mdx -- a feature is a page
   count: 11
