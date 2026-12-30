@@ -25,10 +25,11 @@ The obvious way to add these is as two more operations on the legacy interface,
 which is where every other setting lives. That would have written the password
 to the audit log.
 
-Every mutating call on that path is recorded with its whole query string — which
-is the right behaviour, and the reason the audit line exists at all — into
-`bmcd.<date>.log` and, when remote syslog lands, off the board entirely. A
-password in a query string is a password in that file, in clear, forever.
+When this was designed, every mutating call on that path was recorded with its
+whole query string into `bmcd.<date>.log`. A password in a query string would be
+a password in that file, in clear. From v2.72.0 the audit line goes to the
+system log, which [can leave the board](/guides/send-the-logs/), and it names a
+value only when that value is on an allowed list.
 
 So these take a JSON body on their own path, and what is logged is the action
 and the actor: *password changed for root by you@example.com*. Never the secret.

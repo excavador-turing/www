@@ -25,6 +25,7 @@ your board is; the references are there when a guide sends you to one.
 - **[Should it face the internet?](/guides/facing-the-internet/)** — no, and what to expose instead
 - **[Your own certificate](/guides/your-own-certificate/)** — a green padlock, a working console, and why not Let's Encrypt
 - **[Monitor it](/guides/monitor-it/)** — the metrics port, a scrape config, the dashboard
+- **[Send the logs to another machine](/guides/send-the-logs/)** — syslog or OpenTelemetry, and what is lost when the server is away
 - **[Developing](/guides/development/)** — build it, and iterate without cutting a release
 
 </div>

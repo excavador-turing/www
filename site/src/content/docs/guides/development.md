@@ -227,7 +227,9 @@ that behaved oddly.
   the other reads. That is deliberate for settings and a trap for anything you
   assumed was per-image.
 - The root filesystem is **erofs, read-only**. Only the overlay persists.
-- `/var/log` is a **tmpfs** — logs do not survive a reboot.
+- `/var/log` is a **tmpfs**, so logs do not survive a reboot. From v2.72.0, a
+  board that starts from a card with a log partition keeps them there. See
+  [where the logs are kept](/guides/send-the-logs/#where-the-logs-are-kept).
 - There is roughly **116 MB of RAM** and `/tmp` is a 58 MB tmpfs.
 - There is **no `jq`, no `python3`, no `strings`**. Shell tooling is awk and
   sed. Scripts that ship on the board are written to that constraint.
