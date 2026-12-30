@@ -383,6 +383,16 @@
               "array",
               "null"
             ]
+          },
+          "syslog": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Settings"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -1035,6 +1045,109 @@
         ],
         "type": "object"
       },
+      "Otlp": {
+        "description": "Log export settings without secrets, and status. See GET /api/bmc/otlp.",
+        "properties": {
+          "ca_certificate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "enabled": {
+            "description": "Records are being exported.",
+            "type": "boolean"
+          },
+          "endpoint": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "header_names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "include_kernel": {
+            "type": "boolean"
+          },
+          "status": {
+            "description": "Counted since the daemon started.",
+            "properties": {
+              "dropped": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "last_error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "last_success": {
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "queued": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "sent": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "queued",
+              "sent",
+              "dropped",
+              "last_success",
+              "last_error"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "enabled",
+          "endpoint",
+          "ca_certificate",
+          "header_names",
+          "include_kernel",
+          "status"
+        ],
+        "type": "object"
+      },
+      "OtlpTest": {
+        "properties": {
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "status": {
+            "description": "The server's HTTP status.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "ok",
+          "status",
+          "error"
+        ],
+        "type": "object"
+      },
       "PortConfig": {
         "description": "One port's membership.\n\n`untagged` is the port's PVID: the VLAN an untagged frame arriving here\njoins, and the VLAN whose frames leave here with the tag stripped. `tagged`\nis everything else the port carries with tags on.",
         "properties": {
@@ -1146,6 +1259,14 @@
           "promoted"
         ],
         "type": "object"
+      },
+      "Protocol": {
+        "description": "UDP or TCP. Anything else is refused: it is written into a config file.",
+        "enum": [
+          "udp",
+          "tcp"
+        ],
+        "type": "string"
       },
       "Relation": {
         "description": "How a candidate relates to what is running.\n\n`Unknown` is not a failure. A board built from a working tree reports\n`VERSION=local`, and ordering that against real tags is meaningless --\nmeasured on hardware, `sort -V` put `local` first and every release,\nincluding genuinely older code, came out as an upgrade. Saying \"unknown\" is\nthe honest answer and lets the page say so rather than implying an order.",
@@ -1277,6 +1398,35 @@
             "type": "string"
           }
         ]
+      },
+      "Settings": {
+        "description": "What `GET` and `PUT /api/bmc/syslog` carry.",
+        "properties": {
+          "enable": {
+            "description": "Whether lines are forwarded. `false` keeps the last host, port and protocol.",
+            "type": "boolean"
+          },
+          "host": {
+            "description": "Hostname, IPv4, or `[IPv6]`. Empty when none has been set.",
+            "type": "string"
+          },
+          "port": {
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "protocol": {
+            "$ref": "#/components/schemas/Protocol"
+          }
+        },
+        "required": [
+          "enable",
+          "host",
+          "port",
+          "protocol"
+        ],
+        "type": "object"
       },
       "Slot": {
         "description": "One firmware slot.",
@@ -1774,6 +1924,35 @@
           }
         ]
       },
+      "SyslogSettings": {
+        "description": "What `GET` and `PUT /api/bmc/syslog` carry.",
+        "properties": {
+          "enable": {
+            "description": "Whether lines are forwarded. `false` keeps the last host, port and protocol.",
+            "type": "boolean"
+          },
+          "host": {
+            "description": "Hostname, IPv4, or `[IPv6]`. Empty when none has been set.",
+            "type": "string"
+          },
+          "port": {
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "protocol": {
+            "$ref": "#/components/schemas/Protocol"
+          }
+        },
+        "required": [
+          "enable",
+          "host",
+          "port",
+          "protocol"
+        ],
+        "type": "object"
+      },
       "Thermal": {
         "description": "Everything `/sys/class/thermal` has to say.",
         "properties": {
@@ -2132,7 +2311,7 @@
       "name": "Apache-2.0"
     },
     "title": "Turing Pi 2 BMC",
-    "version": "2.59.1"
+    "version": "2.61.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -2678,7 +2857,7 @@
         "summary": "The SSH keys root trusts"
       },
       "post": {
-        "description": "One public key line, without options: ssh-ed25519, ssh-rsa (2048 to 16384 bits), ecdsa-sha2-nistp256, sk-ssh-ed25519@openssh.com or sk-ecdsa-sha2-nistp256@openssh.com. A private key, a certificate, DSA and a second line are refused with 400. The comment is at most 256 bytes, the request at most 16 KiB, the file at most 64 keys (409). Adding a key that is there already changes nothing and answers 200. If it is there only in a line with options (`cert-authority` included), the answer is 409 and nothing changes. 507 when the storage is full.",
+        "description": "One public key line, without options: ssh-ed25519, ssh-rsa (2048 to 16384 bits), ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, sk-ssh-ed25519@openssh.com or sk-ecdsa-sha2-nistp256@openssh.com. A private key, a certificate, DSA and a second line are refused with 400. The comment is at most 256 bytes, the request at most 16 KiB, the file at most 64 keys (409). Adding a key that is there already changes nothing and answers 200. If it is there only in a line with options (`cert-authority` included), the answer is 409 and nothing changes. 507 when the storage is full.",
         "operationId": "addSshKey",
         "requestBody": {
           "content": {
@@ -4739,6 +4918,172 @@
         "summary": "Replace the time sources and reload chrony"
       }
     },
+    "/api/bmc/otlp": {
+      "get": {
+        "description": "The settings, with the names of the headers and never their values, and what happened since the daemon started.",
+        "operationId": "getOtlp",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Otlp"
+                }
+              }
+            },
+            "description": "Settings and status."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Export of log records over OTLP/HTTP"
+      },
+      "put": {
+        "description": "Sends the daemon's own log records, and the kernel's messages, to an OpenTelemetry collector or another OTLP/HTTP receiver, as binary protobuf. Off until `enabled`. A field that is left out keeps what is stored. Applies at once. Records wait in a bounded queue in memory (1000 records, 512 KB): when it is full the oldest go and are counted, audit lines last. Kernel messages already sent are not sent again when the daemon restarts. When export is switched off or sent elsewhere, the old server is first given the audit line of the change, for at most 2 s. Secrets belong in `headers`: `endpoint`, with its path and query, is returned by GET and is part of a settings backup.",
+        "operationId": "putOtlp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "ca_certificate": {
+                    "description": "PEM. The only roots the server's certificate is checked against; without it, the board's own. null removes it.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "endpoint": {
+                    "description": "The full URL, http or https, with the path, for example `http://collector.example.com:4318/v1/logs`, or `http://logs.example.com:9428/insert/opentelemetry/v1/logs` for VictoriaLogs. No user name or password; redirects are not followed. Not for secrets: GET returns it and a settings backup holds it.",
+                    "type": "string"
+                  },
+                  "headers": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Sent with every request, for example `Authorization`. The values are secrets: never returned or logged, and not in a backup. Replaces all of them. Left out keeps them, unless the scheme, host or port of `endpoint`, or `ca_certificate`, changes: then they are removed.",
+                    "maxProperties": 8,
+                    "type": "object"
+                  },
+                  "include_kernel": {
+                    "description": "Send the kernel's messages too. True at first.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Otlp"
+                }
+              }
+            },
+            "description": "Stored and applied."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Set up log export, or change it"
+      }
+    },
+    "/api/bmc/otlp/test": {
+      "post": {
+        "description": "Uses the stored settings, also while export is off, and waits for the answer, at most 10 s. 409 when no endpoint is set, or while another test is running.",
+        "operationId": "testOtlp",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OtlpTest"
+                }
+              }
+            },
+            "description": "What happened."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "response": {
+                      "items": {
+                        "properties": {
+                          "result": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A refusal. The body is {\"response\":[{\"result\":\"…\"}]}."
+          }
+        },
+        "summary": "Send one test record now"
+      }
+    },
     "/api/bmc/power": {
       "get": {
         "description": "Legacy form: `GET /api/bmc?opt=get&type=power` with the same parameters in the query string. That form answers `{\"response\":[{\"result\":…}]}` and puts a refusal's message in `result`; this path answers the bare result and a refusal as `application/problem+json`.",
@@ -5325,6 +5670,98 @@
           }
         },
         "summary": "Remove the settings volume that will not mount, and reboot"
+      }
+    },
+    "/api/bmc/syslog": {
+      "get": {
+        "description": "Whether forwarding is on, and the host, port and protocol last set. Defaults are port 514 and UDP. A `-R` set by hand in `/etc/default/syslogd` is imported as UDP the first time this is read, if `/etc/bmcd/syslog.json` is absent; that defaults file is left untouched. There is no legacy form. Refused while the board is on its factory password.",
+        "operationId": "getSyslog",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyslogSettings"
+                }
+              }
+            },
+            "description": "The collector settings."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "A refusal, RFC 9457."
+          }
+        },
+        "summary": "The collector this board ships logs to"
+      },
+      "put": {
+        "description": "Takes `enable`, and optionally `host`, `port` and `protocol` (`udp` or `tcp`). The host is a hostname, an IPv4 address or `[IPv6]`; anything else is refused, because it is written into a config file. `enable` true needs a host. `enable` false keeps the last host, port and protocol. Settings are stored in `/etc/bmcd/syslog.json` and rendered to `/etc/rsyslog.d/50-collector.conf`. The forwarding action queues in memory, capped, and retries without limit. The file is checked with `rsyslogd -N1`; a file rsyslog refuses is put back and the request is refused. The answer is sent first, and rsyslog is restarted about one second later. There is no legacy form. Refused while the board is on its factory password.",
+        "operationId": "putSyslog",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "enable": {
+                    "type": "boolean"
+                  },
+                  "host": {
+                    "description": "Hostname, IPv4, or [IPv6]. Required when enable is true and none is stored.",
+                    "type": "string"
+                  },
+                  "port": {
+                    "description": "Default 514.",
+                    "maximum": 65535,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "protocol": {
+                    "description": "Default udp.",
+                    "enum": [
+                      "udp",
+                      "tcp"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "enable"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyslogSettings"
+                }
+              }
+            },
+            "description": "The settings as stored."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "A refusal, RFC 9457."
+          }
+        },
+        "summary": "Set the collector this board ships logs to"
       }
     },
     "/api/bmc/thermal": {

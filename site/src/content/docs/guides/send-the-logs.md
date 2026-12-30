@@ -257,6 +257,9 @@ them.
   are not sent. The oldest 10,000 are kept.
 - TCP syslog has no answer from the server. Some lines can be lost at the moment
   the connection breaks.
+- **Known in v2.72.0:** after a restart of the board, the first line
+  (`Booting Linux on physical CPU 0x0`) can arrive twice over TCP. No line is
+  lost.
 - **With UDP**, the board cannot know that the server is away. Lines sent then
   are lost. UDP can also lose lines while the board starts.
 - Lines that wait are lost when the board restarts, or when you change the
