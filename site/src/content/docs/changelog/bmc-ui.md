@@ -1,15 +1,29 @@
 ---
 title: BMC-UI
-description: 'Every BMC-UI release and what changed in it: 61 entries, newest v4.17.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every BMC-UI release and what changed in it: 62 entries, newest v4.18.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmc-ui
 tableOfContents: false
 ---
 
 The web interface the board serves.
 
-Newest release **v4.17.0**, 29 December 2026. 61 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v4.18.0**, 30 December 2026. 62 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/BMC-UI/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v4.18.0 — 30 December 2026</summary>
+
+**Added**
+
+- A Collector card on Maintenance. It turns remote logging on or off, and
+  sets the host, the port, and UDP or TCP. The card says the accepted
+  limits: the lines are plaintext, a name typed at a failed login is in
+  that log, and UDP can lose boot lines. On a daemon without
+  `GET /api/bmc/syslog` the card is hidden. The card is in all six languages.
+  By [@danste22](https://github.com/danste22), thank you.
+
+</details>
+
+<details class="note">
 <summary>v4.17.0 — 29 December 2026</summary>
 
 **Added**

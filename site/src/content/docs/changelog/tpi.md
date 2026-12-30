@@ -1,15 +1,32 @@
 ---
 title: tpi
-description: 'Every tpi release and what changed in it: 28 entries, newest v3.6.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every tpi release and what changed in it: 29 entries, newest v3.7.0, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/tpi
 tableOfContents: false
 ---
 
 The command-line client.
 
-Newest release **v3.6.0**, 29 December 2026. 28 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **v3.7.0**, 30 December 2026. 29 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/tpi/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>v3.7.0 — 30 December 2026</summary>
+
+**Added**
+
+- **`tpi syslog show` and `tpi syslog set`** read and change the collector
+  that receives the BMC's system log. `set --enable` takes `--collector`,
+  and optionally `--collector-port` (514 if omitted) and `--protocol udp|tcp`
+  (`udp` if omitted). `--host` and `--port` already name the board tpi talks
+  to. `set --disable` stops sending and keeps the last host, port and
+  protocol. Traffic to the collector is plaintext. A name typed at a failed
+  login is logged. With UDP, boot lines can be lost. A board whose daemon
+  has no `/api/bmc/syslog` is told that, rather than a raw 404. An IPv6
+  collector is written in brackets, as `[IPv6]`.
+
+</details>
+
+<details class="note">
 <summary>v3.6.0 — 29 December 2026</summary>
 
 **Added**
