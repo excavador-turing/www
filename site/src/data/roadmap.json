@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "items": [
   {
    "number": 24,
@@ -15,8 +15,8 @@
    "title": "Remote syslog, and an audit line for every mutating API call",
    "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/27",
    "votes": 6,
-   "status": "Open",
-   "status_from": "default",
+   "status": "Shipped in v2.72.0",
+   "status_from": "discussion",
    "summary": "Ship the board's logs somewhere that survives it, and write one line per call that changes state \u2014 who, what, from where."
   },
   {
@@ -87,7 +87,7 @@
    "title": "OpenTelemetry: traces, logs and metrics over OTLP, opt-in",
    "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/22",
    "votes": 1,
-   "status": "Designed, not started",
+   "status": "Logs shipped in v2.72.0",
    "status_from": "discussion",
    "summary": "The board already exposes Prometheus metrics on their own credential-free listener, which is the right thing when the cluster is down."
   },
