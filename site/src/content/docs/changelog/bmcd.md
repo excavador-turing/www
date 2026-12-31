@@ -1,15 +1,31 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 77 entries, newest 2.61.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 78 entries, newest 2.61.1, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.61.0**, 30 December 2026. 77 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.61.1**, 31 December 2026. 78 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>2.61.1 — 31 December 2026</summary>
+
+**Fixed**
+
+- **`node` values that used to wrap to another slot are refused**, and so are
+  USB `mode` 3 and 7, which used to panic. `node` is 0 to 3. `256` is not node
+  1. USB `mode` is 0, 1 or 2 (USB-A) or 4, 5 or 6 (BMC). Reported by
+  [@danste22](https://github.com/danste22).
+- **The API description says `node` is 0 to 3**, matching the daemon, and lists
+  every USB `mode` and the cooling `mode`. A client that followed the old "1-4"
+  text acted on the next node. Reported by
+  [@danste22](https://github.com/danste22).
+
+</details>
+
+<details class="note">
 <summary>2.61.0 — 30 December 2026</summary>
 
 **Added**

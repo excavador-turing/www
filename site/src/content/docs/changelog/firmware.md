@@ -23,12 +23,30 @@ $ sha256sum -c SHA256SUMS
 <details class="note" open>
 <summary>Unreleased — merged, not yet on a board</summary>
 
+**Added**
+
+- **GLOSSARY.md names the language of this fork.** Comments, issues and pull
+  requests use those terms. The file does not change the image.
+
 **Fixed**
 
 - **The first line of the system log could reach your syslog server twice over TCP.** It
   happened when the server could not be reached at the moment of that line. The line now
   arrives once. Thanks to [@adberger](https://github.com/adberger), who found it on a
   v2.4 board.
+- **A wrong USB mode or node number in an API call is refused now.** `POST /usb` with mode
+  3 or 7 crashed the request, and node 256 was taken as node 1. Both now get an answer that
+  says which values are possible. `tpi` and the web page never sent such values. Found and
+  fixed by [@danste22](https://github.com/danste22)
+  ([#325](https://github.com/excavador-turing/BMC-Firmware/issues/325)). Thank you!
+- **The API description gives the right node numbers: 0 to 3.** It said 1 to 4, so a program
+  that followed it acted on the next node. It now also lists every USB mode and the mode of
+  the fan. Found and fixed by [@danste22](https://github.com/danste22)
+  ([#323](https://github.com/excavador-turing/BMC-Firmware/issues/323)).
+
+##### Components
+
+- **bmcd 2.61.1**, from 2.61.0 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.61.1/CHANGELOG.md)).
 
 </details>
 

@@ -17,15 +17,15 @@ releases:
     newest: v2.72.0
     count: 73
   bmcd:
-    newest: 2.61.0
-    count: 77
+    newest: 2.61.1
+    count: 78
   ui:
     newest: v4.18.0
     count: 62
   tpi:
     newest: v3.7.0
     count: 29
-  total: 241
+  total: 242
 features:
   source: features/*.mdx -- a feature is a page
   count: 11
@@ -61,9 +61,9 @@ faults:
 roadmap:
   source: data/roadmap.json, written by `just refresh-roadmap` from the Ideas discussions
   as_of: 2026-12-31
-  count: 13
+  count: 14
   shipped: 5
-  votes: 43
+  votes: 44
   top: "Manage the BMC's SSH keys and change its password from the interface and the fleet"
 platform:
   source: reference/comparison.md, measured on a running board

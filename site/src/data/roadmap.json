@@ -162,6 +162,15 @@
    "status": "Open",
    "status_from": "default",
    "summary": "Pin Linux **7.3.11** (23 Dec 2026), or the newest 7.3.y when work starts."
+  },
+  {
+   "number": 332,
+   "title": "After a power cut: a restore policy, a start order and a start delay for each node",
+   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/332",
+   "votes": 1,
+   "status": "Open",
+   "status_from": "default",
+   "summary": "**The problem**"
   }
  ]
 }
