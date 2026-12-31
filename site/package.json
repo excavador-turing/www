@@ -30,7 +30,7 @@
     "wrangler": "4.156.0"
   },
   "resolutions": {
-    "node-gyp/tar": "8.2.1",
+    "node-gyp/tar": "8.2.2",
     "hast-util-from-html/parse5": "8.1.1",
     "svgo/css-select": "7.0.0",
     "svgo/css-what": "8.1.0"
