@@ -8,6 +8,38 @@
   <updated>2027-01-01T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
   <entry>
+    <title>Firmware v2.73.0: A full API description, for people who write their own programs</title>
+    <link href="https://turingpi.xyz/news/v2.73.0/"/>
+    <id>tag:turingpi.xyz,2027-01-01:firmware/2.73.0</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <content type="text">### Added
+
+- **The API description now covers the parts that were missing.** It
+  (`openapi.json`) includes the login, the upload, the serial console, the flash of a
+  node and the firmware image, and says what each answer looks like. The console, the
+  flash, the transfer state and the firmware image have addresses of their own, for
+  example `GET /api/bmc/uart`. The old addresses stay. Found and written by
+  [@danste22](https://github.com/danste22)
+  ([#324](https://github.com/excavador-turing/BMC-Firmware/issues/324)). Thank you!
+
+### Changed
+
+- **The login and the start of a flash say what type of answer they send**: JSON for the
+  token and the transfer number, plain text for a refused login. The answers themselves
+  are the same. `tpi` and the web page work as before. Also by
+  [@danste22](https://github.com/danste22).
+
+### Fixed
+
+- **You can send the list of firmware sources back as you got it.**
+  `POST /api/bmc/firmware/sources` refused the JSON that `GET` gives. Also by
+  [@danste22](https://github.com/danste22).
+
+### Components
+
+- **bmcd 2.62.0**, from 2.61.1 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.62.0/CHANGELOG.md)).</content>
+  </entry>
+  <entry>
     <title>Firmware v2.72.1: Three small fixes: the first log line, USB modes and node numbers</title>
     <link href="https://turingpi.xyz/news/v2.72.1/"/>
     <id>tag:turingpi.xyz,2027-01-01:firmware/2.72.1</id>
@@ -2671,33 +2703,5 @@ from a reader who named a VLAN.
   request now shows the daemon's own words — *&quot;The board refused the
   question rather than the layout: …&quot;* — and *cannot check* is kept for the
   one case it was written for, no answer at all.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.38.0: The page now says what the board is doing while it installs</title>
-    <link href="https://turingpi.xyz/news/v2.38.0/"/>
-    <id>tag:turingpi.xyz,2026-09-23:firmware/2.38.0</id>
-    <updated>2026-09-23T00:00:00Z</updated>
-    <content type="text">Pins **BMC-UI 3.37.0**. bmcd stays at 2.38.2 and tpi at 1.10.0. One change,
-from a reader who had just done an update for the first time.
-
-### Changed
-
-- **The Firmware tab now says what the board is doing while it installs.**
-  Installing from a source took about half a minute of silence — a greyed
-  button and nothing else — because the daemon does the whole job inside one
-  request (download the image, check its sum, write it to the spare slot,
-  arm the next boot) and answers when it is done. A reader wondered whether
-  to refresh; he did not need to, and now the page says so: the button reads
-  *Installing…* and a status line counts &quot;about 26 s, now at N&quot;, the number
-  measured on a real board like the reboot banner's. Past it the line says
-  the board is still working and that a slow link takes longer. Nothing is
-  armed until the board says staged, and the page says that too.
-
-  This is also the first release built with the new CI: the cross-toolchain
-  comes prebuilt from an image, the Rust packages from a compiler cache, and
-  a firmware build takes about eleven minutes instead of twenty-four. Nothing
-  in the image changes because of that — the compiler is the same binary,
-  built from the same defconfig in the same container — and both boards
-  here are the check.</content>
   </entry>
 </feed>

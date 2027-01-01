@@ -57,7 +57,7 @@ Voted for, built, released. Each card still opens its discussion.
 One post per firmware release, from the repositories' own changelogs — [all of them](/news/), or [by feed](/feed.xml).
 
 <div class="tp-releases">
-<a href="/changelog/firmware/"><b>Unreleased</b><span>merged, not yet on a board</span></a>
+<a href="/news/v2.73.0/"><b>v2.73.0</b><span>1 January 2027</span></a>
 <a href="/news/v2.72.1/"><b>v2.72.1</b><span>1 January 2027</span></a>
 <a href="/news/v2.72.0/"><b>v2.72.0</b><span>30 December 2026</span></a>
 <a href="/news/v2.71.1/"><b>v2.71.1</b><span>28 December 2026</span></a>
