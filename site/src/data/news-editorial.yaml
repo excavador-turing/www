@@ -601,6 +601,22 @@ v2.67.0:
     on a v2.4 board: there, shut the nodes down cleanly first if you can. bmcd,
     BMC-UI, Buildroot and the kernel version are unchanged.
 
+v2.72.1:
+  title: "Three small fixes: the first log line, USB modes and node numbers"
+  summary: >-
+    With syslog over TCP, the first line after a restart could arrive twice. It
+    now arrives once. Adrian Berger ([@adberger](https://github.com/adberger))
+    found this on a v2.4 board. An API call with a wrong USB mode or node number
+    now gets a clear answer, and the API description gives the right node
+    numbers: 0 to 3. danste22 ([@danste22](https://github.com/danste22)) found
+    and fixed both. Thank you!
+
+
+    If you wrote your own program from the API description, please check your
+    node numbers: the description said 1 to 4, but the board always counted from
+    0. The web page and `tpi` were right. We tested this version on a v2.5.2
+    board, not yet on a v2.4 board.
+
 v2.72.0:
   title: "The BMC sends its logs to your own server"
   summary: >-

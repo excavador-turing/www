@@ -5,8 +5,38 @@
   <link href="https://turingpi.xyz/feed.xml" rel="self"/>
   <link href="https://turingpi.xyz/news/"/>
   <id>https://turingpi.xyz/feed.xml</id>
-  <updated>2026-12-30T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <author><name>excavador-turing</name></author>
+  <entry>
+    <title>Firmware v2.72.1: Three small fixes: the first log line, USB modes and node numbers</title>
+    <link href="https://turingpi.xyz/news/v2.72.1/"/>
+    <id>tag:turingpi.xyz,2027-01-01:firmware/2.72.1</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <content type="text">### Added
+
+- **GLOSSARY.md names the language of this fork.** Comments, issues and pull
+  requests use those terms. The file does not change the image.
+
+### Fixed
+
+- **The first line of the system log could reach your syslog server twice over TCP.** It
+  happened when the server could not be reached at the moment of that line. The line now
+  arrives once. Thanks to [@adberger](https://github.com/adberger), who found it on a
+  v2.4 board.
+- **A wrong USB mode or node number in an API call is refused now.** `POST /usb` with mode
+  3 or 7 crashed the request, and node 256 was taken as node 1. Both now get an answer that
+  says which values are possible. `tpi` and the web page never sent such values. Found and
+  fixed by [@danste22](https://github.com/danste22)
+  ([#325](https://github.com/excavador-turing/BMC-Firmware/issues/325)). Thank you!
+- **The API description gives the right node numbers: 0 to 3.** It said 1 to 4, so a program
+  that followed it acted on the next node. It now also lists every USB mode and the mode of
+  the fan. Found and fixed by [@danste22](https://github.com/danste22)
+  ([#323](https://github.com/excavador-turing/BMC-Firmware/issues/323)).
+
+### Components
+
+- **bmcd 2.61.1**, from 2.61.0 ([what changed](https://github.com/excavador-turing/bmcd/blob/v2.61.1/CHANGELOG.md)).</content>
+  </entry>
   <entry>
     <title>Firmware v2.72.0: The BMC sends its logs to your own server</title>
     <link href="https://turingpi.xyz/news/v2.72.0/"/>
@@ -2669,32 +2699,5 @@ from a reader who had just done an update for the first time.
   in the image changes because of that — the compiler is the same binary,
   built from the same defconfig in the same container — and both boards
   here are the check.</content>
-  </entry>
-  <entry>
-    <title>Firmware v2.37.0: The password form could not be typed into, and nothing noticed</title>
-    <link href="https://turingpi.xyz/news/v2.37.0/"/>
-    <id>tag:turingpi.xyz,2026-09-22:firmware/2.37.0</id>
-    <updated>2026-09-22T00:00:00Z</updated>
-    <content type="text">Pins **BMC-UI 3.36.0**. bmcd stays at 2.38.2 and tpi at 1.10.0. One fix, and
-it is the one a new board meets first.
-
-### Fixed
-
-- **The password form would not accept typing, in any of its three boxes.**
-  The interface's shared text field dropped the change handler for password
-  inputs, and a React field that holds its value but cannot report a change
-  is read-only: every keystroke was reverted, silently, with markup that
-  looks perfect. It hit the password card on Access **and the page a board
-  still on its shipped password shows instead of everything else** — so such
-  a board could not be taken off that password from a browser at all, only
-  over SSH. Logging in was unaffected, which is why it went unnoticed: that
-  form reads the page on submit rather than holding state.
-
-  Reported as [#48](https://github.com/excavador-turing/BMC-Firmware/issues/48)
-  by a user on v2.34.0, and present since long before this fork. The release
-  also adds the gate that would have caught it: the interface's CI now types
-  into every visible box of every tab and fails on one that does not keep
-  what was typed. Nothing that existed could see it — it builds, it lints,
-  it renders, and the page-length gate measures height.</content>
   </entry>
 </feed>

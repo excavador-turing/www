@@ -2311,7 +2311,7 @@
       "name": "Apache-2.0"
     },
     "title": "Turing Pi 2 BMC",
-    "version": "2.61.0"
+    "version": "2.61.1"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -2344,7 +2344,9 @@
             "name": "node",
             "required": false,
             "schema": {
-              "type": "string"
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
             }
           },
           {
@@ -3095,8 +3097,12 @@
                     "description": "as reported by GET /cooling",
                     "type": "string"
                   },
+                  "mode": {
+                    "description": "`auto` hands the fan back to the governor and does not read `speed`. `manual` pauses the governor and holds `speed`. Absent writes `speed` and leaves the governor running",
+                    "type": "string"
+                  },
                   "speed": {
-                    "description": "a step, 0 to max_speed",
+                    "description": "a step, 0 to max_speed; required unless `mode` is `auto`",
                     "type": "string"
                   }
                 },
@@ -3111,8 +3117,12 @@
                     "description": "as reported by GET /cooling",
                     "type": "string"
                   },
+                  "mode": {
+                    "description": "`auto` hands the fan back to the governor and does not read `speed`. `manual` pauses the governor and holds `speed`. Absent writes `speed` and leaves the governor running",
+                    "type": "string"
+                  },
                   "speed": {
-                    "description": "a step, 0 to max_speed",
+                    "description": "a step, 0 to max_speed; required unless `mode` is `auto`",
                     "type": "string"
                   }
                 },
@@ -4742,8 +4752,10 @@
                 "additionalProperties": true,
                 "properties": {
                   "node": {
-                    "description": "1-4",
-                    "type": "string"
+                    "description": "0-based node, 0 to 3",
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
                   }
                 },
                 "type": "object"
@@ -4754,8 +4766,10 @@
                 "additionalProperties": true,
                 "properties": {
                   "node": {
-                    "description": "1-4",
-                    "type": "string"
+                    "description": "0-based node, 0 to 3",
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
                   }
                 },
                 "type": "object"
@@ -5324,8 +5338,10 @@
                 "additionalProperties": true,
                 "properties": {
                   "node": {
-                    "description": "1-4",
-                    "type": "string"
+                    "description": "0-based node, 0 to 3",
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
                   }
                 },
                 "type": "object"
@@ -5336,8 +5352,10 @@
                 "additionalProperties": true,
                 "properties": {
                   "node": {
-                    "description": "1-4",
-                    "type": "string"
+                    "description": "0-based node, 0 to 3",
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
                   }
                 },
                 "type": "object"
@@ -6243,12 +6261,22 @@
                 "additionalProperties": true,
                 "properties": {
                   "mode": {
-                    "description": "0 host, 1 device, 2 flash",
-                    "type": "string"
+                    "description": "0 host, 1 device, 2 flash, routed to USB-A. 4, 5 and 6 are the same modes routed to the BMC. 3 and 7 are refused",
+                    "enum": [
+                      0,
+                      1,
+                      2,
+                      4,
+                      5,
+                      6
+                    ],
+                    "type": "integer"
                   },
                   "node": {
-                    "description": "1-4: which node the bus is routed to",
-                    "type": "string"
+                    "description": "0-based node, 0 to 3: which node the bus is routed to",
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
                   }
                 },
                 "type": "object"
@@ -6259,12 +6287,22 @@
                 "additionalProperties": true,
                 "properties": {
                   "mode": {
-                    "description": "0 host, 1 device, 2 flash",
-                    "type": "string"
+                    "description": "0 host, 1 device, 2 flash, routed to USB-A. 4, 5 and 6 are the same modes routed to the BMC. 3 and 7 are refused",
+                    "enum": [
+                      0,
+                      1,
+                      2,
+                      4,
+                      5,
+                      6
+                    ],
+                    "type": "integer"
                   },
                   "node": {
-                    "description": "1-4: which node the bus is routed to",
-                    "type": "string"
+                    "description": "0-based node, 0 to 3: which node the bus is routed to",
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
                   }
                 },
                 "type": "object"
@@ -6311,8 +6349,10 @@
                 "additionalProperties": true,
                 "properties": {
                   "node": {
-                    "description": "1-4",
-                    "type": "string"
+                    "description": "0-based node, 0 to 3",
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
                   }
                 },
                 "type": "object"
@@ -6323,8 +6363,10 @@
                 "additionalProperties": true,
                 "properties": {
                   "node": {
-                    "description": "1-4",
-                    "type": "string"
+                    "description": "0-based node, 0 to 3",
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
                   }
                 },
                 "type": "object"
