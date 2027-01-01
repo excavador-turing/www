@@ -171,6 +171,24 @@
    "status": "Open",
    "status_from": "default",
    "summary": "**The problem**"
+  },
+  {
+   "number": 337,
+   "title": "Linux storage gadgets for node msd: all disks, ~37 MB/s, CM4/CM5/RK1/Orin, plus inventory",
+   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/337",
+   "votes": 1,
+   "status": "Open",
+   "status_from": "default",
+   "summary": "Today `tpi advanced msd` / flashing exports only the eMMC of a CM4 or RK1, at about 10-13 MiB/s."
+  },
+  {
+   "number": 340,
+   "title": "React to a UPS over the network: show its state, shut the nodes down cleanly",
+   "url": "https://github.com/excavador-turing/BMC-Firmware/discussions/340",
+   "votes": 1,
+   "status": "Open",
+   "status_from": "default",
+   "summary": "*This post was drafted by an AI agent working with me."
   }
  ]
 }

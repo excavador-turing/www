@@ -1,15 +1,35 @@
 ---
 title: bmcd
-description: 'Every bmcd release and what changed in it: 79 entries, newest 2.62.0, taken from the repository''s own CHANGELOG.md.'
+description: 'Every bmcd release and what changed in it: 80 entries, newest 2.62.1, taken from the repository''s own CHANGELOG.md.'
 slug: changelog/bmcd
 tableOfContents: false
 ---
 
 The daemon: the API, the update logic, the metrics.
 
-Newest release **2.62.0**, 1 January 2027. 79 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
+Newest release **2.62.1**, 1 January 2027. 80 in total. Each entry is this repository's own [CHANGELOG.md](https://github.com/excavador-turing/bmcd/blob/hive/CHANGELOG.md) where it has one, and the release note where it does not — fetched by `just refresh-changelog`, so this page and the repository cannot disagree.
 
 <details class="note" open>
+<summary>2.62.1 — 1 January 2027</summary>
+
+**Fixed**
+
+- **A change made just before the daemon stops is kept.** Node power, USB mode,
+  fan steps and node information are written three seconds after the last
+  change, and a restart or reboot within that time lost them: on a v2.4, a node
+  that had just been switched on could stay off after the reboot. The daemon now
+  writes them when it is told to stop. It waits at most three seconds for that,
+  so a write that hangs does not keep it from stopping, and a daemon that starts
+  waits as long for the one before it, so a restart of `bmcd` alone keeps the
+  change too. Found and fixed by
+  [@danste22](https://github.com/danste22). Thank you!
+- **The line with the version of the daemon is also sent over OpenTelemetry.** It
+  was logged before the sender had started, so the first line at every start
+  was missing there. The system log always had it.
+
+</details>
+
+<details class="note">
 <summary>2.62.0 — 1 January 2027</summary>
 
 **Added**

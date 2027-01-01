@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: 'What is planned for the Turing Pi 2 BMC firmware and what has shipped: 14 open ideas ordered by your vote, proposed and voted on in GitHub Discussions.'
+description: 'What is planned for the Turing Pi 2 BMC firmware and what has shipped: 16 open ideas ordered by your vote, proposed and voted on in GitHub Discussions.'
 slug: roadmap
 tableOfContents: false
 tp:
@@ -10,15 +10,15 @@ tp:
 <div class="tp-hero-band">
 
 <span class="tp-eyebrow">Roadmap</span>
-# 14 things planned. Your vote orders them.
+# 16 things planned. Your vote orders them.
 
 <p>Every card is a GitHub Discussion. Upvote the ones you want and this page reorders itself: the votes are read every hour, so a vote cast now is on the page within one. Not on the list? <a href="https://github.com/excavador-turing/BMC-Firmware/discussions/new?category=ideas">Propose it</a> — a sentence about the problem is enough.</p>
 
 </div>
 
 <div class="tp-proof">
-<div><b>14</b><span>planned, ordered by votes</span></div>
-<div><b>44</b><span>votes cast, read hourly</span></div>
+<div><b>16</b><span>planned, ordered by votes</span></div>
+<div><b>46</b><span>votes cast, read hourly</span></div>
 <div><b>5</b><span>shipped from this list</span></div>
 </div>
 
@@ -37,6 +37,8 @@ tp:
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/320"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">U-Boot vanilla packaging and version bump</span><span class="tp-idea__what">- **U-Boot version**: the vanilla U-Boot release this firmware builds.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/328"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Linux 7.3 longterm kernel upgrade</span><span class="tp-idea__what">Pin Linux **7.3.11** (23 Dec 2026), or the newest 7.3.y when work starts.</span><span class="tp-idea__status">Open</span></a>
 <a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/332"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">After a power cut: a restore policy, a start order and a start delay for each node</span><span class="tp-idea__what">**The problem**</span><span class="tp-idea__status">Open</span></a>
+<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/337"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">Linux storage gadgets for node msd: all disks, ~37 MB/s, CM4/CM5/RK1/Orin, plus inventory</span><span class="tp-idea__what">Today <code>tpi advanced msd</code> / flashing exports only the eMMC of a CM4 or RK1, at about 10-13 MiB/s.</span><span class="tp-idea__status">Open</span></a>
+<a class="tp-idea tp-idea--open" href="https://github.com/excavador-turing/BMC-Firmware/discussions/340"><b class="tp-idea__votes">1<small>vote</small></b><span class="tp-idea__title">React to a UPS over the network: show its state, shut the nodes down cleanly</span><span class="tp-idea__what">*This post was drafted by an AI agent working with me.</span><span class="tp-idea__status">Open</span></a>
 </div>
 
 Something broken rather than missing? [Report it](/feedback/), and read [what is and isn't fixed](/reference/known-faults/) first, because it may already be there.
@@ -57,11 +59,11 @@ Voted for, built, released. Each card still opens its discussion.
 One post per firmware release, from the repositories' own changelogs — [all of them](/news/), or [by feed](/feed.xml).
 
 <div class="tp-releases">
+<a href="/changelog/firmware/"><b>Unreleased</b><span>merged, not yet on a board</span></a>
 <a href="/news/v2.73.0/"><b>v2.73.0</b><span>1 January 2027</span></a>
 <a href="/news/v2.72.1/"><b>v2.72.1</b><span>1 January 2027</span></a>
 <a href="/news/v2.72.0/"><b>v2.72.0</b><span>30 December 2026</span></a>
 <a href="/news/v2.71.1/"><b>v2.71.1</b><span>28 December 2026</span></a>
-<a href="/news/v2.71.1/"><b>v2.71.0</b><span>28 December 2026</span></a>
 </div>
 
 ## How a thing gets from here to there
