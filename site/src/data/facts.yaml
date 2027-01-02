@@ -63,7 +63,7 @@ roadmap:
   as_of: 2027-01-02
   count: 16
   shipped: 5
-  votes: 46
+  votes: 47
   top: "Manage the BMC's SSH keys and change its password from the interface and the fleet"
 platform:
   source: reference/comparison.md, measured on a running board
